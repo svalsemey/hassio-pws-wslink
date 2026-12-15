@@ -1,16 +1,14 @@
 {
   "domain": "pws_wslink",
   "name": "PWS / WSLink Weather Station",
-  "codeowners": [
-    "@svalsemey"
-  ],
+  "categories": ["sensors", "weather_alerts"],
+  "codeowners": ["@svalsemey"],
   "config_flow": true,
-  "dependencies": [
-    "http"
-  ],
-  "documentation": "https://github.com/svalsemey/hassio-pws-wslink",
+  "connectivity": ["network"],
+  "dependencies": ["http"],
+  "documentation": "https://github.com/svalsemey/hassio-pws-wslink#readme",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/svalsemey/hassio-pws-wslink",
+  "issue_tracker": "https://github.com/svalsemey/hassio-pws-wslink/issues",
   "requirements": [],
   "version": "0.2.3"
 }
