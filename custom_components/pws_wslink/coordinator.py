@@ -35,7 +35,6 @@ from .const import (
 from .device_map import module_for_key, module_metadata
 from .helpers import (
     anonymize,
-    check_disabled,
     loaded_sensors,
     remap_items_pws,
     remap_items_wslink,
@@ -130,7 +129,6 @@ class PwsWslinkCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         await translated_notification(
             self.hass,
-            DOMAIN,
             "new_modules",
             {"modules": "\n".join(sorted(labels))},
             f"{DOMAIN}_new_modules_{self.config_entry.entry_id}",
@@ -146,13 +144,8 @@ class PwsWslinkCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.lightning.apply(items)
 
         loaded = loaded_sensors(self.config_entry)
-        if (
-            merged := list(
-                dict.fromkeys(
-                    [*loaded, *(check_disabled(items, self.config_entry) or [])]
-                )
-            )
-        ) != loaded:
+        # New keys are appended in payload order, after those already loaded.
+        if (merged := list(dict.fromkeys([*loaded, *items]))) != loaded:
             self.hass.config_entries.async_update_entry(
                 self.config_entry,
                 options={**self.config_entry.options, SENSORS_TO_LOAD: merged},

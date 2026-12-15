@@ -227,9 +227,6 @@
         }
     },
     "exceptions": {
-        "unsupported_version": {
-            "message": "Cette configuration a été créée par une version plus récente de l’intégration (version {version}). Mettez à jour l’intégration pour la charger."
-        },
         "views_unavailable": {
             "message": "Les points d’accès de la station météo n’ont pas pu être enregistrés : {error}"
         },

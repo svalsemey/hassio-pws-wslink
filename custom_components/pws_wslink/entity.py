@@ -80,8 +80,7 @@ class PwsWslinkEntity(CoordinatorEntity[PwsWslinkCoordinator]):
     @override
     def _handle_coordinator_update(self) -> None:
         """Apply the latest payload and publish the state."""
-        if (data := self.coordinator.data) is not None:
-            self._apply_data(data)
+        self._apply_data(self.coordinator.data)
         super()._handle_coordinator_update()
 
 

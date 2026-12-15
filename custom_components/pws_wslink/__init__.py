@@ -15,7 +15,7 @@ from typing import Final
 
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ConfigEntryError, ConfigEntryNotReady
+from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.util.hass_dict import HassKey
@@ -79,16 +79,10 @@ async def async_migrate_entry(hass: HomeAssistant, entry: PwsWslinkConfigEntry) 
     as a second station is configured, the entry unique id was the domain itself
     instead of the station id, and credentials were stored under API oriented
     keys.
-    """
-    if entry.version > _ENTRY_VERSION:
-        raise ConfigEntryError(
-            translation_domain=DOMAIN,
-            translation_key="unsupported_version",
-            translation_placeholders={"version": str(entry.version)},
-        )
-    if entry.version == _ENTRY_VERSION:
-        return
 
+    Home Assistant only calls this function for entries of an older version,
+    and refuses on its own those written by a newer version of the integration.
+    """
     ent_reg = er.async_get(hass)
     prefix = f"{entry.entry_id}_"
     for reg_entry in er.async_entries_for_config_entry(ent_reg, entry.entry_id):

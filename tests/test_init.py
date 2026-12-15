@@ -1,0 +1,354 @@
+"""Tests for the Weather Station setup, routing and discovery."""
+
+import logging
+from typing import Any
+from unittest.mock import patch
+
+from aiohttp import FormData
+from custom_components.pws_wslink.const import (
+    API_MODE,
+    DEV_DBG,
+    DOMAIN,
+    INDOOR_TEMP,
+    MANUFACTURER,
+    SENSORS_TO_LOAD,
+    STATION_ID,
+    STATION_PASSWORD,
+    URI_API_PWS,
+    ApiMode,
+)
+import pytest
+from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.typing import ClientSessionGenerator, WebSocketGenerator
+
+from homeassistant.components import persistent_notification
+from homeassistant.config_entries import ConfigEntryState
+from homeassistant.const import Platform
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr, entity_registry as er
+from homeassistant.setup import async_setup_component
+
+from .conftest import (
+    ENTRY_ID,
+    TEST_PASSWORD,
+    TEST_STATION_ID,
+    PayloadSender,
+    entry_options,
+)
+
+OTHER_STATION_ID = "WS-TEST-0002"
+OTHER_PASSWORD = "0ther-Pa55word"
+CHANNEL_KEYS = ["ch1_temp", "ch1_humidity", "ch2_temp", "ch2_humidity"]
+NOTIFICATION_ID = f"{DOMAIN}_new_modules_{ENTRY_ID}"
+
+
+@pytest.fixture
+def platforms() -> list[Platform]:
+    """Set up the sensor platform only."""
+    return [Platform.SENSOR]
+
+
+async def test_setup_and_unload(
+    hass: HomeAssistant,
+    device_registry: dr.DeviceRegistry,
+    mock_config_entry: MockConfigEntry,
+    send_payload: PayloadSender,
+) -> None:
+    """Test the setup of a station, its hub device and its unload."""
+    mock_config_entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+    assert mock_config_entry.state is ConfigEntryState.LOADED
+
+    hub = device_registry.async_get(mock_config_entry.runtime_data.hub_device_id)
+    assert hub is not None
+    assert hub.manufacturer == MANUFACTURER
+    assert hub.serial_number == TEST_STATION_ID
+    assert hub.entry_type is dr.DeviceEntryType.SERVICE
+    assert (await send_payload({"indoortempf": "68"})).status == 200
+
+    assert await hass.config_entries.async_unload(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert mock_config_entry.state is ConfigEntryState.NOT_LOADED
+    assert (await send_payload({"indoortempf": "68"})).status == 401
+
+
+async def test_views_unavailable(
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry
+) -> None:
+    """Test that the setup is retried when the endpoints cannot be registered."""
+    mock_config_entry.add_to_hass(hass)
+    with patch(
+        "custom_components.pws_wslink.PwsWslinkRouter.async_register_views",
+        side_effect=RuntimeError("router frozen"),
+    ):
+        await hass.config_entries.async_setup(mock_config_entry.entry_id)
+        await hass.async_block_till_done()
+
+    assert mock_config_entry.state is ConfigEntryState.SETUP_RETRY
+    assert mock_config_entry.reason == (
+        "The weather station endpoints could not be registered: router frozen"
+    )
+
+
+async def test_migrate_from_v1(
+    hass: HomeAssistant, entity_registry: er.EntityRegistry
+) -> None:
+    """Test the migration of an entry created before multi-station support."""
+    legacy = {"API_ID": TEST_STATION_ID, "API_KEY": TEST_PASSWORD, API_MODE: "pws"}
+    entry = MockConfigEntry(
+        domain=DOMAIN, version=1, unique_id=DOMAIN, data=legacy, options=legacy
+    )
+    entry.add_to_hass(hass)
+    legacy_entity = entity_registry.async_get_or_create(
+        Platform.SENSOR, DOMAIN, INDOOR_TEMP, config_entry=entry
+    )
+    migrated_entity = entity_registry.async_get_or_create(
+        Platform.SENSOR, DOMAIN, f"{entry.entry_id}_outside_temp", config_entry=entry
+    )
+
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert entry.state is ConfigEntryState.LOADED
+    assert entry.version == 2
+    assert entry.unique_id == TEST_STATION_ID
+    assert (
+        entry.data
+        == entry.options
+        == {
+            STATION_ID: TEST_STATION_ID,
+            STATION_PASSWORD: TEST_PASSWORD,
+            API_MODE: "pws",
+        }
+    )
+    assert (
+        entity_registry.async_get(legacy_entity.entity_id).unique_id
+        == f"{entry.entry_id}_{INDOOR_TEMP}"
+    )
+    assert (
+        entity_registry.async_get(migrated_entity.entity_id).unique_id
+        == f"{entry.entry_id}_outside_temp"
+    )
+
+
+async def test_migrate_from_future_version(
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry
+) -> None:
+    """Test that an entry of a newer integration version is not loaded."""
+    mock_config_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(mock_config_entry, version=3)
+
+    await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert mock_config_entry.state is ConfigEntryState.MIGRATION_ERROR
+
+
+@pytest.mark.parametrize(
+    ("options", "reloaded"),
+    [({API_MODE: ApiMode.WSLINK}, True), ({DEV_DBG: True}, False)],
+    ids=["api_mode", "dev_debug"],
+)
+@pytest.mark.usefixtures("init_integration")
+async def test_options_update(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    options: dict[str, Any],
+    reloaded: bool,
+) -> None:
+    """Test that only the options read at setup time reload the entry."""
+    runtime_data = mock_config_entry.runtime_data
+
+    hass.config_entries.async_update_entry(
+        mock_config_entry, options={**mock_config_entry.options, **options}
+    )
+    await hass.async_block_till_done()
+
+    assert mock_config_entry.state is ConfigEntryState.LOADED
+    assert (mock_config_entry.runtime_data is not runtime_data) is reloaded
+
+
+@pytest.mark.parametrize("extra_options", [{SENSORS_TO_LOAD: CHANNEL_KEYS}])
+@pytest.mark.usefixtures("init_integration")
+async def test_remove_module_device(
+    hass: HomeAssistant,
+    hass_ws_client: WebSocketGenerator,
+    device_registry: dr.DeviceRegistry,
+    entity_registry: er.EntityRegistry,
+    mock_config_entry: MockConfigEntry,
+    send_payload: PayloadSender,
+) -> None:
+    """Test that a removed module comes back once the station reports it again."""
+    assert await async_setup_component(hass, "config", {})
+    channel = device_registry.async_get_device_by_identifier(
+        (DOMAIN, f"{ENTRY_ID}_t234c1"), ENTRY_ID
+    )
+    assert channel is not None
+    client = await hass_ws_client(hass)
+
+    await client.send_json_auto_id(
+        {
+            "type": "config/device_registry/remove_config_entry",
+            "config_entry_id": ENTRY_ID,
+            "device_id": channel.id,
+        }
+    )
+    assert (await client.receive_json())["success"]
+    await hass.async_block_till_done()
+
+    assert mock_config_entry.options[SENSORS_TO_LOAD] == CHANNEL_KEYS[2:]
+    assert hass.states.get("sensor.channel_1_temperature") is None
+    assert hass.states.get("sensor.channel_2_temperature") is not None
+
+    await send_payload({"soiltempf": "50.0"})
+
+    assert hass.states.get("sensor.channel_1_temperature").state == "10.0"
+    assert entity_registry.async_get("sensor.channel_1_temperature") is not None
+
+
+@pytest.mark.usefixtures("init_integration")
+async def test_remove_hub_device_without_keys(
+    hass: HomeAssistant,
+    hass_ws_client: WebSocketGenerator,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """Test that removing a module without any active key changes no option."""
+    assert await async_setup_component(hass, "config", {})
+    client = await hass_ws_client(hass)
+
+    await client.send_json_auto_id(
+        {
+            "type": "config/device_registry/remove_config_entry",
+            "config_entry_id": ENTRY_ID,
+            "device_id": mock_config_entry.runtime_data.hub_device_id,
+        }
+    )
+
+    assert (await client.receive_json())["success"]
+    assert SENSORS_TO_LOAD not in mock_config_entry.options
+
+
+async def test_multiple_stations(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    send_payload: PayloadSender,
+) -> None:
+    """Test that each payload reaches the station its credentials belong to."""
+    other = MockConfigEntry(
+        domain=DOMAIN,
+        version=2,
+        unique_id=OTHER_STATION_ID,
+        options=entry_options(
+            ApiMode.WSLINK,
+            **{STATION_ID: OTHER_STATION_ID, STATION_PASSWORD: OTHER_PASSWORD},
+        ),
+    )
+    for entry in (mock_config_entry, other):
+        entry.add_to_hass(hass)
+        await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    await send_payload({"indoortempf": "68"})
+    await send_payload(
+        {"intem": "21.0"},
+        api_mode=ApiMode.WSLINK,
+        credentials=(OTHER_STATION_ID, OTHER_PASSWORD),
+    )
+
+    assert mock_config_entry.runtime_data.coordinator.data == {INDOOR_TEMP: "68"}
+    assert other.runtime_data.coordinator.data == {INDOOR_TEMP: "21.0"}
+
+
+@pytest.mark.parametrize(
+    ("api_mode_sent", "credentials"),
+    [
+        (ApiMode.PWS, (TEST_STATION_ID, "wrong")),
+        (ApiMode.PWS, (OTHER_STATION_ID, TEST_PASSWORD)),
+        (ApiMode.PWS, None),
+        (ApiMode.WSLINK, (TEST_STATION_ID, TEST_PASSWORD)),
+    ],
+    ids=["wrong_password", "wrong_id", "missing", "wrong_protocol"],
+)
+@pytest.mark.usefixtures("init_integration")
+async def test_unauthorized(
+    mock_config_entry: MockConfigEntry,
+    send_payload: PayloadSender,
+    api_mode_sent: ApiMode,
+    credentials: tuple[str, str] | None,
+) -> None:
+    """Test that payloads not matching the station are rejected."""
+    response = await send_payload(
+        {"indoortempf": "68"}, api_mode=api_mode_sent, credentials=credentials
+    )
+
+    assert response.status == 401
+    assert mock_config_entry.runtime_data.coordinator.data is None
+
+
+@pytest.mark.usefixtures("init_integration")
+async def test_form_payload(
+    mock_config_entry: MockConfigEntry, send_payload: PayloadSender
+) -> None:
+    """Test that a payload pushed as a form body is accepted."""
+    assert (await send_payload({"indoortempf": "68"}, method="post")).status == 200
+    assert mock_config_entry.runtime_data.coordinator.data == {INDOOR_TEMP: "68"}
+
+
+@pytest.mark.usefixtures("init_integration")
+async def test_file_credentials(
+    hass_client_no_auth: ClientSessionGenerator, mock_config_entry: MockConfigEntry
+) -> None:
+    """Test that credentials sent as file uploads are rejected."""
+    client = await hass_client_no_auth()
+    form = FormData()
+    form.add_field("ID", TEST_STATION_ID.encode(), filename="id.txt")
+    form.add_field("PASSWORD", TEST_PASSWORD.encode(), filename="password.txt")
+
+    assert (await client.post(URI_API_PWS, data=form)).status == 401
+    assert mock_config_entry.runtime_data.coordinator.data is None
+
+
+@pytest.mark.parametrize("extra_options", [{DEV_DBG: True}])
+@pytest.mark.usefixtures("init_integration")
+async def test_dev_log(
+    caplog: pytest.LogCaptureFixture, send_payload: PayloadSender
+) -> None:
+    """Test that the developer log never contains the station credentials."""
+    with caplog.at_level(logging.INFO):
+        await send_payload({"indoortempf": "68"})
+
+    messages = [
+        record.getMessage()
+        for record in caplog.records
+        if record.name.startswith("custom_components.pws_wslink")
+    ]
+    assert "Dev log for WS-TEST-0001: {'indoortempf': '68'}" in messages
+    assert not any(TEST_PASSWORD in message for message in messages)
+
+
+@pytest.mark.parametrize("api_mode", [ApiMode.WSLINK])
+@pytest.mark.usefixtures("init_integration")
+async def test_new_modules_notification(
+    hass: HomeAssistant, send_payload: PayloadSender, payload: dict[str, str]
+) -> None:
+    """Test that newly detected modules are announced once, by their names."""
+    await send_payload({"intem": "21.0", "t6c2cn": "1", "t6c2wls": "0"})
+
+    notifications = persistent_notification._async_get_or_create_notifications(hass)
+    assert notifications[NOTIFICATION_ID]["title"] == (
+        "New Weather Station modules detected"
+    )
+    assert notifications[NOTIFICATION_ID]["message"] == (
+        "The following modules were detected and added:\n\n"
+        "Base station\nWater leak sensor 2"
+    )
+
+    persistent_notification.async_dismiss(hass, NOTIFICATION_ID)
+    # A new key of a known module reveals no new module.
+    await send_payload({"intem": "22.0", "inhum": "40", "t6c2cn": "1", "t6c2wls": "1"})
+
+    assert NOTIFICATION_ID not in (
+        persistent_notification._async_get_or_create_notifications(hass)
+    )

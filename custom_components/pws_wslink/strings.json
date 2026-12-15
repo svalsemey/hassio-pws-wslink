@@ -227,9 +227,6 @@
         }
     },
     "exceptions": {
-        "unsupported_version": {
-            "message": "This configuration was created by a newer version of the integration (version {version}). Update the integration to load it."
-        },
         "views_unavailable": {
             "message": "The weather station endpoints could not be registered: {error}"
         },

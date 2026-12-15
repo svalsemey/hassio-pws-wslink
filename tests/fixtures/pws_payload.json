@@ -1,0 +1,22 @@
+{
+    "action": "updateraw",
+    "dateutc": "now",
+    "softwaretype": "WeatherStation",
+    "baromin": "29.92",
+    "tempf": "86.0",
+    "dewptf": "70.2",
+    "humidity": "60",
+    "windspeedmph": "6.5",
+    "windgustmph": "9.2",
+    "winddir": "200",
+    "rainin": "0.04",
+    "dailyrainin": "0.31",
+    "solarradiation": "512.3",
+    "indoortempf": "71.6",
+    "indoorhumidity": "45",
+    "UV": "4",
+    "soiltempf": "64.4",
+    "soilmoisture": "38",
+    "soiltemp2f": "59.0",
+    "soilmoisture2": "52"
+}

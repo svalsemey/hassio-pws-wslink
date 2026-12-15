@@ -1,8 +1,7 @@
 """Utils for Weather Station."""
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Mapping
 from datetime import datetime, timedelta
-import logging
 import math
 import re
 from typing import Any
@@ -18,7 +17,6 @@ from .const import (
     CONNECTION_GATED_SENSORS,
     CONNECTION_KEYS,
     CREDENTIAL_FIELDS,
-    DEV_DBG,
     DOMAIN,
     INVALID_CREDENTIALS,
     OUTSIDE_HUMIDITY,
@@ -32,7 +30,6 @@ from .const import (
     VOCLevel,
 )
 
-_LOGGER = logging.getLogger(__name__)
 _CREDENTIAL_SEPARATORS = re.compile(r"[\s_-]+")
 
 
@@ -58,55 +55,22 @@ async def translations(
 
 async def translated_notification(
     hass: HomeAssistant,
-    translation_domain: str,
     translation_key: str,
-    translation_placeholders: dict[str, str] | None = None,
-    notification_id: str | None = None,
-    *,
-    key: str = "message",
-    category: str = "exceptions",
+    translation_placeholders: dict[str, str],
+    notification_id: str,
 ) -> None:
-    """Create a translated persistent notification (Hassfest-safe).
+    """Create a persistent notification translated in the language of the user.
 
-    This helper does not use the non-supported "notify" section in strings.json.
-    It expects translation keys in:
-      component.<domain>.<category>.<translation_key>.message
-      component.<domain>.<category>.<translation_key>_title.message
+    strings.json has no section for notifications, so the message and its title
+    are stored in the exceptions section, under the translation key and the
+    same key suffixed with "_title".
     """
-
-    language = hass.config.language
-    _translations = await async_get_translations(
-        hass, language, category, [translation_domain]
-    )
-
-    # Message key (required)
-    message_key = f"component.{translation_domain}.{category}.{translation_key}.{key}"
-
-    # Title key (optional convention: <translation_key>_title.message)
-    title_key = (
-        f"component.{translation_domain}.{category}.{translation_key}_title.message"
-    )
-
-    message_template = _translations.get(message_key)
-    if not message_template:
-        return
-
-    title = _translations.get(title_key, translation_domain)
-
-    if translation_placeholders:
-        try:
-            message = message_template.format(**translation_placeholders)
-        except KeyError:
-            # Fallback if placeholders are incomplete
-            message = message_template
-    else:
-        message = message_template
-
+    message, title = [
+        await translations(hass, DOMAIN, key, "exceptions")
+        for key in (translation_key, f"{translation_key}_title")
+    ]
     persistent_notification.async_create(
-        hass,
-        message,
-        title,
-        notification_id,
+        hass, message.format(**translation_placeholders), title, notification_id
     )
 
 
@@ -211,36 +175,6 @@ def remap_items_wslink(entities: Mapping[str, Any]) -> dict[str, Any]:
 def loaded_sensors(config_entry: ConfigEntry) -> list[str]:
     """Return the sensor keys already loaded for this config entry."""
     return config_entry.options.get(SENSORS_TO_LOAD) or []
-
-
-def check_disabled(items: Iterable[str], config_entry: ConfigEntry) -> list[str] | None:
-    """Check if we have data for unloaded sensors.
-
-    If so, then add sensor to load queue.
-
-    Returns list of found sensors or None
-    """
-
-    log: bool = config_entry.options.get(DEV_DBG, False)
-    entity_found: bool = False
-    _loaded_sensors = loaded_sensors(config_entry)
-    missing_sensors: list = []
-
-    for item in items:
-        # Never discover connection markers as entities.
-        if item in CONNECTION_KEYS:
-            continue
-
-        if log:
-            _LOGGER.info("Checking %s", item)
-
-        if item not in _loaded_sensors:
-            missing_sensors.append(item)
-            entity_found = True
-            if log:
-                _LOGGER.info("Add sensor (%s) to loading queue", item)
-
-    return missing_sensors if entity_found else None
 
 
 def wind_dir_to_text(deg: Any) -> UnitOfDir | None:
