@@ -14,7 +14,9 @@ from custom_components.pws_wslink.const import (
     STATION_PASSWORD,
     URI_API_PWS,
     ApiMode,
+    RejectionReason,
 )
+from custom_components.pws_wslink.routes import DATA_ROUTER
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 from pytest_homeassistant.typing import ClientSessionGenerator, WebSocketGenerator
@@ -27,6 +29,7 @@ from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.setup import async_setup_component
 
 from .conftest import (
+    ENDPOINTS,
     ENTRY_ID,
     TEST_PASSWORD,
     TEST_STATION_ID,
@@ -290,29 +293,66 @@ async def test_multiple_stations(
 
 
 @pytest.mark.parametrize(
-    ("api_mode_sent", "credentials"),
+    ("api_mode_sent", "credentials", "reason", "attributed"),
     [
-        (ApiMode.PWS, (TEST_STATION_ID, "wrong")),
-        (ApiMode.PWS, (OTHER_STATION_ID, TEST_PASSWORD)),
-        (ApiMode.PWS, None),
-        (ApiMode.WSLINK, (TEST_STATION_ID, TEST_PASSWORD)),
+        (
+            ApiMode.PWS,
+            (TEST_STATION_ID, "wrong"),
+            RejectionReason.WRONG_PASSWORD,
+            True,
+        ),
+        (
+            ApiMode.WSLINK,
+            (TEST_STATION_ID, TEST_PASSWORD),
+            RejectionReason.WRONG_PROTOCOL,
+            True,
+        ),
+        (
+            ApiMode.PWS,
+            (OTHER_STATION_ID, TEST_PASSWORD),
+            RejectionReason.UNKNOWN_STATION,
+            False,
+        ),
+        (ApiMode.PWS, None, RejectionReason.MISSING_CREDENTIALS, False),
     ],
-    ids=["wrong_password", "wrong_id", "missing", "wrong_protocol"],
+    ids=["wrong_password", "wrong_protocol", "unknown_station", "missing"],
 )
 @pytest.mark.usefixtures("init_integration")
 async def test_unauthorized(
+    hass: HomeAssistant,
+    caplog: pytest.LogCaptureFixture,
     mock_config_entry: MockConfigEntry,
     send_payload: PayloadSender,
     api_mode_sent: ApiMode,
     credentials: tuple[str, str] | None,
+    reason: RejectionReason,
+    attributed: bool,
 ) -> None:
-    """Test that payloads not matching the station are rejected."""
-    response = await send_payload(
-        {"indoortempf": "68"}, api_mode=api_mode_sent, credentials=credentials
-    )
+    """Test that rejected payloads are counted with their reason.
 
-    assert response.status == 401
-    assert mock_config_entry.runtime_data.coordinator.data is None
+    Those carrying the id of the station are counted by the station, the
+    others by the router, and none reaches the coordinator.
+    """
+    coordinator = mock_config_entry.runtime_data.coordinator
+    router = hass.data[DATA_ROUTER]
+
+    for _ in range(2):
+        response = await send_payload(
+            {"indoortempf": "68"}, api_mode=api_mode_sent, credentials=credentials
+        )
+        assert response.status == 401
+
+    rejected, other = (
+        (coordinator.rejected, router.unattributed)
+        if attributed
+        else (router.unattributed, coordinator.rejected)
+    )
+    assert rejected.count == 2
+    assert rejected.last_reason is reason
+    assert rejected.last_endpoint == ENDPOINTS[api_mode_sent]
+    assert other.count == 0
+    assert coordinator.data is None
+    assert f"request on {ENDPOINTS[api_mode_sent]} ({reason})" in caplog.text
 
 
 @pytest.mark.usefixtures("init_integration")

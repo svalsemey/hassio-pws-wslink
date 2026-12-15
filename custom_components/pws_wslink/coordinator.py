@@ -50,6 +50,7 @@ from .helpers import (
     translations,
 )
 from .lightning import LightningTracker
+from .routes import PwsWslinkRejectedRequests
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -105,16 +106,21 @@ class PwsWslinkCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.lightning = LightningTracker()
         self.last_payload: dict[str, Any] | None = None
         self.last_payload_time: datetime | None = None
+        # Requests carrying the station id, rejected by the router.
+        self.rejected = PwsWslinkRejectedRequests()
 
-    def credentials_match(self, station_id: str, station_password: str) -> bool:
-        """Compare the payload credentials with the station ones.
+    def match_credentials(
+        self, station_id: str, station_password: str
+    ) -> tuple[bool, bool]:
+        """Return whether the station id and the password match those of the station.
 
-        Both comparisons are always evaluated (bitwise `&` instead of `and`)
-        so that no timing information about the station id leaks.
+        Both are always compared in constant time, so the response time
+        reveals neither whether the station id matched nor the password.
         """
         data = self.config_entry.data
-        return _secret_matches(station_id, data[STATION_ID]) & _secret_matches(
-            station_password, data[STATION_PASSWORD]
+        return (
+            _secret_matches(station_id, data[STATION_ID]),
+            _secret_matches(station_password, data[STATION_PASSWORD]),
         )
 
     async def _async_notify_new_modules(

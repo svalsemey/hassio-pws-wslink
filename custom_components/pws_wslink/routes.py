@@ -4,22 +4,53 @@ Every station pushes to the same two endpoints, one per protocol. Views can not
 be removed from the Home Assistant HTTP server, so they are registered once,
 with a single router kept for the lifetime of Home Assistant, and each config
 entry registers its coordinator to the router while it is loaded.
+
+Rejected requests are counted with the reason of the last one, for the
+diagnostics: by the station whose id they carry, or by the router when they
+carry no known station id. The received credentials are never kept.
 """
 
 from collections.abc import Mapping
+from dataclasses import dataclass
+from datetime import datetime
 from http import HTTPStatus
 from logging import getLogger
-from typing import Any, Protocol
+from typing import Any, Final, Protocol
 
 from aiohttp.web import Request, Response
 from aiohttp.web_exceptions import HTTPUnauthorized
 
 from homeassistant.components.http import HomeAssistantView
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
+from homeassistant.util import dt as dt_util
+from homeassistant.util.hass_dict import HassKey
 
-from .const import API_MODE_BY_URI, CREDENTIAL_FIELDS_BY_MODE, DOMAIN, ApiMode
+from .const import (
+    API_MODE_BY_URI,
+    CREDENTIAL_FIELDS_BY_MODE,
+    DOMAIN,
+    ApiMode,
+    RejectionReason,
+)
 
 _LOGGER = getLogger(__name__)
+
+
+@dataclass(slots=True)
+class PwsWslinkRejectedRequests:
+    """Requests rejected for one station, or for no known station."""
+
+    count: int = 0
+    last_time: datetime | None = None
+    last_endpoint: str | None = None
+    last_reason: RejectionReason | None = None
+
+    def record(self, endpoint: str, reason: RejectionReason) -> None:
+        """Count one rejected request and remember why it was rejected."""
+        self.count += 1
+        self.last_time = dt_util.utcnow()
+        self.last_endpoint = endpoint
+        self.last_reason = reason
 
 
 class PwsWslinkStationHandler(Protocol):
@@ -29,8 +60,14 @@ class PwsWslinkStationHandler(Protocol):
     def api_mode(self) -> ApiMode:
         """Return the protocol the station is configured to use."""
 
-    def credentials_match(self, station_id: str, station_password: str) -> bool:
-        """Return True when the payload credentials belong to this station."""
+    @property
+    def rejected(self) -> PwsWslinkRejectedRequests:
+        """Return the requests rejected while carrying the station id."""
+
+    def match_credentials(
+        self, station_id: str, station_password: str
+    ) -> tuple[bool, bool]:
+        """Return whether the station id and the password match, in constant time."""
 
     async def async_handle_payload(self, data: Mapping[str, Any]) -> None:
         """Process one authenticated payload."""
@@ -46,6 +83,7 @@ class PwsWslinkRouter:
     def __init__(self) -> None:
         """Initialize a router without any station."""
         self._handlers: dict[str, PwsWslinkStationHandler] = {}
+        self.unattributed = PwsWslinkRejectedRequests()
 
     def async_register_views(self, hass: HomeAssistant) -> None:
         """Register one Home Assistant view per supported endpoint."""
@@ -75,24 +113,79 @@ class PwsWslinkRouter:
         id_field, password_field = CREDENTIAL_FIELDS_BY_MODE[api_mode]
         station_id = data.get(id_field)
         station_password = data.get(password_field)
-
-        matched: PwsWslinkStationHandler | None = None
         # Form uploads are never credentials, only plain text values are.
-        if isinstance(station_id, str) and isinstance(station_password, str):
-            # Every candidate is evaluated so the response time does not reveal
-            # which station matched, nor how many are configured.
-            for handler in list(self._handlers.values()):
-                if handler.api_mode is api_mode and handler.credentials_match(
-                    station_id, station_password
-                ):
-                    matched = handler
+        if not (isinstance(station_id, str) and isinstance(station_password, str)):
+            raise self._rejection(
+                self.unattributed,
+                api_mode,
+                request.path,
+                RejectionReason.MISSING_CREDENTIALS,
+            )
 
-        if matched is None:
-            _LOGGER.error("Unauthorised %s request on %s", api_mode, request.path)
-            raise HTTPUnauthorized
+        # Every station is compared so the response time does not reveal which
+        # station matched, nor how many are configured.
+        matches = [
+            (handler, *handler.match_credentials(station_id, station_password))
+            for handler in list(self._handlers.values())
+        ]
+        if (
+            matched := next(
+                (
+                    handler
+                    for handler, id_matches, password_matches in matches
+                    if id_matches and password_matches and handler.api_mode is api_mode
+                ),
+                None,
+            )
+        ) is not None:
+            await matched.async_handle_payload(data)
+            return Response(body="OK", status=HTTPStatus.OK)
 
-        await matched.async_handle_payload(data)
-        return Response(body="OK", status=HTTPStatus.OK)
+        # The reason is only worked out once the request is rejected, from
+        # comparisons already made for every station.
+        owner, password_matches = next(
+            (
+                (handler, password)
+                for handler, id_matches, password in matches
+                if id_matches
+            ),
+            (None, False),
+        )
+        if owner is None:
+            raise self._rejection(
+                self.unattributed,
+                api_mode,
+                request.path,
+                RejectionReason.UNKNOWN_STATION,
+            )
+        raise self._rejection(
+            owner.rejected,
+            api_mode,
+            request.path,
+            RejectionReason.WRONG_PROTOCOL
+            if password_matches
+            else RejectionReason.WRONG_PASSWORD,
+        )
+
+    @staticmethod
+    def _rejection(
+        rejected: PwsWslinkRejectedRequests,
+        api_mode: ApiMode,
+        endpoint: str,
+        reason: RejectionReason,
+    ) -> HTTPUnauthorized:
+        """Record and log a rejected request, and return the error refusing it.
+
+        Refusing it with HTTPUnauthorized lets the Home Assistant IP ban
+        middleware throttle brute-force attempts.
+        """
+        rejected.record(endpoint, reason)
+        _LOGGER.error("Unauthorised %s request on %s (%s)", api_mode, endpoint, reason)
+        return HTTPUnauthorized()
+
+
+# Router shared by every station, created with the HTTP views it serves.
+DATA_ROUTER: Final = HassKey[PwsWslinkRouter](f"{DOMAIN}_router")
 
 
 class PwsWslinkView(HomeAssistantView):

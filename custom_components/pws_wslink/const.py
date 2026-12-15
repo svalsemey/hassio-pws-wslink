@@ -21,6 +21,15 @@ class ApiMode(StrEnum):
     WSLINK = "wslink"
 
 
+class RejectionReason(StrEnum):
+    """Why the router rejected a request, as reported by the diagnostics."""
+
+    MISSING_CREDENTIALS = "missing_credentials"
+    UNKNOWN_STATION = "unknown_station"
+    WRONG_PASSWORD = "wrong_password"
+    WRONG_PROTOCOL = "wrong_protocol"
+
+
 # Payload fields carrying the station credentials, per protocol.
 CREDENTIAL_FIELDS_PWS: Final = ("ID", "PASSWORD")
 CREDENTIAL_FIELDS_WSLINK: Final = ("wsid", "wspw")

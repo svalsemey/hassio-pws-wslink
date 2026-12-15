@@ -273,15 +273,25 @@ the diagnostic section of the device page.
 
 - No data arriving:
   - Verify station target URL, host/IP, and port
-  - Confirm the protocol (PWS/WU vs WSLink) matches the integration settings
+  - Confirm the protocol (PWS/WU vs WSLink) matches the integration settings;
+    many stations set up in the WSLink app actually send the PWS protocol
   - Check credentials (station ID / password)
-  - If your station sends HTTPS, verify your HTTPS endpoint/proxy setup
+  - If your station sends HTTPS, verify your HTTPS endpoint/proxy setup; if the
+    proxy never sees the station, it probably sends plain HTTP to port 8123
+  - Test the endpoints by hand, as described below
 - The wrong station received the data:
   - Both stations use the same credentials; give each one its own station ID
-- Unauthorized errors:
-  - No configured station matches the credentials sent in the payload
-  - Check that the API mode of the target station matches the endpoint used
-  - Repeated failures may get the station IP banned by Home Assistant; check `ip_bans.yaml`
+- Unauthorized errors: the log line ends with the reason, also shown in the
+  diagnostics with the number of rejected requests and the time of the last one:
+  - `wrong_password`: the station ID is known, but the password differs
+  - `wrong_protocol`: the credentials match a station configured for the other
+    API mode; reconfigure the entry with the API mode the station uses
+  - `unknown_station`: no configured station uses the station ID received
+  - `missing_credentials`: the request carries no station ID or password
+  - Repeated failures may get the station IP banned by Home Assistant when
+    `login_attempts_threshold` is set; behind the WSLink proxy add-on, the
+    banned address is the add-on one (`172.30.x.x`), which then blocks every
+    upload: check `ip_bans.yaml`
 - Missing sensors:
   - Sensors appear only after station sends corresponding keys at least once
 - A deleted module came back:
@@ -291,6 +301,37 @@ the diagnostic section of the device page.
 - Lightning strike time looks stuck:
   - It only moves when a new strike is detected; check the strike counters
   - Two strikes within the same minute share one timestamp, but both are counted
+
+### Testing the endpoints
+
+Send a payload by hand from a computer of your network, with the station ID and
+password of the integration entry. For the PWS / WUnderground mode:
+
+```bash
+curl "http://<HA_IP>:8123/weatherstation/updateweatherstation.php?ID=<station_id>&PASSWORD=<password>&tempf=68"
+```
+
+For the WSLink mode:
+
+```bash
+curl "http://<HA_IP>:8123/data/upload.php?wsid=<station_id>&wspw=<password>&intem=21.5"
+```
+
+`OK` means the integration works: a temperature sensor appears, and the next
+data sent by the station overwrites the test value. `401` means the request was
+rejected, for the reason given in the log and the diagnostics. To test the HTTPS
+proxy add-on as well, send the same request to its address and port with
+`curl -k "https://<HA_IP>:<proxy_port>/..."`.
+
+When the hand-made request works but the station data never arrives, the station
+does not reach Home Assistant: check its URL, port and protocol, and the logs of
+the HTTPS proxy add-on if you use one.
+
+### Logs and diagnostics
+
+Download the diagnostics from the integration page to attach them to an issue:
+they show the last payload received, without the station credentials, its time,
+the fields not supported yet, and the rejected requests with their reason.
 
 Enable debug logs from the integration page (**Enable debug logging**): every
 payload received is then logged, without the station credentials. The same

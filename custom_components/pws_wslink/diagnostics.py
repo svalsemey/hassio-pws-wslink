@@ -8,8 +8,14 @@ payload as received, without the station credentials, along with the keys the
 integration does not map to any sensor, which reveal the fields of modules not
 supported yet, and the state of the lightning tracker the strike time and
 distance depend on.
+
+The rejected requests reveal why a station does not get through: those carrying
+the station id, rejected for a wrong password or protocol, and those carrying
+no known station id or no credentials at all, which no entry can be sure to
+own and which every entry therefore reports.
 """
 
+from dataclasses import asdict
 from typing import Any, Final
 
 from homeassistant.components.diagnostics import async_redact_data
@@ -24,6 +30,7 @@ from .const import (
     ApiMode,
 )
 from .coordinator import PwsWslinkConfigEntry
+from .routes import DATA_ROUTER
 
 # The station id is also the title and the unique id of the entry.
 TO_REDACT: Final = frozenset({STATION_ID, STATION_PASSWORD, "title", "unique_id"})
@@ -63,5 +70,9 @@ async def async_get_config_entry_diagnostics(
         "lightning": {
             "last_strike": coordinator.lightning.last_strike,
             "distance": coordinator.lightning.distance,
+        },
+        "rejected_requests": {
+            "station": asdict(coordinator.rejected),
+            "unknown_station": asdict(hass.data[DATA_ROUTER].unattributed),
         },
     }

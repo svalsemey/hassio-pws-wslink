@@ -18,7 +18,6 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_send
-from homeassistant.util.hass_dict import HassKey
 
 from .const import (
     API_MODE,
@@ -35,13 +34,10 @@ from .coordinator import (
 )
 from .device_map import hub_device_info, module_for_key
 from .helpers import loaded_sensors, signal_keys_changed
-from .routes import PwsWslinkRouter
+from .routes import DATA_ROUTER, PwsWslinkRouter
 
 # Platforms forwarded for every station.
 _PLATFORMS: Final = (Platform.BINARY_SENSOR, Platform.SENSOR)
-
-# Router shared by every station, created with the HTTP views it serves.
-_DATA_ROUTER: Final = HassKey[PwsWslinkRouter](f"{DOMAIN}_router")
 
 # Config entry version written by the current config flow.
 _ENTRY_VERSION: Final = 3
@@ -56,7 +52,7 @@ _RENAMED_OPTIONS: Final = {"API_ID": STATION_ID, "API_KEY": STATION_PASSWORD}
 
 def _async_router(hass: HomeAssistant) -> PwsWslinkRouter:
     """Return the shared router, registering the HTTP views on first use."""
-    if (router := hass.data.get(_DATA_ROUTER)) is None:
+    if (router := hass.data.get(DATA_ROUTER)) is None:
         router = PwsWslinkRouter()
         try:
             router.async_register_views(hass)
@@ -66,7 +62,7 @@ def _async_router(hass: HomeAssistant) -> PwsWslinkRouter:
                 translation_key="views_unavailable",
                 translation_placeholders={"error": str(err)},
             ) from err
-        hass.data[_DATA_ROUTER] = router
+        hass.data[DATA_ROUTER] = router
     return router
 
 

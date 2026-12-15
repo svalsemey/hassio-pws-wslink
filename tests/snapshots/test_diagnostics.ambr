@@ -208,6 +208,20 @@
       'distance': 8,
       'last_strike': '2026-12-15T11:30:00+00:00',
     }),
+    'rejected_requests': dict({
+      'station': dict({
+        'count': 1,
+        'last_endpoint': '/data/upload.php',
+        'last_reason': 'wrong_password',
+        'last_time': '2026-12-15T12:00:00+00:00',
+      }),
+      'unknown_station': dict({
+        'count': 1,
+        'last_endpoint': '/data/upload.php',
+        'last_reason': 'missing_credentials',
+        'last_time': '2026-12-15T12:00:00+00:00',
+      }),
+    }),
     'unmapped_fields': list([
       't12c1tem',
     ]),

@@ -34,9 +34,13 @@ async def test_entry_diagnostics(
 ) -> None:
     """Test the diagnostics, which never contain the station credentials.
 
-    The payload carries a field of a module the integration does not support.
+    The payload carries a field of a module the integration does not support,
+    and two requests are rejected: one carrying the station id with a wrong
+    password, and one without credentials.
     """
     await send_payload({**payload, "t12c1tem": "15.2"})
+    await send_payload(payload, credentials=(TEST_STATION_ID, "wrong"))
+    await send_payload(payload, credentials=None)
 
     diagnostics = await get_diagnostics_for_config_entry(
         hass, hass_client, mock_config_entry
@@ -44,6 +48,12 @@ async def test_entry_diagnostics(
 
     assert diagnostics == snapshot(exclude=props("created_at", "modified_at"))
     assert diagnostics["unmapped_fields"] == ["t12c1tem"]
+    assert diagnostics["rejected_requests"]["station"]["last_reason"] == (
+        "wrong_password"
+    )
+    assert diagnostics["rejected_requests"]["unknown_station"]["last_reason"] == (
+        "missing_credentials"
+    )
     assert TEST_STATION_ID not in (text := json.dumps(diagnostics))
     assert TEST_PASSWORD not in text
 
