@@ -379,3 +379,31 @@ async def test_new_modules_notification(
     assert NOTIFICATION_ID not in (
         persistent_notification._async_get_or_create_notifications(hass)
     )
+
+
+@pytest.mark.parametrize("api_mode", [ApiMode.WSLINK])
+@pytest.mark.usefixtures("init_integration")
+async def test_module_devices(
+    hass: HomeAssistant,
+    caplog: pytest.LogCaptureFixture,
+    device_registry: dr.DeviceRegistry,
+    mock_config_entry: MockConfigEntry,
+    send_payload: PayloadSender,
+    payload: dict[str, str],
+) -> None:
+    """Test that every module device is linked to the hub by its device id.
+
+    The device registry reports integrations still linking devices with the
+    deprecated via_device identifier.
+    """
+    await send_payload(payload)
+
+    hub_id = mock_config_entry.runtime_data.hub_device_id
+    modules = [
+        device
+        for device in dr.async_entries_for_config_entry(device_registry, ENTRY_ID)
+        if device.id != hub_id
+    ]
+    assert len(modules) == 9
+    assert {device.via_device_id for device in modules} == {hub_id}
+    assert "via_device" not in caplog.text
