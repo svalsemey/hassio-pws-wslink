@@ -168,3 +168,25 @@ async def test_lightning_without_strike(
 
     assert hass.states.get(LAST_STRIKE).state == STATE_UNKNOWN
     assert hass.states.get(STRIKE_DISTANCE).state == STATE_UNKNOWN
+
+
+@pytest.mark.parametrize(
+    ("api_mode", "payload", "entity_id"),
+    [
+        (ApiMode.PWS, {"tempf": "--"}, OUTDOOR_TEMPERATURE),
+        (ApiMode.PWS, {"winddir": "N/A"}, "sensor.outdoor_sensor_bearing"),
+        (ApiMode.WSLINK, {"t8cn": "1", "t8pm25": "inf"}, "sensor.pm_sensor_pm2_5"),
+    ],
+    ids=["placeholder", "text", "infinite"],
+)
+@pytest.mark.usefixtures("init_integration")
+async def test_invalid_value(
+    hass: HomeAssistant,
+    send_payload: PayloadSender,
+    payload: dict[str, str],
+    entity_id: str,
+) -> None:
+    """Test that a value which is not a finite number gives an unknown state."""
+    assert (await send_payload(payload)).status == 200
+
+    assert hass.states.get(entity_id).state == STATE_UNKNOWN

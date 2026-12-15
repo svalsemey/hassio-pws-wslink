@@ -33,7 +33,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.ATMOSPHERIC_PRESSURE: 'atmospheric_pressure'>,
-    'original_icon': 'mdi:gauge',
+    'original_icon': None,
     'original_name': 'Barometric pressure',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -49,7 +49,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'atmospheric_pressure',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Base station Barometric pressure',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:gauge',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPressure.HPA: 'hPa'>,
     }),
@@ -89,7 +88,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.HUMIDITY: 'humidity'>,
-    'original_icon': 'mdi:water-percent',
+    'original_icon': None,
     'original_name': 'Humidity',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -105,7 +104,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'humidity',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Base station Humidity',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:water-percent',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
     }),
@@ -148,7 +146,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
-    'original_icon': 'mdi:thermometer',
+    'original_icon': None,
     'original_name': 'Temperature',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -164,7 +162,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Base station Temperature',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:thermometer',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
     }),
@@ -202,7 +199,7 @@
     'options': dict({
     }),
     'original_device_class': None,
-    'original_icon': 'mdi:numeric',
+    'original_icon': None,
     'original_name': 'Channel number',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -217,7 +214,6 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Channel 1 Channel number',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:numeric',
     }),
     'context': <ANY>,
     'entity_id': 'sensor.channel_1_channel_number',
@@ -255,7 +251,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.HUMIDITY: 'humidity'>,
-    'original_icon': 'mdi:water-percent',
+    'original_icon': None,
     'original_name': 'Humidity',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -271,7 +267,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'humidity',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Channel 1 Humidity',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:water-percent',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
     }),
@@ -314,7 +309,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
-    'original_icon': 'mdi:thermometer',
+    'original_icon': None,
     'original_name': 'Temperature',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -330,7 +325,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Channel 1 Temperature',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:thermometer',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
     }),
@@ -368,7 +362,7 @@
     'options': dict({
     }),
     'original_device_class': None,
-    'original_icon': 'mdi:numeric',
+    'original_icon': None,
     'original_name': 'Channel number',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -383,7 +377,6 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Channel 2 Channel number',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:numeric',
     }),
     'context': <ANY>,
     'entity_id': 'sensor.channel_2_channel_number',
@@ -421,7 +414,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.HUMIDITY: 'humidity'>,
-    'original_icon': 'mdi:water-percent',
+    'original_icon': None,
     'original_name': 'Humidity',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -437,7 +430,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'humidity',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Channel 2 Humidity',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:water-percent',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
     }),
@@ -480,7 +472,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
-    'original_icon': 'mdi:thermometer',
+    'original_icon': None,
     'original_name': 'Temperature',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -496,7 +488,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Channel 2 Temperature',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:thermometer',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
     }),
@@ -553,7 +544,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
-    'original_icon': 'mdi:sign-direction',
+    'original_icon': None,
     'original_name': 'Bearing',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -569,7 +560,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Bearing',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:sign-direction',
       <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
         <UnitOfDir.NNE: 'nne'>,
         <UnitOfDir.NE: 'ne'>,
@@ -628,7 +618,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
-    'original_icon': 'mdi:thermometer-lines',
+    'original_icon': None,
     'original_name': 'Dew point',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -644,7 +634,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Dew point',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:thermometer-lines',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
     }),
@@ -687,7 +676,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
-    'original_icon': 'mdi:thermometer',
+    'original_icon': None,
     'original_name': 'Heat index',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -703,7 +692,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Heat index',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:thermometer',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
     }),
@@ -743,7 +731,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.HUMIDITY: 'humidity'>,
-    'original_icon': 'mdi:cloud-percent',
+    'original_icon': None,
     'original_name': 'Humidity',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -759,7 +747,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'humidity',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Humidity',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:cloud-percent',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
     }),
@@ -805,7 +792,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.PRECIPITATION_INTENSITY: 'precipitation_intensity'>,
-    'original_icon': 'mdi:weather-pouring',
+    'original_icon': None,
     'original_name': 'Rain rate',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -821,7 +808,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'precipitation_intensity',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Rain rate',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:weather-pouring',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfVolumetricFlux.MILLIMETERS_PER_HOUR: 'mm/h'>,
     }),
@@ -867,7 +853,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.PRECIPITATION: 'precipitation'>,
-    'original_icon': 'mdi:weather-pouring',
+    'original_icon': None,
     'original_name': 'Rainfall (daily total)',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -883,7 +869,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'precipitation',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Rainfall (daily total)',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:weather-pouring',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfLength.MILLIMETERS: 'mm'>,
     }),
@@ -926,7 +911,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.IRRADIANCE: 'irradiance'>,
-    'original_icon': 'mdi:weather-sunny',
+    'original_icon': None,
     'original_name': 'Solar irradiance',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -942,7 +927,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'irradiance',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Solar irradiance',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:weather-sunny',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfIrradiance.WATTS_PER_SQUARE_METER: 'W/m²'>,
     }),
@@ -985,7 +969,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
-    'original_icon': 'mdi:thermometer',
+    'original_icon': None,
     'original_name': 'Temperature',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -1001,7 +985,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Temperature',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:thermometer',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
     }),
@@ -1041,7 +1024,7 @@
     'options': dict({
     }),
     'original_device_class': None,
-    'original_icon': 'mdi:sunglasses',
+    'original_icon': None,
     'original_name': 'UV index',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -1056,7 +1039,6 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor UV index',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:sunglasses',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'UV index',
     }),
@@ -1099,7 +1081,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
-    'original_icon': 'mdi:thermometer',
+    'original_icon': None,
     'original_name': 'Wind chill',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -1115,7 +1097,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Wind chill',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:thermometer',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
     }),
@@ -1155,7 +1136,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.WIND_DIRECTION: 'wind_direction'>,
-    'original_icon': 'mdi:sign-direction',
+    'original_icon': None,
     'original_name': 'Wind direction',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -1171,7 +1152,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'wind_direction',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Wind direction',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:sign-direction',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT_ANGLE: 'measurement_angle'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '°',
     }),
@@ -1217,7 +1197,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.WIND_SPEED: 'wind_speed'>,
-    'original_icon': 'mdi:windsock',
+    'original_icon': None,
     'original_name': 'Wind gust',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -1233,7 +1213,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'wind_speed',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Wind gust',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:windsock',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfSpeed.KILOMETERS_PER_HOUR: 'km/h'>,
     }),
@@ -1279,7 +1258,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.WIND_SPEED: 'wind_speed'>,
-    'original_icon': 'mdi:weather-windy',
+    'original_icon': None,
     'original_name': 'Wind speed',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -1295,7 +1274,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'wind_speed',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Wind speed',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:weather-windy',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfSpeed.KILOMETERS_PER_HOUR: 'km/h'>,
     }),
@@ -1338,7 +1316,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.ATMOSPHERIC_PRESSURE: 'atmospheric_pressure'>,
-    'original_icon': 'mdi:gauge',
+    'original_icon': None,
     'original_name': 'Barometric pressure',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -1354,7 +1332,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'atmospheric_pressure',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Base station Barometric pressure',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:gauge',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPressure.HPA: 'hPa'>,
     }),
@@ -1394,7 +1371,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.HUMIDITY: 'humidity'>,
-    'original_icon': 'mdi:water-percent',
+    'original_icon': None,
     'original_name': 'Humidity',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -1410,7 +1387,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'humidity',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Base station Humidity',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:water-percent',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
     }),
@@ -1453,7 +1429,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
-    'original_icon': 'mdi:thermometer',
+    'original_icon': None,
     'original_name': 'Temperature',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -1469,7 +1445,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Base station Temperature',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:thermometer',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
     }),
@@ -1507,7 +1482,7 @@
     'options': dict({
     }),
     'original_device_class': None,
-    'original_icon': 'mdi:numeric',
+    'original_icon': None,
     'original_name': 'Channel number',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -1522,7 +1497,6 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Channel 1 Channel number',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:numeric',
     }),
     'context': <ANY>,
     'entity_id': 'sensor.channel_1_channel_number',
@@ -1560,7 +1534,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.HUMIDITY: 'humidity'>,
-    'original_icon': 'mdi:water-percent',
+    'original_icon': None,
     'original_name': 'Humidity',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -1576,7 +1550,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'humidity',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Channel 1 Humidity',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:water-percent',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
     }),
@@ -1619,7 +1592,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
-    'original_icon': 'mdi:thermometer',
+    'original_icon': None,
     'original_name': 'Temperature',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -1635,7 +1608,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Channel 1 Temperature',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:thermometer',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
     }),
@@ -1673,7 +1645,7 @@
     'options': dict({
     }),
     'original_device_class': None,
-    'original_icon': 'mdi:numeric',
+    'original_icon': None,
     'original_name': 'Channel number',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -1688,7 +1660,6 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Channel 2 Channel number',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:numeric',
     }),
     'context': <ANY>,
     'entity_id': 'sensor.channel_2_channel_number',
@@ -1726,7 +1697,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.HUMIDITY: 'humidity'>,
-    'original_icon': 'mdi:water-percent',
+    'original_icon': None,
     'original_name': 'Humidity',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -1742,7 +1713,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'humidity',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Channel 2 Humidity',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:water-percent',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
     }),
@@ -1785,7 +1755,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
-    'original_icon': 'mdi:thermometer',
+    'original_icon': None,
     'original_name': 'Temperature',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -1801,7 +1771,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Channel 2 Temperature',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:thermometer',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
     }),
@@ -1899,7 +1868,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.CO2: 'carbon_dioxide'>,
-    'original_icon': 'mdi:molecule-co2',
+    'original_icon': None,
     'original_name': 'Carbon dioxide (CO₂)',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -1915,7 +1884,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'carbon_dioxide',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'CO₂ sensor Carbon dioxide (CO₂)',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:molecule-co2',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PARTS_PER_MILLION: 'ppm'>,
     }),
@@ -2013,7 +1981,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.CO: 'carbon_monoxide'>,
-    'original_icon': 'mdi:molecule-co',
+    'original_icon': None,
     'original_name': 'Carbon monoxide (CO)',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -2029,7 +1997,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'carbon_monoxide',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'CO sensor Carbon monoxide (CO)',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:molecule-co',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PARTS_PER_MILLION: 'ppm'>,
     }),
@@ -2127,7 +2094,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.VOLATILE_ORGANIC_COMPOUNDS_PARTS: 'volatile_organic_compounds_parts'>,
-    'original_icon': 'mdi:molecule',
+    'original_icon': None,
     'original_name': 'Formaldehyde (HCHO)',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -2143,7 +2110,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'volatile_organic_compounds_parts',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'HCHO/VOC sensor Formaldehyde (HCHO)',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:molecule',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PARTS_PER_BILLION: 'ppb'>,
     }),
@@ -2189,7 +2155,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
-    'original_icon': 'mdi:air-filter',
+    'original_icon': None,
     'original_name': 'VOC level',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -2205,7 +2171,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'HCHO/VOC sensor VOC level',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:air-filter',
       <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
         <VOCLevel.UNHEALTHY: 'unhealthy'>,
         <VOCLevel.POOR: 'poor'>,
@@ -2253,7 +2218,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.DISTANCE: 'distance'>,
-    'original_icon': 'mdi:signal-distance-variant',
+    'original_icon': None,
     'original_name': 'Lightning (distance)',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -2269,7 +2234,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'distance',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Lightning sensor Lightning (distance)',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:signal-distance-variant',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfLength.KILOMETERS: 'km'>,
     }),
@@ -2307,7 +2271,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.TIMESTAMP: 'timestamp'>,
-    'original_icon': 'mdi:timer-star',
+    'original_icon': None,
     'original_name': 'Lightning (last strike time)',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -2323,7 +2287,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'timestamp',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Lightning sensor Lightning (last strike time)',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:timer-star',
     }),
     'context': <ANY>,
     'entity_id': 'sensor.lightning_sensor_lightning_last_strike_time',
@@ -2361,7 +2324,7 @@
     'options': dict({
     }),
     'original_device_class': None,
-    'original_icon': 'mdi:counter',
+    'original_icon': None,
     'original_name': 'Lightning (strike count during 1 day)',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -2376,7 +2339,6 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Lightning sensor Lightning (strike count during 1 day)',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:counter',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
     }),
     'context': <ANY>,
@@ -2415,7 +2377,7 @@
     'options': dict({
     }),
     'original_device_class': None,
-    'original_icon': 'mdi:counter',
+    'original_icon': None,
     'original_name': 'Lightning (strike count during 1 hour)',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -2430,7 +2392,6 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Lightning sensor Lightning (strike count during 1 hour)',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:counter',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
     }),
     'context': <ANY>,
@@ -2469,7 +2430,7 @@
     'options': dict({
     }),
     'original_device_class': None,
-    'original_icon': 'mdi:counter',
+    'original_icon': None,
     'original_name': 'Lightning (strike count during 30 minutes)',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -2484,7 +2445,6 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Lightning sensor Lightning (strike count during 30 minutes)',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:counter',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
     }),
     'context': <ANY>,
@@ -2523,7 +2483,7 @@
     'options': dict({
     }),
     'original_device_class': None,
-    'original_icon': 'mdi:counter',
+    'original_icon': None,
     'original_name': 'Lightning (strike count during 5 minutes)',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -2538,7 +2498,6 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Lightning sensor Lightning (strike count during 5 minutes)',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:counter',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
     }),
     'context': <ANY>,
@@ -2577,7 +2536,7 @@
     'options': dict({
     }),
     'original_device_class': None,
-    'original_icon': 'mdi:counter',
+    'original_icon': None,
     'original_name': 'Lightning (strike count last hour)',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -2592,7 +2551,6 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Lightning sensor Lightning (strike count last hour)',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:counter',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
     }),
     'context': <ANY>,
@@ -2648,7 +2606,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
-    'original_icon': 'mdi:sign-direction',
+    'original_icon': None,
     'original_name': 'Bearing',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -2664,7 +2622,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Bearing',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:sign-direction',
       <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
         <UnitOfDir.NNE: 'nne'>,
         <UnitOfDir.NE: 'ne'>,
@@ -2723,7 +2680,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
-    'original_icon': 'mdi:thermometer-lines',
+    'original_icon': None,
     'original_name': 'Dew point',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -2739,7 +2696,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Dew point',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:thermometer-lines',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
     }),
@@ -2782,7 +2738,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
-    'original_icon': 'mdi:thermometer',
+    'original_icon': None,
     'original_name': 'Feels like temperature',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -2798,7 +2754,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Feels like temperature',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:thermometer',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
     }),
@@ -2841,7 +2796,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
-    'original_icon': 'mdi:thermometer',
+    'original_icon': None,
     'original_name': 'Heat index',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -2857,7 +2812,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Heat index',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:thermometer',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
     }),
@@ -2897,7 +2851,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.HUMIDITY: 'humidity'>,
-    'original_icon': 'mdi:cloud-percent',
+    'original_icon': None,
     'original_name': 'Humidity',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -2913,7 +2867,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'humidity',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Humidity',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:cloud-percent',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
     }),
@@ -2956,7 +2909,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.PRECIPITATION_INTENSITY: 'precipitation_intensity'>,
-    'original_icon': 'mdi:weather-pouring',
+    'original_icon': None,
     'original_name': 'Rain rate',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -2972,7 +2925,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'precipitation_intensity',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Rain rate',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:weather-pouring',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfVolumetricFlux.MILLIMETERS_PER_HOUR: 'mm/h'>,
     }),
@@ -3015,7 +2967,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.PRECIPITATION: 'precipitation'>,
-    'original_icon': 'mdi:weather-pouring',
+    'original_icon': None,
     'original_name': 'Rainfall (daily total)',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -3031,7 +2983,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'precipitation',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Rainfall (daily total)',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:weather-pouring',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPrecipitationDepth.MILLIMETERS: 'mm'>,
     }),
@@ -3074,7 +3025,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.PRECIPITATION: 'precipitation'>,
-    'original_icon': 'mdi:weather-pouring',
+    'original_icon': None,
     'original_name': 'Rainfall (hourly total)',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -3090,7 +3041,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'precipitation',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Rainfall (hourly total)',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:weather-pouring',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPrecipitationDepth.MILLIMETERS: 'mm'>,
     }),
@@ -3133,7 +3083,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.PRECIPITATION: 'precipitation'>,
-    'original_icon': 'mdi:weather-pouring',
+    'original_icon': None,
     'original_name': 'Rainfall (monthly total)',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -3149,7 +3099,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'precipitation',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Rainfall (monthly total)',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:weather-pouring',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPrecipitationDepth.MILLIMETERS: 'mm'>,
     }),
@@ -3192,7 +3141,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.PRECIPITATION: 'precipitation'>,
-    'original_icon': 'mdi:weather-pouring',
+    'original_icon': None,
     'original_name': 'Rainfall (weekly total)',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -3208,7 +3157,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'precipitation',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Rainfall (weekly total)',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:weather-pouring',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPrecipitationDepth.MILLIMETERS: 'mm'>,
     }),
@@ -3251,7 +3199,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.PRECIPITATION: 'precipitation'>,
-    'original_icon': 'mdi:weather-pouring',
+    'original_icon': None,
     'original_name': 'Rainfall (yearly total)',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -3267,7 +3215,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'precipitation',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Rainfall (yearly total)',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:weather-pouring',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPrecipitationDepth.MILLIMETERS: 'mm'>,
     }),
@@ -3310,7 +3257,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.IRRADIANCE: 'irradiance'>,
-    'original_icon': 'mdi:weather-sunny',
+    'original_icon': None,
     'original_name': 'Solar irradiance',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -3326,7 +3273,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'irradiance',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Solar irradiance',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:weather-sunny',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfIrradiance.WATTS_PER_SQUARE_METER: 'W/m²'>,
     }),
@@ -3369,7 +3315,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
-    'original_icon': 'mdi:thermometer',
+    'original_icon': None,
     'original_name': 'Temperature',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -3385,7 +3331,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Temperature',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:thermometer',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
     }),
@@ -3425,7 +3370,7 @@
     'options': dict({
     }),
     'original_device_class': None,
-    'original_icon': 'mdi:sunglasses',
+    'original_icon': None,
     'original_name': 'UV index',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -3440,7 +3385,6 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor UV index',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:sunglasses',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'UV index',
     }),
@@ -3483,7 +3427,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
-    'original_icon': 'mdi:thermometer',
+    'original_icon': None,
     'original_name': 'Wet-bulb globe temperature',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -3499,7 +3443,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Wet-bulb globe temperature',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:thermometer',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
     }),
@@ -3542,7 +3485,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
-    'original_icon': 'mdi:thermometer',
+    'original_icon': None,
     'original_name': 'Wind chill',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -3558,7 +3501,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Wind chill',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:thermometer',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
     }),
@@ -3598,7 +3540,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.WIND_DIRECTION: 'wind_direction'>,
-    'original_icon': 'mdi:sign-direction',
+    'original_icon': None,
     'original_name': 'Wind direction',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -3614,7 +3556,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'wind_direction',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Wind direction',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:sign-direction',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT_ANGLE: 'measurement_angle'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '°',
     }),
@@ -3660,7 +3601,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.WIND_SPEED: 'wind_speed'>,
-    'original_icon': 'mdi:windsock',
+    'original_icon': None,
     'original_name': 'Wind gust',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -3676,7 +3617,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'wind_speed',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Wind gust',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:windsock',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfSpeed.KILOMETERS_PER_HOUR: 'km/h'>,
     }),
@@ -3722,7 +3662,7 @@
       }),
     }),
     'original_device_class': <SensorDeviceClass.WIND_SPEED: 'wind_speed'>,
-    'original_icon': 'mdi:weather-windy',
+    'original_icon': None,
     'original_name': 'Wind speed',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -3738,7 +3678,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'wind_speed',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outdoor sensor Wind speed',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:weather-windy',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfSpeed.KILOMETERS_PER_HOUR: 'km/h'>,
     }),
@@ -3836,7 +3775,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.PM10: 'pm10'>,
-    'original_icon': 'mdi:molecule',
+    'original_icon': None,
     'original_name': 'PM10',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -3852,7 +3791,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'pm10',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'PM sensor PM10',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:molecule',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfDensity.MICROGRAMS_PER_CUBIC_METER: 'μg/m³'>,
     }),
@@ -3892,7 +3830,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.AQI: 'aqi'>,
-    'original_icon': 'mdi:blur',
+    'original_icon': None,
     'original_name': 'PM10 AQI',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -3908,7 +3846,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'aqi',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'PM sensor PM10 AQI',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:blur',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
     }),
     'context': <ANY>,
@@ -3947,7 +3884,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.PM25: 'pm25'>,
-    'original_icon': 'mdi:molecule',
+    'original_icon': None,
     'original_name': 'PM2.5',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -3963,7 +3900,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'pm25',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'PM sensor PM2.5',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:molecule',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfDensity.MICROGRAMS_PER_CUBIC_METER: 'μg/m³'>,
     }),
@@ -4003,7 +3939,7 @@
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.AQI: 'aqi'>,
-    'original_icon': 'mdi:blur',
+    'original_icon': None,
     'original_name': 'PM2.5 AQI',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -4019,7 +3955,6 @@
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'aqi',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'PM sensor PM2.5 AQI',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:blur',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
     }),
     'context': <ANY>,
@@ -4056,7 +3991,7 @@
     'options': dict({
     }),
     'original_device_class': None,
-    'original_icon': 'mdi:numeric',
+    'original_icon': None,
     'original_name': 'Channel number',
     'platform': 'pws_wslink',
     'previous_unique_id': None,
@@ -4071,7 +4006,6 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Water leak sensor 1 Channel number',
-      <EntityStateAttribute.ICON: 'icon'>: 'mdi:numeric',
     }),
     'context': <ANY>,
     'entity_id': 'sensor.water_leak_sensor_1_channel_number',

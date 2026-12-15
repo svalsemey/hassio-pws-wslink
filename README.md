@@ -216,8 +216,8 @@ so your own list depends on the modules you actually own.
 | Temperature | sensor | ✅ | ✅ |
 | Humidity | sensor | ✅ | ✅ |
 | Dew point | sensor | ✅ | ✅ |
-| Apparent temperature | sensor | computed | ✅ |
-| Wind chill temperature | sensor | computed | ✅ |
+| Heat index | sensor | computed | ✅ |
+| Wind chill | sensor | computed | ✅ |
 | Feels like temperature | sensor | — | ✅ |
 | Wet-bulb globe temperature | sensor | — | ✅ |
 | Wind speed | sensor | ✅ | ✅ |

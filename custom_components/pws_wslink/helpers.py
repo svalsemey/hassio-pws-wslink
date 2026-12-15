@@ -1,6 +1,7 @@
 """Utils for Weather Station."""
 
 from collections.abc import Mapping
+from contextlib import suppress
 from datetime import datetime, timedelta
 import math
 import re
@@ -105,14 +106,25 @@ def ha_https_enabled(hass: HomeAssistant) -> bool:
     return bool(getattr(hass.http, "ssl_certificate", None))
 
 
+def to_number(value: Any) -> int | float | None:
+    """Convert a payload value to a number, None when it is not a finite one.
+
+    Values sent without decimals stay integers, so their state keeps the format
+    the station sent. Placeholders some stations send for a missing reading,
+    such as "--", give None instead of a state Home Assistant would refuse.
+    """
+    if isinstance(value, str):
+        with suppress(ValueError):
+            return int(value)
+    with suppress(TypeError, ValueError):
+        if math.isfinite(number := float(value)):
+            return number
+    return None
+
+
 def to_int(value: Any) -> int | None:
-    """Convert a payload value to int, None when missing or not a number."""
-    if value in (None, ""):
-        return None
-    try:
-        return int(float(value))
-    except TypeError, ValueError:
-        return None
+    """Convert a payload value to an integer, None when it is not a finite number."""
+    return None if (number := to_number(value)) is None else int(number)
 
 
 def minutes_since_to_timestamp(value: str | float | None) -> datetime | None:
@@ -177,83 +189,69 @@ def loaded_sensors(config_entry: ConfigEntry) -> list[str]:
     return config_entry.options.get(SENSORS_TO_LOAD) or []
 
 
-def wind_dir_to_text(deg: Any) -> UnitOfDir | None:
-    """Return wind direction in text representation.
+def wind_dir_to_text(degrees: Any) -> UnitOfDir | None:
+    """Return the compass point of a wind direction given in degrees.
 
-    Returns UnitOfDir or None
+    Each of the 16 points spans 22.5° centered on its direction, so north
+    spans from 348.75° to 11.25°.
     """
-
-    if deg in (None, ""):
-        return None
-    return AZIMUTH[int(abs((float(deg) - 11.25) % 360) / 22.5)]
+    return (
+        None
+        if (value := to_number(degrees)) is None
+        else AZIMUTH[int((value - 11.25) % 360 / 22.5)]
+    )
 
 
 def heat_index(data: Mapping[str, Any]) -> float | None:
-    """Return the NWS heat index computed from the outdoor temperature.
+    """Return the NWS heat index of the outdoor temperature and humidity.
 
-    Values are expected in Fahrenheit, as sent by PWS stations.
+    Values are in Fahrenheit, as sent by PWS stations. The simple formula is
+    used while its average with the temperature stays below 80 °F, then the
+    Rothfusz regression with its adjustments for very dry and very humid air,
+    as described on https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml.
     """
-
-    temp = data.get(OUTSIDE_TEMP, None)
-    rh = data.get(OUTSIDE_HUMIDITY, None)
-
-    if temp in (None, "") or rh in (None, ""):
+    if (temp := to_number(data.get(OUTSIDE_TEMP))) is None or (
+        rh := to_number(data.get(OUTSIDE_HUMIDITY))
+    ) is None:
         return None
 
-    temp = float(temp)
-    rh = float(rh)
+    if ((simple := 0.5 * (temp + 61 + (temp - 68) * 1.2 + rh * 0.094)) + temp) / 2 < 80:
+        return round(simple, 2)
 
-    adjustment = None
-
-    simple = 0.5 * (temp + 61.0 + ((temp - 68.0) * 1.2) + (rh * 0.094))
-    if ((simple + temp) / 2) > 80:
-        full_index = (
-            -42.379
-            + 2.04901523 * temp
-            + 10.14333127 * rh
-            - 0.22475541 * temp * rh
-            - 0.00683783 * temp * temp
-            - 0.05481717 * rh * rh
-            + 0.00122874 * temp * temp * rh
-            + 0.00085282 * temp * rh * rh
-            - 0.00000199 * temp * temp * rh * rh
-        )
-        if rh < 13 and 80 <= temp <= 112:
-            adjustment = ((13 - rh) / 4) * math.sqrt((17 - abs(temp - 95)) / 17)
-        elif rh > 85 and 80 <= temp <= 87:
-            adjustment = ((rh - 85) / 10) * ((87 - temp) / 5)
-
-        return round(full_index + (adjustment or 0.0), 2)
-
-    return round(simple, 2)
+    index = (
+        -42.379
+        + 2.04901523 * temp
+        + 10.14333127 * rh
+        - 0.22475541 * temp * rh
+        - 0.00683783 * temp * temp
+        - 0.05481717 * rh * rh
+        + 0.00122874 * temp * temp * rh
+        + 0.00085282 * temp * rh * rh
+        - 0.00000199 * temp * temp * rh * rh
+    )
+    if rh < 13 and 80 <= temp <= 112:
+        index -= (13 - rh) / 4 * math.sqrt((17 - abs(temp - 95)) / 17)
+    elif rh > 85 and 80 <= temp <= 87:
+        index += (rh - 85) / 10 * (87 - temp) / 5
+    return round(index, 2)
 
 
 def chill_index(data: Mapping[str, Any]) -> float | None:
-    """Return the NWS wind chill computed from temperature and wind speed.
+    """Return the NWS wind chill of the outdoor temperature and wind speed.
 
-    Values are expected in Fahrenheit and miles per hour, as sent by PWS stations.
+    Values are in Fahrenheit and miles per hour, as sent by PWS stations. The
+    formula is only defined below 50 °F with a wind above 3 mph, the
+    temperature itself is returned otherwise.
     """
-
-    temp = data.get(OUTSIDE_TEMP, None)
-    wind = data.get(WIND_SPEED, None)
-
-    if temp in (None, "") or wind in (None, ""):
+    if (temp := to_number(data.get(OUTSIDE_TEMP))) is None or (
+        wind := to_number(data.get(WIND_SPEED))
+    ) is None:
         return None
 
-    temp = float(temp)
-    wind = float(wind)
-
-    return (
-        round(
-            (
-                (35.7 + (0.6215 * temp))
-                - (35.75 * (wind**0.16))
-                + (0.4275 * (temp * (wind**0.16)))
-            ),
-            2,
-        )
-        if temp < 50 and wind > 3
-        else temp
+    if temp >= 50 or wind <= 3:
+        return temp
+    return round(
+        35.74 + 0.6215 * temp + (0.4275 * temp - 35.75) * math.pow(wind, 0.16), 2
     )
 
 

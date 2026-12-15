@@ -1,0 +1,63 @@
+{
+  "entity": {
+    "sensor": {
+      "channel_number": {
+        "default": "mdi:numeric"
+      },
+      "dew_point": {
+        "default": "mdi:thermometer-water"
+      },
+      "lightning_distance": {
+        "default": "mdi:signal-distance-variant"
+      },
+      "lightning_last_strike_time": {
+        "default": "mdi:weather-lightning"
+      },
+      "lightning_strike_count_during_1_day": {
+        "default": "mdi:counter"
+      },
+      "lightning_strike_count_during_1_hour": {
+        "default": "mdi:counter"
+      },
+      "lightning_strike_count_during_30_minutes": {
+        "default": "mdi:counter"
+      },
+      "lightning_strike_count_during_5_minutes": {
+        "default": "mdi:counter"
+      },
+      "lightning_strike_count_last_hour": {
+        "default": "mdi:counter"
+      },
+      "uv": {
+        "default": "mdi:sunglasses"
+      },
+      "voc": {
+        "default": "mdi:air-filter"
+      },
+      "wind_azimuth": {
+        "default": "mdi:compass-rose",
+        "state": {
+          "n": "mdi:arrow-down",
+          "nne": "mdi:arrow-bottom-left",
+          "ne": "mdi:arrow-bottom-left",
+          "ene": "mdi:arrow-left",
+          "e": "mdi:arrow-left",
+          "ese": "mdi:arrow-top-left",
+          "se": "mdi:arrow-top-left",
+          "sse": "mdi:arrow-up",
+          "s": "mdi:arrow-up",
+          "ssw": "mdi:arrow-top-right",
+          "sw": "mdi:arrow-top-right",
+          "wsw": "mdi:arrow-right",
+          "w": "mdi:arrow-right",
+          "wnw": "mdi:arrow-bottom-right",
+          "nw": "mdi:arrow-bottom-right",
+          "nnw": "mdi:arrow-down"
+        }
+      },
+      "wind_gust": {
+        "default": "mdi:windsock"
+      }
+    }
+  }
+}
