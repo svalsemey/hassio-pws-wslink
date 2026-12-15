@@ -4,8 +4,9 @@ Stations push their readings to the HTTP views of routes.py, which hand every
 authenticated payload to the coordinator of the config entry it belongs to.
 The coordinator remaps the payload to sensor keys, stabilizes the lightning
 values, records newly reported keys in the entry data so the platforms create
-their entities, and publishes the result to the entities. Every received
-payload is logged at debug level, without the station credentials.
+their entities, and publishes the result to the entities. The last payload
+received, without the station credentials, is kept with its time for the
+diagnostics and logged at debug level.
 
 The coordinator never polls: it has no update interval and its data stays
 None until the first payload after a start or a reload, which the entities use
@@ -14,6 +15,7 @@ to stay available while the station has not reported yet.
 
 from collections.abc import Mapping
 from dataclasses import dataclass
+from datetime import datetime
 from hmac import compare_digest
 import logging
 from typing import Any
@@ -22,6 +24,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
+from homeassistant.util import dt as dt_util
 
 from .const import (
     API_MODE,
@@ -74,6 +77,8 @@ class PwsWslinkCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.api_mode = ApiMode(config_entry.data[API_MODE])
         # Shared by the strike time and distance entities of this station.
         self.lightning = LightningTracker()
+        self.last_payload: dict[str, Any] | None = None
+        self.last_payload_time: datetime | None = None
 
     def credentials_match(self, station_id: str, station_password: str) -> bool:
         """Compare the payload credentials with the station ones.
@@ -121,8 +126,10 @@ class PwsWslinkCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def async_handle_payload(self, data: Mapping[str, Any]) -> None:
         """Process one authenticated payload coming from this station."""
+        self.last_payload = anonymize(data)
+        self.last_payload_time = dt_util.utcnow()
         _LOGGER.debug(
-            "Payload received by %s: %s", self.config_entry.title, anonymize(data)
+            "Payload received by %s: %s", self.config_entry.title, self.last_payload
         )
         items = (
             remap_items_wslink(data)

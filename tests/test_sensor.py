@@ -49,7 +49,7 @@ def frozen_time(freezer: FrozenDateTimeFactory) -> None:
 
 
 @pytest.mark.parametrize("api_mode", list(ApiMode))
-@pytest.mark.usefixtures("init_integration")
+@pytest.mark.usefixtures("entity_registry_enabled_by_default", "init_integration")
 async def test_entities(
     hass: HomeAssistant,
     entity_registry: er.EntityRegistry,
@@ -96,7 +96,7 @@ async def test_availability(hass: HomeAssistant, send_payload: PayloadSender) ->
     assert hass.states.get(HEAT_INDEX_SENSOR).state == STATE_UNAVAILABLE
 
 
-@pytest.mark.usefixtures("init_integration")
+@pytest.mark.usefixtures("entity_registry_enabled_by_default", "init_integration")
 async def test_discovery(
     hass: HomeAssistant,
     entity_registry: er.EntityRegistry,
@@ -190,3 +190,16 @@ async def test_invalid_value(
     assert (await send_payload(payload)).status == 200
 
     assert hass.states.get(entity_id).state == STATE_UNKNOWN
+
+
+@pytest.mark.parametrize("extra_data", [{SENSORS_TO_LOAD: ["ch1_temp"]}])
+@pytest.mark.usefixtures("init_integration")
+async def test_channel_number_disabled(
+    hass: HomeAssistant, entity_registry: er.EntityRegistry
+) -> None:
+    """Test that the static channel number sensor is disabled by default."""
+    assert hass.states.get(CHANNEL_NUMBER) is None
+    assert (
+        entity_registry.async_get(CHANNEL_NUMBER).disabled_by
+        is er.RegistryEntryDisabler.INTEGRATION
+    )

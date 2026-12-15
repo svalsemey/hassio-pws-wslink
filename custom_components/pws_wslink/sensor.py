@@ -453,6 +453,8 @@ class PwsWslinkChannelSensor(SensorEntity):
     _attr_should_poll = False
     _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_translation_key = "channel_number"
+    # The channel never changes, so the sensor is only useful on demand.
+    _attr_entity_registry_enabled_default = False
 
     def __init__(self, entry: PwsWslinkConfigEntry, module: str, channel: int) -> None:
         """Initialize the channel number sensor of one module."""

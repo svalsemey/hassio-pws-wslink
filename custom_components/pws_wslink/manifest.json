@@ -7,8 +7,9 @@
   "connectivity": ["network"],
   "dependencies": ["http"],
   "documentation": "https://github.com/svalsemey/hassio-pws-wslink#readme",
+  "integration_type": "hub",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/svalsemey/hassio-pws-wslink/issues",
   "requirements": [],
-  "version": "0.2.6"
+  "version": "0.2.7"
 }

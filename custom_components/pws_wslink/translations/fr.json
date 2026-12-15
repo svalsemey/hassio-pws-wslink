@@ -45,6 +45,9 @@
                 "description": "Les stations météo PWS/WSLink récentes exigent souvent HTTPS. Aucun HTTPS n’a été détecté dans les URL de votre Home Assistant. Si votre station envoie des données en HTTPS, installez l’add-on proxy WSLink ({url_wslink_addon}) ou utilisez votre propre proxy HTTPS.",
                 "data": {
                     "confirm_https": "Je comprends et je souhaite continuer"
+                },
+                "data_description": {
+                    "confirm_https": "Les stations récentes peuvent refuser d’envoyer leurs données tant que Home Assistant n’est pas accessible en HTTPS."
                 }
             }
         }

@@ -126,7 +126,7 @@ The base station is exposed as a hub device. Every module reported by the
 station becomes its own device attached to that hub: outdoor sensor, extra
 channels, lightning sensor, water leak sensors, air-quality sensors, and so on.
 Channel-based modules also expose a diagnostic sensor holding their channel
-number.
+number, disabled by default: enable it from the device page when needed.
 
 ### Removing a module
 
@@ -238,7 +238,7 @@ Thermo-hygrometer, pool and soil sensors. In PWS/WU mode these come from the
 | --- | --- | :---: | :---: |
 | Temperature | sensor | ✅ | ✅ |
 | Humidity | sensor | ✅ | ✅ |
-| Channel number | sensor (diagnostic) | ✅ | ✅ |
+| Channel number (disabled by default) | sensor (diagnostic) | ✅ | ✅ |
 | Battery | binary sensor | — | ✅ |
 
 ### WSLink-only modules

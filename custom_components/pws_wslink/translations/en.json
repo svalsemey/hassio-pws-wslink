@@ -45,6 +45,9 @@
                 "description": "Recent PWS/WSLink weather stations often require HTTPS. HTTPS was not detected on your Home Assistant URLs. If your station sends data over HTTPS, install the WSLink proxy add-on ({url_wslink_addon}) or use your own HTTPS reverse proxy.",
                 "data": {
                     "confirm_https": "I understand and want to continue"
+                },
+                "data_description": {
+                    "confirm_https": "Recent stations may refuse to send their data until Home Assistant is reachable over HTTPS."
                 }
             }
         }

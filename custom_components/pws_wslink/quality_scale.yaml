@@ -1,0 +1,126 @@
+rules:
+  # Bronze
+  action-setup:
+    status: exempt
+    comment: The integration registers no custom actions.
+  appropriate-polling:
+    status: exempt
+    comment: The stations push their payloads, the integration never polls.
+  brands: done
+  common-modules: done
+  config-flow-test-coverage: done
+  config-flow: done
+  dependency-transparency:
+    status: exempt
+    comment: The integration has no requirements.
+  docs-actions:
+    status: exempt
+    comment: The integration registers no custom actions.
+  docs-conditions:
+    status: exempt
+    comment: The integration provides no device conditions.
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions:
+    status: todo
+    comment: The README has no Removal section yet.
+  docs-triggers:
+    status: exempt
+    comment: The integration provides no device triggers.
+  entity-event-setup: done
+  entity-unique-id: done
+  has-entity-name: done
+  runtime-data: done
+  test-before-configure:
+    status: exempt
+    comment: >-
+      Home Assistant never connects to the station, which pushes its payloads,
+      so there is no connection to test; the flow rejects placeholder and
+      identical credentials.
+  test-before-setup:
+    status: exempt
+    comment: >-
+      There is no connection to test, the station pushes its payloads; the
+      setup is retried when the HTTP endpoints cannot be registered.
+  unique-config-entry: done
+
+  # Silver
+  action-exceptions:
+    status: exempt
+    comment: The integration registers no custom actions.
+  config-entry-unloading: done
+  docs-configuration-parameters:
+    status: exempt
+    comment: The integration has no options.
+  docs-installation-parameters: done
+  entity-unavailable:
+    status: todo
+    comment: >-
+      Entities become unavailable when the payload omits their values or
+      reports their module as disconnected, but not yet when the station
+      stops pushing altogether.
+  integration-owner: done
+  log-when-unavailable:
+    status: todo
+    comment: Nothing is logged yet when the station stops pushing, nor when it resumes.
+  parallel-updates: done
+  reauthentication-flow:
+    status: exempt
+    comment: >-
+      Home Assistant never authenticates to the station: the credentials are
+      only compared with those of the pushed payloads, and the reconfigure
+      step changes them.
+  test-coverage: done
+
+  # Gold
+  devices: done
+  diagnostics: done
+  discovery-update-info:
+    status: exempt
+    comment: The stations cannot be discovered, they are set up to push to Home Assistant.
+  discovery:
+    status: exempt
+    comment: The stations cannot be discovered, they are set up to push to Home Assistant.
+  docs-data-update:
+    status: todo
+    comment: The README has no Data updates section yet.
+  docs-examples:
+    status: todo
+    comment: The README has no Examples section yet.
+  docs-known-limitations:
+    status: todo
+    comment: The README has no Known limitations section yet.
+  docs-supported-devices: done
+  docs-supported-functions: done
+  docs-troubleshooting: done
+  docs-use-cases:
+    status: todo
+    comment: The README has no Use cases section yet.
+  dynamic-devices: done
+  entity-category: done
+  entity-device-class: done
+  entity-disabled-by-default: done
+  entity-translations: done
+  exception-translations: done
+  icon-translations: done
+  reconfiguration-flow: done
+  repair-issues:
+    status: exempt
+    comment: >-
+      No problem calls for a user action Home Assistant could guide: wrong
+      credentials sent by a station are rejected and logged by the HTTP server.
+  stale-devices:
+    status: done
+    comment: >-
+      A module can be disconnected for a while and come back, so module
+      devices are not removed automatically but can be removed from their
+      device page, and come back once the station reports them again.
+
+  # Platinum
+  async-dependency:
+    status: exempt
+    comment: The integration has no requirements.
+  inject-websession:
+    status: exempt
+    comment: The integration makes no HTTP request, it only receives payloads.
+  strict-typing: done
