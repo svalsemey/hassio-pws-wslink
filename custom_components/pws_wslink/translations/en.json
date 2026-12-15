@@ -42,7 +42,7 @@
             },
             "https_warning": {
                 "title": "Non-HTTPS Home Assistant",
-                "description": "Recent PWS/WSLink weather stations often require HTTPS. HTTPS was not detected on your Home Assistant URLs. If your station sends data over HTTPS, install the WSLink proxy add-on ({url_wslink_addon}) or use your own HTTPS reverse proxy.",
+                "description": "Recent PWS/WSLink weather stations often require HTTPS. HTTPS was not detected on your Home Assistant URLs. If your station sends data over HTTPS, install the WSLink proxy app ({url_wslink_addon}) or use your own HTTPS reverse proxy.",
                 "data": {
                     "confirm_https": "I understand and want to continue"
                 },

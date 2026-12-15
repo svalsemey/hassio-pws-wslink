@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Troubleshooting guide
+    url: https://github.com/svalsemey/hassio-pws-wslink#troubleshooting
+    about: Most setup problems, such as no data arriving, are solved there.

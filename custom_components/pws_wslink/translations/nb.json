@@ -1,0 +1,254 @@
+{
+    "config": {
+        "error": {
+            "valid_station_id": "Oppgi en gyldig stasjons-ID.",
+            "valid_station_password": "Oppgi et gyldig stasjonspassord.",
+            "valid_credentials_match": "Stasjons-ID og passord må være forskjellige.",
+            "duplicate_station": "En annen værstasjon er allerede konfigurert med denne stasjons-ID-en.",
+            "confirm_https": "Bekreft før du fortsetter."
+        },
+        "abort": {
+            "already_configured": "En værstasjon er allerede konfigurert med denne stasjons-ID-en.",
+            "reconfigure_successful": "Værstasjonen ble rekonfigurert."
+        },
+        "step": {
+            "user": {
+                "description": "Oppgi stasjons-ID og passord for én værstasjon. Legg til integrasjonen på nytt for å konfigurere en annen stasjon.",
+                "title": "Konfigurer tilgang til værstasjonen",
+                "data": {
+                    "station_id": "Stasjons-ID",
+                    "station_password": "Stasjonspassord",
+                    "api_mode": "API-modus"
+                },
+                "data_description": {
+                    "station_id": "Stasjons-ID-en du har angitt i værstasjonen din.",
+                    "station_password": "Passordet du har angitt i værstasjonen din.",
+                    "api_mode": "Velg hvilken protokoll stasjonen din bruker til å sende data."
+                }
+            },
+            "reconfigure": {
+                "title": "Rekonfigurer værstasjonen",
+                "description": "Oppdater stasjons-ID, passord eller protokoll etter at du har endret dem på værstasjonen.",
+                "data": {
+                    "station_id": "Stasjons-ID",
+                    "station_password": "Stasjonspassord",
+                    "api_mode": "API-modus"
+                },
+                "data_description": {
+                    "station_id": "Stasjons-ID-en du har angitt i værstasjonen din.",
+                    "station_password": "Passordet du har angitt i værstasjonen din.",
+                    "api_mode": "Velg hvilken protokoll stasjonen din bruker til å sende data."
+                }
+            },
+            "https_warning": {
+                "title": "Home Assistant uten HTTPS",
+                "description": "Nyere PWS/WSLink-værstasjoner krever ofte HTTPS. HTTPS ble ikke oppdaget i URL-ene til Home Assistant. Hvis stasjonen din sender data via HTTPS, må du installere appen WSLink-proxy ({url_wslink_addon}) eller bruke din egen omvendte HTTPS-proxy.",
+                "data": {
+                    "confirm_https": "Jeg forstår og vil fortsette"
+                },
+                "data_description": {
+                    "confirm_https": "Nyere stasjoner kan nekte å sende data så lenge Home Assistant ikke er tilgjengelig via HTTPS."
+                }
+            }
+        }
+    },
+    "selector": {
+        "api_mode": {
+            "options": {
+                "pws": "PWS / WeatherUnderground",
+                "wslink": "WS-Link"
+            }
+        }
+    },
+    "device": {
+        "hub": {
+            "name": "Basestasjon"
+        },
+        "type1": {
+            "name": "Utendørssensor"
+        },
+        "type234": {
+            "name": "Kanal {channel}"
+        },
+        "type5": {
+            "name": "Lyndetektor"
+        },
+        "type6": {
+            "name": "Vannlekkasjesensor {channel}"
+        },
+        "type8": {
+            "name": "Svevestøvsensor"
+        },
+        "type9": {
+            "name": "HCHO/VOC-sensor"
+        },
+        "type10": {
+            "name": "CO₂-sensor"
+        },
+        "type11": {
+            "name": "CO-sensor"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery": {
+                "name": "Batteri"
+            },
+            "water_leak": {
+                "name": "Vannlekkasje"
+            }
+        },
+        "sensor": {
+            "temperature": {
+                "name": "Temperatur"
+            },
+            "humidity": {
+                "name": "Luftfuktighet"
+            },
+            "battery": {
+                "name": "Batteri"
+            },
+            "channel_number": {
+                "name": "Kanalnummer"
+            },
+            "uv": {
+                "name": "UV-indeks"
+            },
+            "baro_pressure": {
+                "name": "Lufttrykk"
+            },
+            "dew_point": {
+                "name": "Duggpunkt"
+            },
+            "wind_speed": {
+                "name": "Vindhastighet"
+            },
+            "wind_gust": {
+                "name": "Vindkast"
+            },
+            "wind_dir": {
+                "name": "Vindretning"
+            },
+            "wind_azimuth": {
+                "name": "Vindretning (himmelretning)",
+                "state": {
+                    "n": "N",
+                    "nne": "NNØ",
+                    "ne": "NØ",
+                    "ene": "ØNØ",
+                    "e": "Ø",
+                    "ese": "ØSØ",
+                    "se": "SØ",
+                    "sse": "SSØ",
+                    "s": "S",
+                    "ssw": "SSV",
+                    "sw": "SV",
+                    "wsw": "VSV",
+                    "w": "V",
+                    "wnw": "VNV",
+                    "nw": "NV",
+                    "nnw": "NNV"
+                }
+            },
+            "rain_rate": {
+                "name": "Nedbørsintensitet"
+            },
+            "rainfall_hourly": {
+                "name": "Nedbør (timesum)"
+            },
+            "rainfall_daily": {
+                "name": "Nedbør (døgnsum)"
+            },
+            "rainfall_weekly": {
+                "name": "Nedbør (ukesum)"
+            },
+            "rainfall_monthly": {
+                "name": "Nedbør (månedssum)"
+            },
+            "rainfall_yearly": {
+                "name": "Nedbør (årssum)"
+            },
+            "solar_radiation": {
+                "name": "Solinnstråling"
+            },
+            "heat_index": {
+                "name": "Varmeindeks"
+            },
+            "feels_like": {
+                "name": "Følt temperatur"
+            },
+            "chill_index": {
+                "name": "Vindavkjøling"
+            },
+            "wbgt_temp": {
+                "name": "Våt globetemperatur"
+            },
+            "lightning_last_strike_time": {
+                "name": "Lyn (tidspunkt for siste nedslag)"
+            },
+            "lightning_distance": {
+                "name": "Lyn (avstand)"
+            },
+            "lightning_strike_count_last_hour": {
+                "name": "Lyn (antall nedslag siste time)"
+            },
+            "lightning_strike_count_during_5_minutes": {
+                "name": "Lyn (antall nedslag på 5 minutter)"
+            },
+            "lightning_strike_count_during_30_minutes": {
+                "name": "Lyn (antall nedslag på 30 minutter)"
+            },
+            "lightning_strike_count_during_1_hour": {
+                "name": "Lyn (antall nedslag på 1 time)"
+            },
+            "lightning_strike_count_during_1_day": {
+                "name": "Lyn (antall nedslag på 1 døgn)"
+            },
+            "pm25": {
+                "name": "PM2.5"
+            },
+            "pm10": {
+                "name": "PM10"
+            },
+            "pm25_aqi": {
+                "name": "Luftkvalitetsindeks PM2.5 (AQI)"
+            },
+            "pm10_aqi": {
+                "name": "Luftkvalitetsindeks PM10 (AQI)"
+            },
+            "hcho": {
+                "name": "Formaldehyd (HCHO)"
+            },
+            "voc": {
+                "name": "VOC-nivå",
+                "state": {
+                    "unhealthy": "Usunn",
+                    "poor": "Dårlig",
+                    "moderate": "Moderat",
+                    "good": "God",
+                    "excellent": "Utmerket"
+                }
+            },
+            "co2": {
+                "name": "Karbondioksid (CO₂)"
+            },
+            "co": {
+                "name": "Karbonmonoksid (CO)"
+            }
+        }
+    },
+    "exceptions": {
+        "station_silent": {
+            "message": "Ingen data mottatt fra værstasjonen {station} på {minutes} minutter."
+        },
+        "views_unavailable": {
+            "message": "Værstasjonens endepunkter kunne ikke registreres: {error}"
+        },
+        "new_modules_title": {
+            "message": "Nye moduler for værstasjonen oppdaget"
+        },
+        "new_modules": {
+            "message": "Følgende moduler ble oppdaget og lagt til:\n\n{modules}"
+        }
+    }
+}

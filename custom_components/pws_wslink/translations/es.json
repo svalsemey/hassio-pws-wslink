@@ -1,0 +1,254 @@
+{
+    "config": {
+        "error": {
+            "valid_station_id": "Introduce un ID de estación válido.",
+            "valid_station_password": "Introduce una contraseña de estación válida.",
+            "valid_credentials_match": "El ID de estación y la contraseña deben ser diferentes.",
+            "duplicate_station": "Ya hay otra estación meteorológica configurada con este ID de estación.",
+            "confirm_https": "Confirma antes de continuar."
+        },
+        "abort": {
+            "already_configured": "Ya hay una estación meteorológica configurada con este ID de estación.",
+            "reconfigure_successful": "La estación meteorológica se ha reconfigurado correctamente."
+        },
+        "step": {
+            "user": {
+                "description": "Introduce el ID de estación y la contraseña de una estación meteorológica. Vuelve a añadir la integración para configurar otra estación.",
+                "title": "Configurar el acceso a la estación meteorológica",
+                "data": {
+                    "station_id": "ID de estación",
+                    "station_password": "Contraseña de estación",
+                    "api_mode": "Modo de API"
+                },
+                "data_description": {
+                    "station_id": "El ID de estación que has definido en tu estación meteorológica.",
+                    "station_password": "La contraseña que has definido en tu estación meteorológica.",
+                    "api_mode": "Selecciona el protocolo que usa tu estación para enviar los datos."
+                }
+            },
+            "reconfigure": {
+                "title": "Reconfigurar la estación meteorológica",
+                "description": "Actualiza el ID de estación, la contraseña o el protocolo después de cambiarlos en la estación meteorológica.",
+                "data": {
+                    "station_id": "ID de estación",
+                    "station_password": "Contraseña de estación",
+                    "api_mode": "Modo de API"
+                },
+                "data_description": {
+                    "station_id": "El ID de estación que has definido en tu estación meteorológica.",
+                    "station_password": "La contraseña que has definido en tu estación meteorológica.",
+                    "api_mode": "Selecciona el protocolo que usa tu estación para enviar los datos."
+                }
+            },
+            "https_warning": {
+                "title": "Home Assistant sin HTTPS",
+                "description": "Las estaciones meteorológicas PWS/WSLink recientes suelen requerir HTTPS. No se ha detectado HTTPS en las URL de tu Home Assistant. Si tu estación envía los datos por HTTPS, instala la aplicación proxy WSLink ({url_wslink_addon}) o usa tu propio proxy inverso HTTPS.",
+                "data": {
+                    "confirm_https": "Lo entiendo y quiero continuar"
+                },
+                "data_description": {
+                    "confirm_https": "Las estaciones recientes pueden negarse a enviar sus datos mientras Home Assistant no sea accesible por HTTPS."
+                }
+            }
+        }
+    },
+    "selector": {
+        "api_mode": {
+            "options": {
+                "pws": "PWS / WeatherUnderground",
+                "wslink": "WS-Link"
+            }
+        }
+    },
+    "device": {
+        "hub": {
+            "name": "Estación base"
+        },
+        "type1": {
+            "name": "Sensor exterior"
+        },
+        "type234": {
+            "name": "Canal {channel}"
+        },
+        "type5": {
+            "name": "Detector de rayos"
+        },
+        "type6": {
+            "name": "Detector de fugas de agua {channel}"
+        },
+        "type8": {
+            "name": "Sensor PM2.5/PM10"
+        },
+        "type9": {
+            "name": "Sensor HCHO/COV"
+        },
+        "type10": {
+            "name": "Sensor de CO₂"
+        },
+        "type11": {
+            "name": "Detector de monóxido de carbono"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery": {
+                "name": "Batería"
+            },
+            "water_leak": {
+                "name": "Fuga de agua"
+            }
+        },
+        "sensor": {
+            "temperature": {
+                "name": "Temperatura"
+            },
+            "humidity": {
+                "name": "Humedad"
+            },
+            "battery": {
+                "name": "Batería"
+            },
+            "channel_number": {
+                "name": "Número de canal"
+            },
+            "uv": {
+                "name": "Índice UV"
+            },
+            "baro_pressure": {
+                "name": "Presión barométrica"
+            },
+            "dew_point": {
+                "name": "Punto de rocío"
+            },
+            "wind_speed": {
+                "name": "Viento (velocidad)"
+            },
+            "wind_gust": {
+                "name": "Viento (ráfagas)"
+            },
+            "wind_dir": {
+                "name": "Viento (dirección)"
+            },
+            "wind_azimuth": {
+                "name": "Viento (orientación)",
+                "state": {
+                    "n": "N",
+                    "nne": "NNE",
+                    "ne": "NE",
+                    "ene": "ENE",
+                    "e": "E",
+                    "ese": "ESE",
+                    "se": "SE",
+                    "sse": "SSE",
+                    "s": "S",
+                    "ssw": "SSO",
+                    "sw": "SO",
+                    "wsw": "OSO",
+                    "w": "O",
+                    "wnw": "ONO",
+                    "nw": "NO",
+                    "nnw": "NNO"
+                }
+            },
+            "rain_rate": {
+                "name": "Precipitación (intensidad)"
+            },
+            "rainfall_hourly": {
+                "name": "Precipitación (acumulado horario)"
+            },
+            "rainfall_daily": {
+                "name": "Precipitación (acumulado diario)"
+            },
+            "rainfall_weekly": {
+                "name": "Precipitación (acumulado semanal)"
+            },
+            "rainfall_monthly": {
+                "name": "Precipitación (acumulado mensual)"
+            },
+            "rainfall_yearly": {
+                "name": "Precipitación (acumulado anual)"
+            },
+            "solar_radiation": {
+                "name": "Irradiancia solar"
+            },
+            "heat_index": {
+                "name": "Índice de calor"
+            },
+            "feels_like": {
+                "name": "Sensación térmica"
+            },
+            "chill_index": {
+                "name": "Enfriamiento por viento"
+            },
+            "wbgt_temp": {
+                "name": "Temperatura de globo y bulbo húmedo"
+            },
+            "lightning_last_strike_time": {
+                "name": "Rayos (hora del último impacto)"
+            },
+            "lightning_distance": {
+                "name": "Rayos (distancia)"
+            },
+            "lightning_strike_count_last_hour": {
+                "name": "Rayos (número de impactos en la última hora)"
+            },
+            "lightning_strike_count_during_5_minutes": {
+                "name": "Rayos (número de impactos en 5 minutos)"
+            },
+            "lightning_strike_count_during_30_minutes": {
+                "name": "Rayos (número de impactos en 30 minutos)"
+            },
+            "lightning_strike_count_during_1_hour": {
+                "name": "Rayos (número de impactos en 1 hora)"
+            },
+            "lightning_strike_count_during_1_day": {
+                "name": "Rayos (número de impactos en 1 día)"
+            },
+            "pm25": {
+                "name": "PM2.5"
+            },
+            "pm10": {
+                "name": "PM10"
+            },
+            "pm25_aqi": {
+                "name": "Índice de calidad del aire PM2.5 (AQI)"
+            },
+            "pm10_aqi": {
+                "name": "Índice de calidad del aire PM10 (AQI)"
+            },
+            "hcho": {
+                "name": "Formaldehído (HCHO)"
+            },
+            "voc": {
+                "name": "Nivel de COV",
+                "state": {
+                    "unhealthy": "Perjudicial",
+                    "poor": "Deficiente",
+                    "moderate": "Moderado",
+                    "good": "Bueno",
+                    "excellent": "Excelente"
+                }
+            },
+            "co2": {
+                "name": "Dióxido de carbono (CO₂)"
+            },
+            "co": {
+                "name": "Monóxido de carbono (CO)"
+            }
+        }
+    },
+    "exceptions": {
+        "station_silent": {
+            "message": "No se han recibido datos de la estación meteorológica {station} desde hace {minutes} minutos."
+        },
+        "views_unavailable": {
+            "message": "No se han podido registrar los puntos de conexión de la estación meteorológica: {error}"
+        },
+        "new_modules_title": {
+            "message": "Nuevos módulos de la estación meteorológica detectados"
+        },
+        "new_modules": {
+            "message": "Se han detectado y añadido los siguientes módulos:\n\n{modules}"
+        }
+    }
+}

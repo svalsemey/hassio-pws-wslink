@@ -1,0 +1,254 @@
+{
+    "config": {
+        "error": {
+            "valid_station_id": "Zadajte platné ID stanice.",
+            "valid_station_password": "Zadajte platné heslo stanice.",
+            "valid_credentials_match": "ID stanice a heslo sa musia líšiť.",
+            "duplicate_station": "S týmto ID stanice je už nakonfigurovaná iná meteostanica.",
+            "confirm_https": "Pred pokračovaním prosím potvrďte."
+        },
+        "abort": {
+            "already_configured": "Meteostanica s týmto ID stanice je už nakonfigurovaná.",
+            "reconfigure_successful": "Meteostanica bola úspešne prekonfigurovaná."
+        },
+        "step": {
+            "user": {
+                "description": "Zadajte ID stanice a heslo jednej meteostanice. Ak chcete nakonfigurovať ďalšiu stanicu, pridajte integráciu znova.",
+                "title": "Nakonfigurovať prístup k meteostanici",
+                "data": {
+                    "station_id": "ID stanice",
+                    "station_password": "Heslo stanice",
+                    "api_mode": "Režim API"
+                },
+                "data_description": {
+                    "station_id": "ID stanice, ktoré ste nastavili vo svojej meteostanici.",
+                    "station_password": "Heslo, ktoré ste nastavili vo svojej meteostanici.",
+                    "api_mode": "Vyberte protokol, ktorým vaša stanica odosiela údaje."
+                }
+            },
+            "reconfigure": {
+                "title": "Prekonfigurovať meteostanicu",
+                "description": "Aktualizujte ID stanice, heslo alebo protokol po tom, ako ste ich zmenili v meteostanici.",
+                "data": {
+                    "station_id": "ID stanice",
+                    "station_password": "Heslo stanice",
+                    "api_mode": "Režim API"
+                },
+                "data_description": {
+                    "station_id": "ID stanice, ktoré ste nastavili vo svojej meteostanici.",
+                    "station_password": "Heslo, ktoré ste nastavili vo svojej meteostanici.",
+                    "api_mode": "Vyberte protokol, ktorým vaša stanica odosiela údaje."
+                }
+            },
+            "https_warning": {
+                "title": "Home Assistant bez HTTPS",
+                "description": "Novšie meteostanice PWS/WSLink často vyžadujú HTTPS. V adresách URL vášho Home Assistant sa nezistil protokol HTTPS. Ak vaša stanica odosiela údaje cez HTTPS, nainštalujte aplikáciu WSLink proxy ({url_wslink_addon}) alebo použite vlastný reverzný proxy server HTTPS.",
+                "data": {
+                    "confirm_https": "Rozumiem a chcem pokračovať"
+                },
+                "data_description": {
+                    "confirm_https": "Novšie stanice môžu odmietať odosielať údaje, kým nebude Home Assistant dostupný cez HTTPS."
+                }
+            }
+        }
+    },
+    "selector": {
+        "api_mode": {
+            "options": {
+                "pws": "PWS / WeatherUnderground",
+                "wslink": "WS-Link"
+            }
+        }
+    },
+    "device": {
+        "hub": {
+            "name": "Základňová stanica"
+        },
+        "type1": {
+            "name": "Vonkajší snímač"
+        },
+        "type234": {
+            "name": "Kanál {channel}"
+        },
+        "type5": {
+            "name": "Snímač bleskov"
+        },
+        "type6": {
+            "name": "Snímač úniku vody {channel}"
+        },
+        "type8": {
+            "name": "Snímač PM2.5/PM10"
+        },
+        "type9": {
+            "name": "Snímač HCHO/VOC"
+        },
+        "type10": {
+            "name": "Snímač CO₂"
+        },
+        "type11": {
+            "name": "Snímač CO"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery": {
+                "name": "Batéria"
+            },
+            "water_leak": {
+                "name": "Únik vody"
+            }
+        },
+        "sensor": {
+            "temperature": {
+                "name": "Teplota"
+            },
+            "humidity": {
+                "name": "Vlhkosť"
+            },
+            "battery": {
+                "name": "Batéria"
+            },
+            "channel_number": {
+                "name": "Číslo kanála"
+            },
+            "uv": {
+                "name": "UV index"
+            },
+            "baro_pressure": {
+                "name": "Barometrický tlak"
+            },
+            "dew_point": {
+                "name": "Rosný bod"
+            },
+            "wind_speed": {
+                "name": "Rýchlosť vetra"
+            },
+            "wind_gust": {
+                "name": "Nárazy vetra"
+            },
+            "wind_dir": {
+                "name": "Smer vetra"
+            },
+            "wind_azimuth": {
+                "name": "Smer vetra (svetová strana)",
+                "state": {
+                    "n": "S",
+                    "nne": "SSV",
+                    "ne": "SV",
+                    "ene": "VSV",
+                    "e": "V",
+                    "ese": "VJV",
+                    "se": "JV",
+                    "sse": "JJV",
+                    "s": "J",
+                    "ssw": "JJZ",
+                    "sw": "JZ",
+                    "wsw": "ZJZ",
+                    "w": "Z",
+                    "wnw": "ZSZ",
+                    "nw": "SZ",
+                    "nnw": "SSZ"
+                }
+            },
+            "rain_rate": {
+                "name": "Intenzita zrážok"
+            },
+            "rainfall_hourly": {
+                "name": "Zrážky (hodinový úhrn)"
+            },
+            "rainfall_daily": {
+                "name": "Zrážky (denný úhrn)"
+            },
+            "rainfall_weekly": {
+                "name": "Zrážky (týždenný úhrn)"
+            },
+            "rainfall_monthly": {
+                "name": "Zrážky (mesačný úhrn)"
+            },
+            "rainfall_yearly": {
+                "name": "Zrážky (ročný úhrn)"
+            },
+            "solar_radiation": {
+                "name": "Intenzita slnečného žiarenia"
+            },
+            "heat_index": {
+                "name": "Tepelný index"
+            },
+            "feels_like": {
+                "name": "Pocitová teplota"
+            },
+            "chill_index": {
+                "name": "Ochladenie vetrom"
+            },
+            "wbgt_temp": {
+                "name": "Teplota mokrého guľového teplomera"
+            },
+            "lightning_last_strike_time": {
+                "name": "Blesky (čas posledného úderu)"
+            },
+            "lightning_distance": {
+                "name": "Blesky (vzdialenosť)"
+            },
+            "lightning_strike_count_last_hour": {
+                "name": "Blesky (počet úderov za poslednú hodinu)"
+            },
+            "lightning_strike_count_during_5_minutes": {
+                "name": "Blesky (počet úderov za 5 minút)"
+            },
+            "lightning_strike_count_during_30_minutes": {
+                "name": "Blesky (počet úderov za 30 minút)"
+            },
+            "lightning_strike_count_during_1_hour": {
+                "name": "Blesky (počet úderov za 1 hodinu)"
+            },
+            "lightning_strike_count_during_1_day": {
+                "name": "Blesky (počet úderov za 1 deň)"
+            },
+            "pm25": {
+                "name": "PM2.5"
+            },
+            "pm10": {
+                "name": "PM10"
+            },
+            "pm25_aqi": {
+                "name": "Index kvality ovzdušia PM2.5 (AQI)"
+            },
+            "pm10_aqi": {
+                "name": "Index kvality ovzdušia PM10 (AQI)"
+            },
+            "hcho": {
+                "name": "Formaldehyd (HCHO)"
+            },
+            "voc": {
+                "name": "Úroveň VOC",
+                "state": {
+                    "unhealthy": "Nezdravá",
+                    "poor": "Zlá",
+                    "moderate": "Mierna",
+                    "good": "Dobrá",
+                    "excellent": "Výborná"
+                }
+            },
+            "co2": {
+                "name": "Oxid uhličitý (CO₂)"
+            },
+            "co": {
+                "name": "Oxid uhoľnatý (CO)"
+            }
+        }
+    },
+    "exceptions": {
+        "station_silent": {
+            "message": "Z meteostanice {station} neboli prijaté žiadne údaje počas {minutes} min."
+        },
+        "views_unavailable": {
+            "message": "Koncové body meteostanice sa nepodarilo zaregistrovať: {error}"
+        },
+        "new_modules_title": {
+            "message": "Zistené nové moduly meteostanice"
+        },
+        "new_modules": {
+            "message": "Boli zistené a pridané tieto moduly:\n\n{modules}"
+        }
+    }
+}

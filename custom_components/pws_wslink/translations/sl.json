@@ -1,0 +1,254 @@
+{
+    "config": {
+        "error": {
+            "valid_station_id": "Vnesite veljaven ID postaje.",
+            "valid_station_password": "Vnesite veljavno geslo postaje.",
+            "valid_credentials_match": "ID postaje in geslo morata biti različna.",
+            "duplicate_station": "Druga vremenska postaja je že konfigurirana s tem ID-jem postaje.",
+            "confirm_https": "Pred nadaljevanjem potrdite."
+        },
+        "abort": {
+            "already_configured": "Vremenska postaja s tem ID-jem postaje je že konfigurirana.",
+            "reconfigure_successful": "Vremenska postaja je bila uspešno ponovno konfigurirana."
+        },
+        "step": {
+            "user": {
+                "description": "Vnesite ID postaje in geslo ene vremenske postaje. Za konfiguracijo dodatne postaje znova dodajte integracijo.",
+                "title": "Konfigurirajte dostop do vremenske postaje",
+                "data": {
+                    "station_id": "ID postaje",
+                    "station_password": "Geslo postaje",
+                    "api_mode": "Način API"
+                },
+                "data_description": {
+                    "station_id": "ID postaje, ki ste ga nastavili v svoji vremenski postaji.",
+                    "station_password": "Geslo, ki ste ga nastavili v svoji vremenski postaji.",
+                    "api_mode": "Izberite protokol, ki ga vaša postaja uporablja za pošiljanje podatkov."
+                }
+            },
+            "reconfigure": {
+                "title": "Ponovno konfigurirajte vremensko postajo",
+                "description": "Posodobite ID postaje, geslo ali protokol, potem ko ste jih spremenili v vremenski postaji.",
+                "data": {
+                    "station_id": "ID postaje",
+                    "station_password": "Geslo postaje",
+                    "api_mode": "Način API"
+                },
+                "data_description": {
+                    "station_id": "ID postaje, ki ste ga nastavili v svoji vremenski postaji.",
+                    "station_password": "Geslo, ki ste ga nastavili v svoji vremenski postaji.",
+                    "api_mode": "Izberite protokol, ki ga vaša postaja uporablja za pošiljanje podatkov."
+                }
+            },
+            "https_warning": {
+                "title": "Home Assistant brez HTTPS",
+                "description": "Novejše vremenske postaje PWS/WSLink pogosto zahtevajo HTTPS. V naslovih URL vašega Home Assistanta ni bil zaznan HTTPS. Če vaša postaja pošilja podatke prek HTTPS, namestite aplikacijo WSLink proxy ({url_wslink_addon}) ali uporabite lasten obratni posredniški strežnik HTTPS.",
+                "data": {
+                    "confirm_https": "Razumem in želim nadaljevati"
+                },
+                "data_description": {
+                    "confirm_https": "Novejše postaje morda ne bodo pošiljale podatkov, dokler Home Assistant ne bo dosegljiv prek HTTPS."
+                }
+            }
+        }
+    },
+    "selector": {
+        "api_mode": {
+            "options": {
+                "pws": "PWS / WeatherUnderground",
+                "wslink": "WS-Link"
+            }
+        }
+    },
+    "device": {
+        "hub": {
+            "name": "Bazna postaja"
+        },
+        "type1": {
+            "name": "Zunanji senzor"
+        },
+        "type234": {
+            "name": "Kanal {channel}"
+        },
+        "type5": {
+            "name": "Senzor strel"
+        },
+        "type6": {
+            "name": "Senzor puščanja vode {channel}"
+        },
+        "type8": {
+            "name": "Senzor PM2.5/PM10"
+        },
+        "type9": {
+            "name": "Senzor HCHO/HOS"
+        },
+        "type10": {
+            "name": "Senzor CO₂"
+        },
+        "type11": {
+            "name": "Senzor CO"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery": {
+                "name": "Baterija"
+            },
+            "water_leak": {
+                "name": "Puščanje vode"
+            }
+        },
+        "sensor": {
+            "temperature": {
+                "name": "Temperatura"
+            },
+            "humidity": {
+                "name": "Vlažnost"
+            },
+            "battery": {
+                "name": "Baterija"
+            },
+            "channel_number": {
+                "name": "Številka kanala"
+            },
+            "uv": {
+                "name": "UV-indeks"
+            },
+            "baro_pressure": {
+                "name": "Barometrski tlak"
+            },
+            "dew_point": {
+                "name": "Rosišče"
+            },
+            "wind_speed": {
+                "name": "Hitrost vetra"
+            },
+            "wind_gust": {
+                "name": "Sunki vetra"
+            },
+            "wind_dir": {
+                "name": "Smer vetra"
+            },
+            "wind_azimuth": {
+                "name": "Smer vetra (stran neba)",
+                "state": {
+                    "n": "S",
+                    "nne": "SSV",
+                    "ne": "SV",
+                    "ene": "VSV",
+                    "e": "V",
+                    "ese": "VJV",
+                    "se": "JV",
+                    "sse": "JJV",
+                    "s": "J",
+                    "ssw": "JJZ",
+                    "sw": "JZ",
+                    "wsw": "ZJZ",
+                    "w": "Z",
+                    "wnw": "ZSZ",
+                    "nw": "SZ",
+                    "nnw": "SSZ"
+                }
+            },
+            "rain_rate": {
+                "name": "Intenzivnost padavin"
+            },
+            "rainfall_hourly": {
+                "name": "Padavine (urna vsota)"
+            },
+            "rainfall_daily": {
+                "name": "Padavine (dnevna vsota)"
+            },
+            "rainfall_weekly": {
+                "name": "Padavine (tedenska vsota)"
+            },
+            "rainfall_monthly": {
+                "name": "Padavine (mesečna vsota)"
+            },
+            "rainfall_yearly": {
+                "name": "Padavine (letna vsota)"
+            },
+            "solar_radiation": {
+                "name": "Sončna obsevanost"
+            },
+            "heat_index": {
+                "name": "Toplotni indeks"
+            },
+            "feels_like": {
+                "name": "Občutena temperatura"
+            },
+            "chill_index": {
+                "name": "Ohlajanje zaradi vetra"
+            },
+            "wbgt_temp": {
+                "name": "Temperatura mokrega krogelnega termometra"
+            },
+            "lightning_last_strike_time": {
+                "name": "Strele (čas zadnjega udara)"
+            },
+            "lightning_distance": {
+                "name": "Strele (razdalja)"
+            },
+            "lightning_strike_count_last_hour": {
+                "name": "Strele (število udarov v zadnji uri)"
+            },
+            "lightning_strike_count_during_5_minutes": {
+                "name": "Strele (število udarov v 5 minutah)"
+            },
+            "lightning_strike_count_during_30_minutes": {
+                "name": "Strele (število udarov v 30 minutah)"
+            },
+            "lightning_strike_count_during_1_hour": {
+                "name": "Strele (število udarov v 1 uri)"
+            },
+            "lightning_strike_count_during_1_day": {
+                "name": "Strele (število udarov v 1 dnevu)"
+            },
+            "pm25": {
+                "name": "PM2.5"
+            },
+            "pm10": {
+                "name": "PM10"
+            },
+            "pm25_aqi": {
+                "name": "Indeks kvalitete zraka PM2.5 (AQI)"
+            },
+            "pm10_aqi": {
+                "name": "Indeks kvalitete zraka PM10 (AQI)"
+            },
+            "hcho": {
+                "name": "Formaldehid (HCHO)"
+            },
+            "voc": {
+                "name": "Raven HOS",
+                "state": {
+                    "unhealthy": "Nezdrava",
+                    "poor": "Slaba",
+                    "moderate": "Zmerna",
+                    "good": "Dobra",
+                    "excellent": "Odlična"
+                }
+            },
+            "co2": {
+                "name": "Ogljikov dioksid (CO₂)"
+            },
+            "co": {
+                "name": "Ogljikov monoksid (CO)"
+            }
+        }
+    },
+    "exceptions": {
+        "station_silent": {
+            "message": "Od vremenske postaje {station} že {minutes} min ni bilo prejetih podatkov."
+        },
+        "views_unavailable": {
+            "message": "Končnih točk vremenske postaje ni bilo mogoče registrirati: {error}"
+        },
+        "new_modules_title": {
+            "message": "Zaznani novi moduli vremenske postaje"
+        },
+        "new_modules": {
+            "message": "Zaznani in dodani so bili naslednji moduli:\n\n{modules}"
+        }
+    }
+}

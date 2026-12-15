@@ -1,0 +1,254 @@
+{
+    "config": {
+        "error": {
+            "valid_station_id": "Geef een geldig stations-ID op.",
+            "valid_station_password": "Geef een geldig stationswachtwoord op.",
+            "valid_credentials_match": "Het stations-ID en het wachtwoord moeten verschillend zijn.",
+            "duplicate_station": "Er is al een ander weerstation geconfigureerd met dit stations-ID.",
+            "confirm_https": "Bevestig dit voordat je verdergaat."
+        },
+        "abort": {
+            "already_configured": "Er is al een weerstation geconfigureerd met dit stations-ID.",
+            "reconfigure_successful": "Het weerstation is met succes opnieuw geconfigureerd."
+        },
+        "step": {
+            "user": {
+                "description": "Geef het stations-ID en het wachtwoord van één weerstation op. Voeg de integratie opnieuw toe om nog een station te configureren.",
+                "title": "Toegang tot het weerstation configureren",
+                "data": {
+                    "station_id": "Stations-ID",
+                    "station_password": "Stationswachtwoord",
+                    "api_mode": "API-modus"
+                },
+                "data_description": {
+                    "station_id": "Het stations-ID dat je in je weerstation hebt ingesteld.",
+                    "station_password": "Het wachtwoord dat je in je weerstation hebt ingesteld.",
+                    "api_mode": "Selecteer welk protocol je station gebruikt om gegevens te verzenden."
+                }
+            },
+            "reconfigure": {
+                "title": "Weerstation opnieuw configureren",
+                "description": "Werk het stations-ID, het wachtwoord of het protocol bij nadat je ze op het weerstation hebt gewijzigd.",
+                "data": {
+                    "station_id": "Stations-ID",
+                    "station_password": "Stationswachtwoord",
+                    "api_mode": "API-modus"
+                },
+                "data_description": {
+                    "station_id": "Het stations-ID dat je in je weerstation hebt ingesteld.",
+                    "station_password": "Het wachtwoord dat je in je weerstation hebt ingesteld.",
+                    "api_mode": "Selecteer welk protocol je station gebruikt om gegevens te verzenden."
+                }
+            },
+            "https_warning": {
+                "title": "Home Assistant zonder HTTPS",
+                "description": "Recente PWS/WSLink-weerstations vereisen vaak HTTPS. Er is geen HTTPS gedetecteerd in de URL’s van je Home Assistant. Als je station gegevens via HTTPS verzendt, installeer dan de WSLink-proxy-app ({url_wslink_addon}) of gebruik je eigen HTTPS-reverse-proxy.",
+                "data": {
+                    "confirm_https": "Ik begrijp het en wil doorgaan"
+                },
+                "data_description": {
+                    "confirm_https": "Recente stations kunnen weigeren hun gegevens te verzenden zolang Home Assistant niet via HTTPS bereikbaar is."
+                }
+            }
+        }
+    },
+    "selector": {
+        "api_mode": {
+            "options": {
+                "pws": "PWS / WeatherUnderground",
+                "wslink": "WS-Link"
+            }
+        }
+    },
+    "device": {
+        "hub": {
+            "name": "Basisstation"
+        },
+        "type1": {
+            "name": "Buitensensor"
+        },
+        "type234": {
+            "name": "Kanaal {channel}"
+        },
+        "type5": {
+            "name": "Bliksemdetector"
+        },
+        "type6": {
+            "name": "Waterlekkagesensor {channel}"
+        },
+        "type8": {
+            "name": "Fijnstofsensor"
+        },
+        "type9": {
+            "name": "HCHO/VOS-sensor"
+        },
+        "type10": {
+            "name": "CO₂-sensor"
+        },
+        "type11": {
+            "name": "CO-sensor"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery": {
+                "name": "Batterij"
+            },
+            "water_leak": {
+                "name": "Waterlek"
+            }
+        },
+        "sensor": {
+            "temperature": {
+                "name": "Temperatuur"
+            },
+            "humidity": {
+                "name": "Luchtvochtigheid"
+            },
+            "battery": {
+                "name": "Batterij"
+            },
+            "channel_number": {
+                "name": "Kanaalnummer"
+            },
+            "uv": {
+                "name": "UV-index"
+            },
+            "baro_pressure": {
+                "name": "Luchtdruk"
+            },
+            "dew_point": {
+                "name": "Dauwpunt"
+            },
+            "wind_speed": {
+                "name": "Windsnelheid"
+            },
+            "wind_gust": {
+                "name": "Windstoten"
+            },
+            "wind_dir": {
+                "name": "Windrichting"
+            },
+            "wind_azimuth": {
+                "name": "Windrichting (windstreek)",
+                "state": {
+                    "n": "N",
+                    "nne": "NNO",
+                    "ne": "NO",
+                    "ene": "ONO",
+                    "e": "O",
+                    "ese": "OZO",
+                    "se": "ZO",
+                    "sse": "ZZO",
+                    "s": "Z",
+                    "ssw": "ZZW",
+                    "sw": "ZW",
+                    "wsw": "WZW",
+                    "w": "W",
+                    "wnw": "WNW",
+                    "nw": "NW",
+                    "nnw": "NNW"
+                }
+            },
+            "rain_rate": {
+                "name": "Neerslagintensiteit"
+            },
+            "rainfall_hourly": {
+                "name": "Neerslag (uurtotaal)"
+            },
+            "rainfall_daily": {
+                "name": "Neerslag (dagtotaal)"
+            },
+            "rainfall_weekly": {
+                "name": "Neerslag (weektotaal)"
+            },
+            "rainfall_monthly": {
+                "name": "Neerslag (maandtotaal)"
+            },
+            "rainfall_yearly": {
+                "name": "Neerslag (jaartotaal)"
+            },
+            "solar_radiation": {
+                "name": "Zonnestraling"
+            },
+            "heat_index": {
+                "name": "Hitte-index"
+            },
+            "feels_like": {
+                "name": "Gevoelstemperatuur"
+            },
+            "chill_index": {
+                "name": "Windchill"
+            },
+            "wbgt_temp": {
+                "name": "Natte-bol-globetemperatuur"
+            },
+            "lightning_last_strike_time": {
+                "name": "Bliksem (tijdstip laatste inslag)"
+            },
+            "lightning_distance": {
+                "name": "Bliksem (afstand)"
+            },
+            "lightning_strike_count_last_hour": {
+                "name": "Bliksem (aantal inslagen afgelopen uur)"
+            },
+            "lightning_strike_count_during_5_minutes": {
+                "name": "Bliksem (aantal inslagen in 5 minuten)"
+            },
+            "lightning_strike_count_during_30_minutes": {
+                "name": "Bliksem (aantal inslagen in 30 minuten)"
+            },
+            "lightning_strike_count_during_1_hour": {
+                "name": "Bliksem (aantal inslagen in 1 uur)"
+            },
+            "lightning_strike_count_during_1_day": {
+                "name": "Bliksem (aantal inslagen in 1 dag)"
+            },
+            "pm25": {
+                "name": "PM2.5"
+            },
+            "pm10": {
+                "name": "PM10"
+            },
+            "pm25_aqi": {
+                "name": "Luchtkwaliteitsindex PM2.5 (AQI)"
+            },
+            "pm10_aqi": {
+                "name": "Luchtkwaliteitsindex PM10 (AQI)"
+            },
+            "hcho": {
+                "name": "Formaldehyde (HCHO)"
+            },
+            "voc": {
+                "name": "VOS-niveau",
+                "state": {
+                    "unhealthy": "Ongezond",
+                    "poor": "Slecht",
+                    "moderate": "Gematigd",
+                    "good": "Goed",
+                    "excellent": "Uitstekend"
+                }
+            },
+            "co2": {
+                "name": "Kooldioxide (CO₂)"
+            },
+            "co": {
+                "name": "Koolmonoxide (CO)"
+            }
+        }
+    },
+    "exceptions": {
+        "station_silent": {
+            "message": "Al {minutes} minuten geen gegevens ontvangen van het weerstation {station}."
+        },
+        "views_unavailable": {
+            "message": "De eindpunten van het weerstation konden niet worden geregistreerd: {error}"
+        },
+        "new_modules_title": {
+            "message": "Nieuwe modules van het weerstation gedetecteerd"
+        },
+        "new_modules": {
+            "message": "De volgende modules zijn gedetecteerd en toegevoegd:\n\n{modules}"
+        }
+    }
+}

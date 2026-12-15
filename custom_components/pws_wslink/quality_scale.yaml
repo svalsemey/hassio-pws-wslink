@@ -23,9 +23,7 @@ rules:
     comment: The integration provides no device conditions.
   docs-high-level-description: done
   docs-installation-instructions: done
-  docs-removal-instructions:
-    status: todo
-    comment: The README has no Removal section yet.
+  docs-removal-instructions: done
   docs-triggers:
     status: exempt
     comment: The integration provides no device triggers.
@@ -76,21 +74,13 @@ rules:
   discovery:
     status: exempt
     comment: The stations cannot be discovered, they are set up to push to Home Assistant.
-  docs-data-update:
-    status: todo
-    comment: The README has no Data updates section yet.
-  docs-examples:
-    status: todo
-    comment: The README has no Examples section yet.
-  docs-known-limitations:
-    status: todo
-    comment: The README has no Known limitations section yet.
+  docs-data-update: done
+  docs-examples: done
+  docs-known-limitations: done
   docs-supported-devices: done
   docs-supported-functions: done
   docs-troubleshooting: done
-  docs-use-cases:
-    status: todo
-    comment: The README has no Use cases section yet.
+  docs-use-cases: done
   dynamic-devices: done
   entity-category: done
   entity-device-class: done

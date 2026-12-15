@@ -1,0 +1,254 @@
+{
+    "config": {
+        "error": {
+            "valid_station_id": "Introdu un ID de stație valid.",
+            "valid_station_password": "Introdu o parolă de stație validă.",
+            "valid_credentials_match": "ID-ul stației și parola trebuie să fie diferite.",
+            "duplicate_station": "O altă stație meteo este deja configurată cu acest ID de stație.",
+            "confirm_https": "Confirmă înainte de a continua."
+        },
+        "abort": {
+            "already_configured": "O stație meteo este deja configurată cu acest ID de stație.",
+            "reconfigure_successful": "Stația meteo a fost reconfigurată cu succes."
+        },
+        "step": {
+            "user": {
+                "description": "Introdu ID-ul și parola unei stații meteo. Adaugă din nou integrarea pentru a configura o altă stație.",
+                "title": "Configurează accesul la stația meteo",
+                "data": {
+                    "station_id": "ID stație",
+                    "station_password": "Parolă stație",
+                    "api_mode": "Mod API"
+                },
+                "data_description": {
+                    "station_id": "ID-ul de stație setat în stația ta meteo.",
+                    "station_password": "Parola setată în stația ta meteo.",
+                    "api_mode": "Selectează protocolul pe care îl folosește stația ta pentru a trimite datele."
+                }
+            },
+            "reconfigure": {
+                "title": "Reconfigurează stația meteo",
+                "description": "Actualizează ID-ul stației, parola sau protocolul după ce le-ai modificat pe stația meteo.",
+                "data": {
+                    "station_id": "ID stație",
+                    "station_password": "Parolă stație",
+                    "api_mode": "Mod API"
+                },
+                "data_description": {
+                    "station_id": "ID-ul de stație setat în stația ta meteo.",
+                    "station_password": "Parola setată în stația ta meteo.",
+                    "api_mode": "Selectează protocolul pe care îl folosește stația ta pentru a trimite datele."
+                }
+            },
+            "https_warning": {
+                "title": "Home Assistant fără HTTPS",
+                "description": "Stațiile meteo PWS/WSLink recente necesită adesea HTTPS. Nu a fost detectat HTTPS în URL-urile instanței tale Home Assistant. Dacă stația ta trimite datele prin HTTPS, instalează aplicația proxy WSLink ({url_wslink_addon}) sau folosește propriul tău proxy invers HTTPS.",
+                "data": {
+                    "confirm_https": "Înțeleg și vreau să continui"
+                },
+                "data_description": {
+                    "confirm_https": "Stațiile recente pot refuza să trimită datele cât timp Home Assistant nu este accesibil prin HTTPS."
+                }
+            }
+        }
+    },
+    "selector": {
+        "api_mode": {
+            "options": {
+                "pws": "PWS / WeatherUnderground",
+                "wslink": "WS-Link"
+            }
+        }
+    },
+    "device": {
+        "hub": {
+            "name": "Stație de bază"
+        },
+        "type1": {
+            "name": "Senzor exterior"
+        },
+        "type234": {
+            "name": "Canal {channel}"
+        },
+        "type5": {
+            "name": "Detector de fulgere"
+        },
+        "type6": {
+            "name": "Detector de scurgeri de apă {channel}"
+        },
+        "type8": {
+            "name": "Senzor PM2.5/PM10"
+        },
+        "type9": {
+            "name": "Senzor HCHO/COV"
+        },
+        "type10": {
+            "name": "Senzor de CO₂"
+        },
+        "type11": {
+            "name": "Detector de monoxid de carbon"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery": {
+                "name": "Baterie"
+            },
+            "water_leak": {
+                "name": "Scurgere de apă"
+            }
+        },
+        "sensor": {
+            "temperature": {
+                "name": "Temperatură"
+            },
+            "humidity": {
+                "name": "Umiditate"
+            },
+            "battery": {
+                "name": "Baterie"
+            },
+            "channel_number": {
+                "name": "Număr de canal"
+            },
+            "uv": {
+                "name": "Indice UV"
+            },
+            "baro_pressure": {
+                "name": "Presiune barometrică"
+            },
+            "dew_point": {
+                "name": "Punct de rouă"
+            },
+            "wind_speed": {
+                "name": "Vânt (viteză)"
+            },
+            "wind_gust": {
+                "name": "Vânt (rafale)"
+            },
+            "wind_dir": {
+                "name": "Vânt (direcție)"
+            },
+            "wind_azimuth": {
+                "name": "Vânt (orientare)",
+                "state": {
+                    "n": "N",
+                    "nne": "NNE",
+                    "ne": "NE",
+                    "ene": "ENE",
+                    "e": "E",
+                    "ese": "ESE",
+                    "se": "SE",
+                    "sse": "SSE",
+                    "s": "S",
+                    "ssw": "SSV",
+                    "sw": "SV",
+                    "wsw": "VSV",
+                    "w": "V",
+                    "wnw": "VNV",
+                    "nw": "NV",
+                    "nnw": "NNV"
+                }
+            },
+            "rain_rate": {
+                "name": "Precipitații (intensitate)"
+            },
+            "rainfall_hourly": {
+                "name": "Precipitații (total orar)"
+            },
+            "rainfall_daily": {
+                "name": "Precipitații (total zilnic)"
+            },
+            "rainfall_weekly": {
+                "name": "Precipitații (total săptămânal)"
+            },
+            "rainfall_monthly": {
+                "name": "Precipitații (total lunar)"
+            },
+            "rainfall_yearly": {
+                "name": "Precipitații (total anual)"
+            },
+            "solar_radiation": {
+                "name": "Iradianță solară"
+            },
+            "heat_index": {
+                "name": "Indice de căldură"
+            },
+            "feels_like": {
+                "name": "Temperatură resimțită"
+            },
+            "chill_index": {
+                "name": "Răcire prin vânt"
+            },
+            "wbgt_temp": {
+                "name": "Temperatură de glob și bulb umed"
+            },
+            "lightning_last_strike_time": {
+                "name": "Fulgere (ora ultimei descărcări)"
+            },
+            "lightning_distance": {
+                "name": "Fulgere (distanță)"
+            },
+            "lightning_strike_count_last_hour": {
+                "name": "Fulgere (număr de descărcări în ultima oră)"
+            },
+            "lightning_strike_count_during_5_minutes": {
+                "name": "Fulgere (număr de descărcări în 5 minute)"
+            },
+            "lightning_strike_count_during_30_minutes": {
+                "name": "Fulgere (număr de descărcări în 30 de minute)"
+            },
+            "lightning_strike_count_during_1_hour": {
+                "name": "Fulgere (număr de descărcări în 1 oră)"
+            },
+            "lightning_strike_count_during_1_day": {
+                "name": "Fulgere (număr de descărcări în 1 zi)"
+            },
+            "pm25": {
+                "name": "PM2.5"
+            },
+            "pm10": {
+                "name": "PM10"
+            },
+            "pm25_aqi": {
+                "name": "Indice de calitate a aerului PM2.5 (AQI)"
+            },
+            "pm10_aqi": {
+                "name": "Indice de calitate a aerului PM10 (AQI)"
+            },
+            "hcho": {
+                "name": "Formaldehidă (HCHO)"
+            },
+            "voc": {
+                "name": "Nivel de COV",
+                "state": {
+                    "unhealthy": "Nesănătos",
+                    "poor": "Slab",
+                    "moderate": "Moderat",
+                    "good": "Bun",
+                    "excellent": "Excelent"
+                }
+            },
+            "co2": {
+                "name": "Dioxid de carbon (CO₂)"
+            },
+            "co": {
+                "name": "Monoxid de carbon (CO)"
+            }
+        }
+    },
+    "exceptions": {
+        "station_silent": {
+            "message": "Nu s-au primit date de la stația meteo {station} de {minutes} minute."
+        },
+        "views_unavailable": {
+            "message": "Endpoint-urile stației meteo nu au putut fi înregistrate: {error}"
+        },
+        "new_modules_title": {
+            "message": "Module noi ale stației meteo detectate"
+        },
+        "new_modules": {
+            "message": "Au fost detectate și adăugate următoarele module:\n\n{modules}"
+        }
+    }
+}

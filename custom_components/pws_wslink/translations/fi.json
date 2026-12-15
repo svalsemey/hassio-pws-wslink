@@ -1,0 +1,254 @@
+{
+    "config": {
+        "error": {
+            "valid_station_id": "Anna kelvollinen aseman tunnus.",
+            "valid_station_password": "Anna kelvollinen aseman salasana.",
+            "valid_credentials_match": "Aseman tunnuksen ja salasanan on oltava erilaiset.",
+            "duplicate_station": "Toinen sääasema on jo määritetty tällä aseman tunnuksella.",
+            "confirm_https": "Vahvista ennen kuin jatkat."
+        },
+        "abort": {
+            "already_configured": "Sääasema on jo määritetty tällä aseman tunnuksella.",
+            "reconfigure_successful": "Sääasema määritettiin uudelleen onnistuneesti."
+        },
+        "step": {
+            "user": {
+                "description": "Anna yhden sääaseman tunnus ja salasana. Jos haluat määrittää toisen aseman, lisää integraatio uudelleen.",
+                "title": "Määritä pääsy sääasemaan",
+                "data": {
+                    "station_id": "Aseman tunnus",
+                    "station_password": "Aseman salasana",
+                    "api_mode": "API-tila"
+                },
+                "data_description": {
+                    "station_id": "Aseman tunnus, jonka asetit sääasemaasi.",
+                    "station_password": "Salasana, jonka asetit sääasemaasi.",
+                    "api_mode": "Valitse protokolla, jolla asemasi lähettää tietoja."
+                }
+            },
+            "reconfigure": {
+                "title": "Määritä sääasema uudelleen",
+                "description": "Päivitä aseman tunnus, salasana tai protokolla, kun olet muuttanut niitä sääasemassa.",
+                "data": {
+                    "station_id": "Aseman tunnus",
+                    "station_password": "Aseman salasana",
+                    "api_mode": "API-tila"
+                },
+                "data_description": {
+                    "station_id": "Aseman tunnus, jonka asetit sääasemaasi.",
+                    "station_password": "Salasana, jonka asetit sääasemaasi.",
+                    "api_mode": "Valitse protokolla, jolla asemasi lähettää tietoja."
+                }
+            },
+            "https_warning": {
+                "title": "Home Assistant ilman HTTPS:ää",
+                "description": "Uudet PWS/WSLink-sääasemat vaativat usein HTTPS:n. Home Assistantin URL-osoitteista ei havaittu HTTPS:ää. Jos asemasi lähettää tietoja HTTPS:n kautta, asenna WSLink-välityspalvelinsovellus ({url_wslink_addon}) tai käytä omaa HTTPS-käänteisvälityspalvelinta.",
+                "data": {
+                    "confirm_https": "Ymmärrän ja haluan jatkaa"
+                },
+                "data_description": {
+                    "confirm_https": "Uudet asemat saattavat kieltäytyä lähettämästä tietojaan, kunnes Home Assistant on käytettävissä HTTPS:n kautta."
+                }
+            }
+        }
+    },
+    "selector": {
+        "api_mode": {
+            "options": {
+                "pws": "PWS / WeatherUnderground",
+                "wslink": "WS-Link"
+            }
+        }
+    },
+    "device": {
+        "hub": {
+            "name": "Perusasema"
+        },
+        "type1": {
+            "name": "Ulkoanturi"
+        },
+        "type234": {
+            "name": "Kanava {channel}"
+        },
+        "type5": {
+            "name": "Salama-anturi"
+        },
+        "type6": {
+            "name": "Vesivuotoanturi {channel}"
+        },
+        "type8": {
+            "name": "PM2.5/PM10-anturi"
+        },
+        "type9": {
+            "name": "HCHO/VOC-anturi"
+        },
+        "type10": {
+            "name": "CO₂-anturi"
+        },
+        "type11": {
+            "name": "Häkäanturi"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery": {
+                "name": "Akku"
+            },
+            "water_leak": {
+                "name": "Vesivuoto"
+            }
+        },
+        "sensor": {
+            "temperature": {
+                "name": "Lämpötila"
+            },
+            "humidity": {
+                "name": "Kosteus"
+            },
+            "battery": {
+                "name": "Akku"
+            },
+            "channel_number": {
+                "name": "Kanavan numero"
+            },
+            "uv": {
+                "name": "UV-indeksi"
+            },
+            "baro_pressure": {
+                "name": "Ilmanpaine"
+            },
+            "dew_point": {
+                "name": "Kastepiste"
+            },
+            "wind_speed": {
+                "name": "Tuulen nopeus"
+            },
+            "wind_gust": {
+                "name": "Tuulenpuuska"
+            },
+            "wind_dir": {
+                "name": "Tuulen suunta"
+            },
+            "wind_azimuth": {
+                "name": "Tuulen ilmansuunta",
+                "state": {
+                    "n": "P",
+                    "nne": "PKO",
+                    "ne": "KO",
+                    "ene": "IKO",
+                    "e": "I",
+                    "ese": "IKA",
+                    "se": "KA",
+                    "sse": "EKA",
+                    "s": "E",
+                    "ssw": "ELO",
+                    "sw": "LO",
+                    "wsw": "LLO",
+                    "w": "L",
+                    "wnw": "LLU",
+                    "nw": "LU",
+                    "nnw": "PLU"
+                }
+            },
+            "rain_rate": {
+                "name": "Sateen voimakkuus"
+            },
+            "rainfall_hourly": {
+                "name": "Sademäärä (tunnin kertymä)"
+            },
+            "rainfall_daily": {
+                "name": "Sademäärä (päivän kertymä)"
+            },
+            "rainfall_weekly": {
+                "name": "Sademäärä (viikon kertymä)"
+            },
+            "rainfall_monthly": {
+                "name": "Sademäärä (kuukauden kertymä)"
+            },
+            "rainfall_yearly": {
+                "name": "Sademäärä (vuoden kertymä)"
+            },
+            "solar_radiation": {
+                "name": "Auringon säteily"
+            },
+            "heat_index": {
+                "name": "Lämpöindeksi"
+            },
+            "feels_like": {
+                "name": "Tuntuva lämpötila"
+            },
+            "chill_index": {
+                "name": "Tuulen hyytävyys"
+            },
+            "wbgt_temp": {
+                "name": "WBGT-lämpötila"
+            },
+            "lightning_last_strike_time": {
+                "name": "Salamat (viimeisimmän iskun aika)"
+            },
+            "lightning_distance": {
+                "name": "Salamat (etäisyys)"
+            },
+            "lightning_strike_count_last_hour": {
+                "name": "Salamat (iskujen määrä viimeisen tunnin aikana)"
+            },
+            "lightning_strike_count_during_5_minutes": {
+                "name": "Salamat (iskujen määrä 5 minuutin aikana)"
+            },
+            "lightning_strike_count_during_30_minutes": {
+                "name": "Salamat (iskujen määrä 30 minuutin aikana)"
+            },
+            "lightning_strike_count_during_1_hour": {
+                "name": "Salamat (iskujen määrä 1 tunnin aikana)"
+            },
+            "lightning_strike_count_during_1_day": {
+                "name": "Salamat (iskujen määrä 1 päivän aikana)"
+            },
+            "pm25": {
+                "name": "PM2.5"
+            },
+            "pm10": {
+                "name": "PM10"
+            },
+            "pm25_aqi": {
+                "name": "PM2.5-ilmanlaatuindeksi (AQI)"
+            },
+            "pm10_aqi": {
+                "name": "PM10-ilmanlaatuindeksi (AQI)"
+            },
+            "hcho": {
+                "name": "Formaldehydi (HCHO)"
+            },
+            "voc": {
+                "name": "VOC-taso",
+                "state": {
+                    "unhealthy": "Epäterveellinen",
+                    "poor": "Huono",
+                    "moderate": "Kohtalainen",
+                    "good": "Hyvä",
+                    "excellent": "Erinomainen"
+                }
+            },
+            "co2": {
+                "name": "Hiilidioksidi (CO₂)"
+            },
+            "co": {
+                "name": "Hiilimonoksidi (CO)"
+            }
+        }
+    },
+    "exceptions": {
+        "station_silent": {
+            "message": "Sääasemalta {station} ei ole vastaanotettu tietoja {minutes} minuuttiin."
+        },
+        "views_unavailable": {
+            "message": "Sääaseman päätepisteitä ei voitu rekisteröidä: {error}"
+        },
+        "new_modules_title": {
+            "message": "Uusia sääaseman moduuleja havaittu"
+        },
+        "new_modules": {
+            "message": "Seuraavat moduulit havaittiin ja lisättiin:\n\n{modules}"
+        }
+    }
+}

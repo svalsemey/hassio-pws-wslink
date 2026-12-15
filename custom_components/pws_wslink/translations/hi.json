@@ -1,0 +1,254 @@
+{
+    "config": {
+        "error": {
+            "valid_station_id": "कृपया एक मान्य स्टेशन ID दर्ज करें।",
+            "valid_station_password": "कृपया एक मान्य स्टेशन पासवर्ड दर्ज करें।",
+            "valid_credentials_match": "स्टेशन ID और पासवर्ड अलग-अलग होने चाहिए।",
+            "duplicate_station": "इस स्टेशन ID के साथ एक अन्य मौसम स्टेशन पहले से कॉन्फ़िगर किया गया है।",
+            "confirm_https": "कृपया जारी रखने से पहले पुष्टि करें।"
+        },
+        "abort": {
+            "already_configured": "इस स्टेशन ID के साथ एक मौसम स्टेशन पहले से कॉन्फ़िगर किया गया है।",
+            "reconfigure_successful": "मौसम स्टेशन को सफलतापूर्वक फिर से कॉन्फ़िगर किया गया।"
+        },
+        "step": {
+            "user": {
+                "description": "किसी एक मौसम स्टेशन की स्टेशन ID और पासवर्ड दर्ज करें। किसी अन्य स्टेशन को कॉन्फ़िगर करने के लिए इंटीग्रेशन को फिर से जोड़ें।",
+                "title": "मौसम स्टेशन के लिए एक्सेस कॉन्फ़िगर करें",
+                "data": {
+                    "station_id": "स्टेशन ID",
+                    "station_password": "स्टेशन पासवर्ड",
+                    "api_mode": "API मोड"
+                },
+                "data_description": {
+                    "station_id": "वह स्टेशन ID जो आपने अपने मौसम स्टेशन में सेट की है।",
+                    "station_password": "वह पासवर्ड जो आपने अपने मौसम स्टेशन में सेट किया है।",
+                    "api_mode": "चुनें कि आपका स्टेशन डेटा भेजने के लिए किस प्रोटोकॉल का उपयोग करता है।"
+                }
+            },
+            "reconfigure": {
+                "title": "मौसम स्टेशन को फिर से कॉन्फ़िगर करें",
+                "description": "मौसम स्टेशन पर स्टेशन ID, पासवर्ड या प्रोटोकॉल बदलने के बाद उन्हें यहाँ अपडेट करें।",
+                "data": {
+                    "station_id": "स्टेशन ID",
+                    "station_password": "स्टेशन पासवर्ड",
+                    "api_mode": "API मोड"
+                },
+                "data_description": {
+                    "station_id": "वह स्टेशन ID जो आपने अपने मौसम स्टेशन में सेट की है।",
+                    "station_password": "वह पासवर्ड जो आपने अपने मौसम स्टेशन में सेट किया है।",
+                    "api_mode": "चुनें कि आपका स्टेशन डेटा भेजने के लिए किस प्रोटोकॉल का उपयोग करता है।"
+                }
+            },
+            "https_warning": {
+                "title": "बिना HTTPS वाला Home Assistant",
+                "description": "नए PWS/WSLink मौसम स्टेशनों को अक्सर HTTPS की आवश्यकता होती है। आपके Home Assistant के URL पर HTTPS का पता नहीं चला। यदि आपका स्टेशन HTTPS पर डेटा भेजता है, तो WSLink प्रॉक्सी ऐप ({url_wslink_addon}) इंस्टॉल करें या अपने स्वयं के HTTPS रिवर्स प्रॉक्सी का उपयोग करें।",
+                "data": {
+                    "confirm_https": "मैंने यह समझ लिया है, जारी रखें"
+                },
+                "data_description": {
+                    "confirm_https": "नए स्टेशन तब तक अपना डेटा भेजने से मना कर सकते हैं जब तक Home Assistant HTTPS पर उपलब्ध न हो।"
+                }
+            }
+        }
+    },
+    "selector": {
+        "api_mode": {
+            "options": {
+                "pws": "PWS / WeatherUnderground",
+                "wslink": "WS-Link"
+            }
+        }
+    },
+    "device": {
+        "hub": {
+            "name": "बेस स्टेशन"
+        },
+        "type1": {
+            "name": "बाहरी सेंसर"
+        },
+        "type234": {
+            "name": "चैनल {channel}"
+        },
+        "type5": {
+            "name": "आकाशीय बिजली सेंसर"
+        },
+        "type6": {
+            "name": "पानी रिसाव सेंसर {channel}"
+        },
+        "type8": {
+            "name": "PM सेंसर"
+        },
+        "type9": {
+            "name": "HCHO/VOC सेंसर"
+        },
+        "type10": {
+            "name": "CO₂ सेंसर"
+        },
+        "type11": {
+            "name": "CO सेंसर"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery": {
+                "name": "बैटरी"
+            },
+            "water_leak": {
+                "name": "पानी का रिसाव"
+            }
+        },
+        "sensor": {
+            "temperature": {
+                "name": "तापमान"
+            },
+            "humidity": {
+                "name": "आर्द्रता"
+            },
+            "battery": {
+                "name": "बैटरी"
+            },
+            "channel_number": {
+                "name": "चैनल नंबर"
+            },
+            "uv": {
+                "name": "UV सूचकांक"
+            },
+            "baro_pressure": {
+                "name": "वायुदाब"
+            },
+            "dew_point": {
+                "name": "ओस बिंदु"
+            },
+            "wind_speed": {
+                "name": "हवा की गति"
+            },
+            "wind_gust": {
+                "name": "हवा के झोंके"
+            },
+            "wind_dir": {
+                "name": "हवा की दिशा"
+            },
+            "wind_azimuth": {
+                "name": "कंपास दिशा",
+                "state": {
+                    "n": "उत्तर",
+                    "nne": "उत्तर-उत्तर-पूर्व",
+                    "ne": "उत्तर-पूर्व",
+                    "ene": "पूर्व-उत्तर-पूर्व",
+                    "e": "पूर्व",
+                    "ese": "पूर्व-दक्षिण-पूर्व",
+                    "se": "दक्षिण-पूर्व",
+                    "sse": "दक्षिण-दक्षिण-पूर्व",
+                    "s": "दक्षिण",
+                    "ssw": "दक्षिण-दक्षिण-पश्चिम",
+                    "sw": "दक्षिण-पश्चिम",
+                    "wsw": "पश्चिम-दक्षिण-पश्चिम",
+                    "w": "पश्चिम",
+                    "wnw": "पश्चिम-उत्तर-पश्चिम",
+                    "nw": "उत्तर-पश्चिम",
+                    "nnw": "उत्तर-उत्तर-पश्चिम"
+                }
+            },
+            "rain_rate": {
+                "name": "वर्षा दर"
+            },
+            "rainfall_hourly": {
+                "name": "वर्षा (प्रति घंटा कुल)"
+            },
+            "rainfall_daily": {
+                "name": "वर्षा (दैनिक कुल)"
+            },
+            "rainfall_weekly": {
+                "name": "वर्षा (साप्ताहिक कुल)"
+            },
+            "rainfall_monthly": {
+                "name": "वर्षा (मासिक कुल)"
+            },
+            "rainfall_yearly": {
+                "name": "वर्षा (वार्षिक कुल)"
+            },
+            "solar_radiation": {
+                "name": "सौर विकिरण तीव्रता"
+            },
+            "heat_index": {
+                "name": "ताप सूचकांक"
+            },
+            "feels_like": {
+                "name": "महसूस होने वाला तापमान"
+            },
+            "chill_index": {
+                "name": "पवन शीतलता"
+            },
+            "wbgt_temp": {
+                "name": "वेट-बल्ब ग्लोब तापमान"
+            },
+            "lightning_last_strike_time": {
+                "name": "आकाशीय बिजली (अंतिम प्रहार का समय)"
+            },
+            "lightning_distance": {
+                "name": "आकाशीय बिजली (दूरी)"
+            },
+            "lightning_strike_count_last_hour": {
+                "name": "आकाशीय बिजली (पिछले घंटे में प्रहारों की संख्या)"
+            },
+            "lightning_strike_count_during_5_minutes": {
+                "name": "आकाशीय बिजली (5 मिनट में प्रहारों की संख्या)"
+            },
+            "lightning_strike_count_during_30_minutes": {
+                "name": "आकाशीय बिजली (30 मिनट में प्रहारों की संख्या)"
+            },
+            "lightning_strike_count_during_1_hour": {
+                "name": "आकाशीय बिजली (1 घंटे में प्रहारों की संख्या)"
+            },
+            "lightning_strike_count_during_1_day": {
+                "name": "आकाशीय बिजली (1 दिन में प्रहारों की संख्या)"
+            },
+            "pm25": {
+                "name": "PM2.5"
+            },
+            "pm10": {
+                "name": "PM10"
+            },
+            "pm25_aqi": {
+                "name": "PM2.5 वायु गुणवत्ता सूचकांक (AQI)"
+            },
+            "pm10_aqi": {
+                "name": "PM10 वायु गुणवत्ता सूचकांक (AQI)"
+            },
+            "hcho": {
+                "name": "फॉर्मल्डिहाइड (HCHO)"
+            },
+            "voc": {
+                "name": "VOC स्तर",
+                "state": {
+                    "unhealthy": "अस्वास्थ्यकर",
+                    "poor": "खराब",
+                    "moderate": "मध्यम",
+                    "good": "अच्छा",
+                    "excellent": "उत्कृष्ट"
+                }
+            },
+            "co2": {
+                "name": "कार्बन डाइऑक्साइड (CO₂)"
+            },
+            "co": {
+                "name": "कार्बन मोनोऑक्साइड (CO)"
+            }
+        }
+    },
+    "exceptions": {
+        "station_silent": {
+            "message": "मौसम स्टेशन {station} से {minutes} मिनट से कोई डेटा प्राप्त नहीं हुआ है।"
+        },
+        "views_unavailable": {
+            "message": "मौसम स्टेशन के एंडपॉइंट पंजीकृत नहीं किए जा सके: {error}"
+        },
+        "new_modules_title": {
+            "message": "नए मौसम स्टेशन मॉड्यूल का पता चला"
+        },
+        "new_modules": {
+            "message": "निम्नलिखित मॉड्यूल का पता चला और उन्हें जोड़ा गया:\n\n{modules}"
+        }
+    }
+}

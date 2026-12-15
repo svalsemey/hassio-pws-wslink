@@ -1,0 +1,254 @@
+{
+    "config": {
+        "error": {
+            "valid_station_id": "يرجى إدخال معرّف محطة صالح.",
+            "valid_station_password": "يرجى إدخال كلمة مرور صالحة للمحطة.",
+            "valid_credentials_match": "يجب أن يكون معرّف المحطة وكلمة المرور مختلفين.",
+            "duplicate_station": "توجد محطة طقس أخرى مكوّنة بالفعل بمعرّف المحطة هذا.",
+            "confirm_https": "يرجى التأكيد قبل المتابعة."
+        },
+        "abort": {
+            "already_configured": "توجد محطة طقس مكوّنة بالفعل بمعرّف المحطة هذا.",
+            "reconfigure_successful": "تمت إعادة تكوين محطة الطقس بنجاح."
+        },
+        "step": {
+            "user": {
+                "description": "أدخل معرّف المحطة وكلمة المرور لمحطة طقس واحدة. أضف التكامل مرة أخرى لتكوين محطة أخرى.",
+                "title": "تكوين الوصول إلى محطة الطقس",
+                "data": {
+                    "station_id": "معرّف المحطة",
+                    "station_password": "كلمة مرور المحطة",
+                    "api_mode": "وضع API"
+                },
+                "data_description": {
+                    "station_id": "معرّف المحطة الذي عيّنته في محطة الطقس الخاصة بك.",
+                    "station_password": "كلمة المرور التي عيّنتها في محطة الطقس الخاصة بك.",
+                    "api_mode": "اختر البروتوكول الذي تستخدمه محطتك لإرسال البيانات."
+                }
+            },
+            "reconfigure": {
+                "title": "إعادة تكوين محطة الطقس",
+                "description": "حدّث معرّف المحطة أو كلمة المرور أو البروتوكول بعد تغييرها في محطة الطقس.",
+                "data": {
+                    "station_id": "معرّف المحطة",
+                    "station_password": "كلمة مرور المحطة",
+                    "api_mode": "وضع API"
+                },
+                "data_description": {
+                    "station_id": "معرّف المحطة الذي عيّنته في محطة الطقس الخاصة بك.",
+                    "station_password": "كلمة المرور التي عيّنتها في محطة الطقس الخاصة بك.",
+                    "api_mode": "اختر البروتوكول الذي تستخدمه محطتك لإرسال البيانات."
+                }
+            },
+            "https_warning": {
+                "title": "Home Assistant بدون HTTPS",
+                "description": "غالبًا ما تتطلب محطات الطقس الحديثة من نوع PWS/WSLink بروتوكول HTTPS. لم يُكتشف HTTPS في عناوين URL الخاصة بـ Home Assistant لديك. إذا كانت محطتك ترسل البيانات عبر HTTPS، فثبّت تطبيق الوكيل WSLink ({url_wslink_addon}) أو استخدم وكيلًا عكسيًا خاصًا بك يدعم HTTPS.",
+                "data": {
+                    "confirm_https": "أفهم ذلك وأريد المتابعة"
+                },
+                "data_description": {
+                    "confirm_https": "قد ترفض المحطات الحديثة إرسال بياناتها إلى أن يصبح الوصول إلى Home Assistant ممكنًا عبر HTTPS."
+                }
+            }
+        }
+    },
+    "selector": {
+        "api_mode": {
+            "options": {
+                "pws": "PWS / WeatherUnderground",
+                "wslink": "WS-Link"
+            }
+        }
+    },
+    "device": {
+        "hub": {
+            "name": "المحطة الأساسية"
+        },
+        "type1": {
+            "name": "مستشعر خارجي"
+        },
+        "type234": {
+            "name": "القناة {channel}"
+        },
+        "type5": {
+            "name": "مستشعر البرق"
+        },
+        "type6": {
+            "name": "مستشعر تسرّب المياه {channel}"
+        },
+        "type8": {
+            "name": "مستشعر PM"
+        },
+        "type9": {
+            "name": "مستشعر HCHO/VOC"
+        },
+        "type10": {
+            "name": "مستشعر CO₂"
+        },
+        "type11": {
+            "name": "مستشعر CO"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery": {
+                "name": "البطارية"
+            },
+            "water_leak": {
+                "name": "تسرّب المياه"
+            }
+        },
+        "sensor": {
+            "temperature": {
+                "name": "درجة الحرارة"
+            },
+            "humidity": {
+                "name": "الرطوبة"
+            },
+            "battery": {
+                "name": "البطارية"
+            },
+            "channel_number": {
+                "name": "رقم القناة"
+            },
+            "uv": {
+                "name": "مؤشر UV"
+            },
+            "baro_pressure": {
+                "name": "الضغط الجوي"
+            },
+            "dew_point": {
+                "name": "نقطة الندى"
+            },
+            "wind_speed": {
+                "name": "سرعة الرياح"
+            },
+            "wind_gust": {
+                "name": "هبّات الرياح"
+            },
+            "wind_dir": {
+                "name": "اتجاه الرياح"
+            },
+            "wind_azimuth": {
+                "name": "اتجاه البوصلة",
+                "state": {
+                    "n": "شمال",
+                    "nne": "شمال شمال شرق",
+                    "ne": "شمال شرق",
+                    "ene": "شرق شمال شرق",
+                    "e": "شرق",
+                    "ese": "شرق جنوب شرق",
+                    "se": "جنوب شرق",
+                    "sse": "جنوب جنوب شرق",
+                    "s": "جنوب",
+                    "ssw": "جنوب جنوب غرب",
+                    "sw": "جنوب غرب",
+                    "wsw": "غرب جنوب غرب",
+                    "w": "غرب",
+                    "wnw": "غرب شمال غرب",
+                    "nw": "شمال غرب",
+                    "nnw": "شمال شمال غرب"
+                }
+            },
+            "rain_rate": {
+                "name": "شدة هطول المطر"
+            },
+            "rainfall_hourly": {
+                "name": "كمية الأمطار (إجمالي الساعة)"
+            },
+            "rainfall_daily": {
+                "name": "كمية الأمطار (إجمالي اليوم)"
+            },
+            "rainfall_weekly": {
+                "name": "كمية الأمطار (إجمالي الأسبوع)"
+            },
+            "rainfall_monthly": {
+                "name": "كمية الأمطار (إجمالي الشهر)"
+            },
+            "rainfall_yearly": {
+                "name": "كمية الأمطار (إجمالي السنة)"
+            },
+            "solar_radiation": {
+                "name": "شدة الإشعاع الشمسي"
+            },
+            "heat_index": {
+                "name": "مؤشر الحرارة"
+            },
+            "feels_like": {
+                "name": "درجة الحرارة المحسوسة"
+            },
+            "chill_index": {
+                "name": "برودة الرياح"
+            },
+            "wbgt_temp": {
+                "name": "درجة حرارة البصيلة الرطبة والكرة"
+            },
+            "lightning_last_strike_time": {
+                "name": "البرق (وقت آخر ضربة)"
+            },
+            "lightning_distance": {
+                "name": "البرق (المسافة)"
+            },
+            "lightning_strike_count_last_hour": {
+                "name": "البرق (عدد الضربات في الساعة الأخيرة)"
+            },
+            "lightning_strike_count_during_5_minutes": {
+                "name": "البرق (عدد الضربات خلال 5 دقائق)"
+            },
+            "lightning_strike_count_during_30_minutes": {
+                "name": "البرق (عدد الضربات خلال 30 دقيقة)"
+            },
+            "lightning_strike_count_during_1_hour": {
+                "name": "البرق (عدد الضربات خلال ساعة واحدة)"
+            },
+            "lightning_strike_count_during_1_day": {
+                "name": "البرق (عدد الضربات خلال يوم واحد)"
+            },
+            "pm25": {
+                "name": "PM2.5"
+            },
+            "pm10": {
+                "name": "PM10"
+            },
+            "pm25_aqi": {
+                "name": "مؤشر جودة الهواء PM2.5 (AQI)"
+            },
+            "pm10_aqi": {
+                "name": "مؤشر جودة الهواء PM10 (AQI)"
+            },
+            "hcho": {
+                "name": "الفورمالديهايد (HCHO)"
+            },
+            "voc": {
+                "name": "مستوى VOC",
+                "state": {
+                    "unhealthy": "غير صحي",
+                    "poor": "سيئ",
+                    "moderate": "متوسط",
+                    "good": "جيد",
+                    "excellent": "ممتاز"
+                }
+            },
+            "co2": {
+                "name": "ثاني أكسيد الكربون (CO₂)"
+            },
+            "co": {
+                "name": "أول أكسيد الكربون (CO)"
+            }
+        }
+    },
+    "exceptions": {
+        "station_silent": {
+            "message": "لم تُستلم أي بيانات من محطة الطقس {station} منذ {minutes} دقيقة."
+        },
+        "views_unavailable": {
+            "message": "تعذّر تسجيل نقاط النهاية الخاصة بمحطة الطقس: {error}"
+        },
+        "new_modules_title": {
+            "message": "تم اكتشاف وحدات جديدة في محطة الطقس"
+        },
+        "new_modules": {
+            "message": "تم اكتشاف الوحدات التالية وإضافتها:\n\n{modules}"
+        }
+    }
+}

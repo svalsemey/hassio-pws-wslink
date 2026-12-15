@@ -1,0 +1,28 @@
+name: Feature request or new module
+description: Suggest an improvement, or the support of a module the integration ignores.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to achieve?
+      description: Describe the use case rather than the implementation.
+    validations:
+      required: true
+  - type: input
+    id: module
+    attributes:
+      label: Weather station and module involved
+      placeholder: "Garni 2055 Arcus, soil moisture sensor"
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics file
+      description: |
+        For an unsupported module, attach the diagnostics file (Settings → Devices & services → PWS / WSLink Weather Station → ⋮ → **Download diagnostics**). Its `unmapped_fields` lists the fields the station sends that no sensor uses yet, and `last_payload` their values, which is what is needed to add support.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Documentation of the module or of its fields, if you have it.

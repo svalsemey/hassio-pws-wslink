@@ -1,0 +1,254 @@
+{
+    "config": {
+        "error": {
+            "valid_station_id": "유효한 스테이션 ID를 입력해 주세요.",
+            "valid_station_password": "유효한 스테이션 비밀번호를 입력해 주세요.",
+            "valid_credentials_match": "스테이션 ID와 비밀번호는 서로 달라야 합니다.",
+            "duplicate_station": "이 스테이션 ID로 구성된 다른 기상 스테이션이 이미 있습니다.",
+            "confirm_https": "계속하기 전에 확인해 주세요."
+        },
+        "abort": {
+            "already_configured": "이 스테이션 ID로 구성된 기상 스테이션이 이미 있습니다.",
+            "reconfigure_successful": "기상 스테이션이 성공적으로 재구성되었습니다."
+        },
+        "step": {
+            "user": {
+                "description": "기상 스테이션 한 대의 스테이션 ID와 비밀번호를 입력해 주세요. 다른 스테이션을 구성하려면 통합 구성 요소를 다시 추가해 주세요.",
+                "title": "기상 스테이션 액세스 구성",
+                "data": {
+                    "station_id": "스테이션 ID",
+                    "station_password": "스테이션 비밀번호",
+                    "api_mode": "API 모드"
+                },
+                "data_description": {
+                    "station_id": "기상 스테이션에 설정한 스테이션 ID입니다.",
+                    "station_password": "기상 스테이션에 설정한 비밀번호입니다.",
+                    "api_mode": "스테이션이 데이터를 전송할 때 사용하는 프로토콜을 선택해 주세요."
+                }
+            },
+            "reconfigure": {
+                "title": "기상 스테이션 재구성",
+                "description": "기상 스테이션에서 스테이션 ID, 비밀번호 또는 프로토콜을 변경한 후 여기에서도 업데이트해 주세요.",
+                "data": {
+                    "station_id": "스테이션 ID",
+                    "station_password": "스테이션 비밀번호",
+                    "api_mode": "API 모드"
+                },
+                "data_description": {
+                    "station_id": "기상 스테이션에 설정한 스테이션 ID입니다.",
+                    "station_password": "기상 스테이션에 설정한 비밀번호입니다.",
+                    "api_mode": "스테이션이 데이터를 전송할 때 사용하는 프로토콜을 선택해 주세요."
+                }
+            },
+            "https_warning": {
+                "title": "HTTPS를 사용하지 않는 Home Assistant",
+                "description": "최신 PWS/WSLink 기상 스테이션은 HTTPS를 요구하는 경우가 많습니다. Home Assistant URL에서 HTTPS가 감지되지 않았습니다. 스테이션이 HTTPS로 데이터를 전송하는 경우 WSLink 프록시 앱({url_wslink_addon})을 설치하거나 자체 HTTPS 리버스 프록시를 사용해 주세요.",
+                "data": {
+                    "confirm_https": "이해했으며 계속 진행하겠습니다"
+                },
+                "data_description": {
+                    "confirm_https": "최신 스테이션은 Home Assistant에 HTTPS로 접속할 수 있을 때까지 데이터 전송을 거부할 수 있습니다."
+                }
+            }
+        }
+    },
+    "selector": {
+        "api_mode": {
+            "options": {
+                "pws": "PWS / WeatherUnderground",
+                "wslink": "WS-Link"
+            }
+        }
+    },
+    "device": {
+        "hub": {
+            "name": "베이스 스테이션"
+        },
+        "type1": {
+            "name": "실외 센서"
+        },
+        "type234": {
+            "name": "채널 {channel}"
+        },
+        "type5": {
+            "name": "낙뢰 센서"
+        },
+        "type6": {
+            "name": "누수 센서 {channel}"
+        },
+        "type8": {
+            "name": "PM 센서"
+        },
+        "type9": {
+            "name": "HCHO/VOC 센서"
+        },
+        "type10": {
+            "name": "CO₂ 센서"
+        },
+        "type11": {
+            "name": "CO 센서"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery": {
+                "name": "배터리"
+            },
+            "water_leak": {
+                "name": "누수"
+            }
+        },
+        "sensor": {
+            "temperature": {
+                "name": "온도"
+            },
+            "humidity": {
+                "name": "습도"
+            },
+            "battery": {
+                "name": "배터리"
+            },
+            "channel_number": {
+                "name": "채널 번호"
+            },
+            "uv": {
+                "name": "자외선 지수"
+            },
+            "baro_pressure": {
+                "name": "기압"
+            },
+            "dew_point": {
+                "name": "이슬점"
+            },
+            "wind_speed": {
+                "name": "풍속"
+            },
+            "wind_gust": {
+                "name": "돌풍"
+            },
+            "wind_dir": {
+                "name": "풍향"
+            },
+            "wind_azimuth": {
+                "name": "방위",
+                "state": {
+                    "n": "북",
+                    "nne": "북북동",
+                    "ne": "북동",
+                    "ene": "동북동",
+                    "e": "동",
+                    "ese": "동남동",
+                    "se": "남동",
+                    "sse": "남남동",
+                    "s": "남",
+                    "ssw": "남남서",
+                    "sw": "남서",
+                    "wsw": "서남서",
+                    "w": "서",
+                    "wnw": "서북서",
+                    "nw": "북서",
+                    "nnw": "북북서"
+                }
+            },
+            "rain_rate": {
+                "name": "강우 강도"
+            },
+            "rainfall_hourly": {
+                "name": "강우량(시간 누계)"
+            },
+            "rainfall_daily": {
+                "name": "강우량(일 누계)"
+            },
+            "rainfall_weekly": {
+                "name": "강우량(주 누계)"
+            },
+            "rainfall_monthly": {
+                "name": "강우량(월 누계)"
+            },
+            "rainfall_yearly": {
+                "name": "강우량(연 누계)"
+            },
+            "solar_radiation": {
+                "name": "태양 복사 조도"
+            },
+            "heat_index": {
+                "name": "열지수"
+            },
+            "feels_like": {
+                "name": "체감 온도"
+            },
+            "chill_index": {
+                "name": "풍속 냉각 지수"
+            },
+            "wbgt_temp": {
+                "name": "습구흑구온도"
+            },
+            "lightning_last_strike_time": {
+                "name": "낙뢰(마지막 낙뢰 시각)"
+            },
+            "lightning_distance": {
+                "name": "낙뢰(거리)"
+            },
+            "lightning_strike_count_last_hour": {
+                "name": "낙뢰(최근 1시간 낙뢰 횟수)"
+            },
+            "lightning_strike_count_during_5_minutes": {
+                "name": "낙뢰(5분 동안 낙뢰 횟수)"
+            },
+            "lightning_strike_count_during_30_minutes": {
+                "name": "낙뢰(30분 동안 낙뢰 횟수)"
+            },
+            "lightning_strike_count_during_1_hour": {
+                "name": "낙뢰(1시간 동안 낙뢰 횟수)"
+            },
+            "lightning_strike_count_during_1_day": {
+                "name": "낙뢰(1일 동안 낙뢰 횟수)"
+            },
+            "pm25": {
+                "name": "PM2.5"
+            },
+            "pm10": {
+                "name": "PM10"
+            },
+            "pm25_aqi": {
+                "name": "PM2.5 공기질 지수(AQI)"
+            },
+            "pm10_aqi": {
+                "name": "PM10 공기질 지수(AQI)"
+            },
+            "hcho": {
+                "name": "포름알데히드(HCHO)"
+            },
+            "voc": {
+                "name": "VOC 수준",
+                "state": {
+                    "unhealthy": "건강에 해로움",
+                    "poor": "나쁨",
+                    "moderate": "보통",
+                    "good": "좋음",
+                    "excellent": "매우 좋음"
+                }
+            },
+            "co2": {
+                "name": "이산화탄소(CO₂)"
+            },
+            "co": {
+                "name": "일산화탄소(CO)"
+            }
+        }
+    },
+    "exceptions": {
+        "station_silent": {
+            "message": "기상 스테이션 {station}에서 {minutes}분 동안 데이터를 받지 못했습니다."
+        },
+        "views_unavailable": {
+            "message": "기상 스테이션 엔드포인트를 등록할 수 없습니다: {error}"
+        },
+        "new_modules_title": {
+            "message": "새 기상 스테이션 모듈 감지됨"
+        },
+        "new_modules": {
+            "message": "다음 모듈이 감지되어 추가되었습니다:\n\n{modules}"
+        }
+    }
+}

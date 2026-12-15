@@ -1,0 +1,254 @@
+{
+    "config": {
+        "error": {
+            "valid_station_id": "Укажите действительный идентификатор станции.",
+            "valid_station_password": "Укажите действительный пароль станции.",
+            "valid_credentials_match": "Идентификатор станции и пароль должны различаться.",
+            "duplicate_station": "Другая метеостанция уже настроена с этим идентификатором станции.",
+            "confirm_https": "Подтвердите, чтобы продолжить."
+        },
+        "abort": {
+            "already_configured": "Метеостанция с этим идентификатором станции уже настроена.",
+            "reconfigure_successful": "Метеостанция успешно перенастроена."
+        },
+        "step": {
+            "user": {
+                "description": "Укажите идентификатор станции и пароль одной метеостанции. Чтобы настроить другую станцию, добавьте интеграцию ещё раз.",
+                "title": "Настройка доступа к метеостанции",
+                "data": {
+                    "station_id": "Идентификатор станции",
+                    "station_password": "Пароль станции",
+                    "api_mode": "Режим API"
+                },
+                "data_description": {
+                    "station_id": "Идентификатор станции, заданный в вашей метеостанции.",
+                    "station_password": "Пароль, заданный в вашей метеостанции.",
+                    "api_mode": "Выберите протокол, который ваша станция использует для отправки данных."
+                }
+            },
+            "reconfigure": {
+                "title": "Перенастройка метеостанции",
+                "description": "Обновите идентификатор станции, пароль или протокол после их изменения на метеостанции.",
+                "data": {
+                    "station_id": "Идентификатор станции",
+                    "station_password": "Пароль станции",
+                    "api_mode": "Режим API"
+                },
+                "data_description": {
+                    "station_id": "Идентификатор станции, заданный в вашей метеостанции.",
+                    "station_password": "Пароль, заданный в вашей метеостанции.",
+                    "api_mode": "Выберите протокол, который ваша станция использует для отправки данных."
+                }
+            },
+            "https_warning": {
+                "title": "Home Assistant без HTTPS",
+                "description": "Новые метеостанции PWS/WSLink часто требуют HTTPS. В URL-адресах вашего Home Assistant HTTPS не обнаружен. Если ваша станция отправляет данные по HTTPS, установите приложение-прокси WSLink ({url_wslink_addon}) или используйте собственный обратный HTTPS-прокси.",
+                "data": {
+                    "confirm_https": "Я понимаю и хочу продолжить"
+                },
+                "data_description": {
+                    "confirm_https": "Новые станции могут отказываться отправлять свои данные, пока Home Assistant недоступен по HTTPS."
+                }
+            }
+        }
+    },
+    "selector": {
+        "api_mode": {
+            "options": {
+                "pws": "PWS / WeatherUnderground",
+                "wslink": "WS-Link"
+            }
+        }
+    },
+    "device": {
+        "hub": {
+            "name": "Базовая станция"
+        },
+        "type1": {
+            "name": "Уличный датчик"
+        },
+        "type234": {
+            "name": "Канал {channel}"
+        },
+        "type5": {
+            "name": "Датчик молний"
+        },
+        "type6": {
+            "name": "Датчик протечки воды {channel}"
+        },
+        "type8": {
+            "name": "Датчик PM2.5/PM10"
+        },
+        "type9": {
+            "name": "Датчик HCHO/ЛОС"
+        },
+        "type10": {
+            "name": "Датчик CO₂"
+        },
+        "type11": {
+            "name": "Датчик угарного газа"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery": {
+                "name": "Батарея"
+            },
+            "water_leak": {
+                "name": "Протечка воды"
+            }
+        },
+        "sensor": {
+            "temperature": {
+                "name": "Температура"
+            },
+            "humidity": {
+                "name": "Влажность"
+            },
+            "battery": {
+                "name": "Батарея"
+            },
+            "channel_number": {
+                "name": "Номер канала"
+            },
+            "uv": {
+                "name": "УФ-индекс"
+            },
+            "baro_pressure": {
+                "name": "Атмосферное давление"
+            },
+            "dew_point": {
+                "name": "Точка росы"
+            },
+            "wind_speed": {
+                "name": "Скорость ветра"
+            },
+            "wind_gust": {
+                "name": "Порывы ветра"
+            },
+            "wind_dir": {
+                "name": "Направление ветра"
+            },
+            "wind_azimuth": {
+                "name": "Направление ветра (румб)",
+                "state": {
+                    "n": "С",
+                    "nne": "ССВ",
+                    "ne": "СВ",
+                    "ene": "ВСВ",
+                    "e": "В",
+                    "ese": "ВЮВ",
+                    "se": "ЮВ",
+                    "sse": "ЮЮВ",
+                    "s": "Ю",
+                    "ssw": "ЮЮЗ",
+                    "sw": "ЮЗ",
+                    "wsw": "ЗЮЗ",
+                    "w": "З",
+                    "wnw": "ЗСЗ",
+                    "nw": "СЗ",
+                    "nnw": "ССЗ"
+                }
+            },
+            "rain_rate": {
+                "name": "Интенсивность осадков"
+            },
+            "rainfall_hourly": {
+                "name": "Осадки (сумма за час)"
+            },
+            "rainfall_daily": {
+                "name": "Осадки (сумма за день)"
+            },
+            "rainfall_weekly": {
+                "name": "Осадки (сумма за неделю)"
+            },
+            "rainfall_monthly": {
+                "name": "Осадки (сумма за месяц)"
+            },
+            "rainfall_yearly": {
+                "name": "Осадки (сумма за год)"
+            },
+            "solar_radiation": {
+                "name": "Солнечная радиация"
+            },
+            "heat_index": {
+                "name": "Тепловой индекс"
+            },
+            "feels_like": {
+                "name": "Ощущаемая температура"
+            },
+            "chill_index": {
+                "name": "Ветро-холодовой индекс"
+            },
+            "wbgt_temp": {
+                "name": "Температура влажного шарового термометра"
+            },
+            "lightning_last_strike_time": {
+                "name": "Молнии (время последнего удара)"
+            },
+            "lightning_distance": {
+                "name": "Молнии (расстояние)"
+            },
+            "lightning_strike_count_last_hour": {
+                "name": "Молнии (количество ударов за последний час)"
+            },
+            "lightning_strike_count_during_5_minutes": {
+                "name": "Молнии (количество ударов за 5 минут)"
+            },
+            "lightning_strike_count_during_30_minutes": {
+                "name": "Молнии (количество ударов за 30 минут)"
+            },
+            "lightning_strike_count_during_1_hour": {
+                "name": "Молнии (количество ударов за 1 час)"
+            },
+            "lightning_strike_count_during_1_day": {
+                "name": "Молнии (количество ударов за 1 день)"
+            },
+            "pm25": {
+                "name": "PM2.5"
+            },
+            "pm10": {
+                "name": "PM10"
+            },
+            "pm25_aqi": {
+                "name": "Индекс качества воздуха PM2.5 (AQI)"
+            },
+            "pm10_aqi": {
+                "name": "Индекс качества воздуха PM10 (AQI)"
+            },
+            "hcho": {
+                "name": "Формальдегид (HCHO)"
+            },
+            "voc": {
+                "name": "Уровень ЛОС",
+                "state": {
+                    "unhealthy": "Вредный для здоровья",
+                    "poor": "Плохой",
+                    "moderate": "Умеренный",
+                    "good": "Хороший",
+                    "excellent": "Отличный"
+                }
+            },
+            "co2": {
+                "name": "Углекислый газ (CO₂)"
+            },
+            "co": {
+                "name": "Угарный газ (CO)"
+            }
+        }
+    },
+    "exceptions": {
+        "station_silent": {
+            "message": "От метеостанции {station} не поступало данных в течение {minutes} мин."
+        },
+        "views_unavailable": {
+            "message": "Не удалось зарегистрировать конечные точки метеостанции: {error}"
+        },
+        "new_modules_title": {
+            "message": "Обнаружены новые модули метеостанции"
+        },
+        "new_modules": {
+            "message": "Обнаружены и добавлены следующие модули:\n\n{modules}"
+        }
+    }
+}

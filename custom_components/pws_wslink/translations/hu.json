@@ -1,0 +1,254 @@
+{
+    "config": {
+        "error": {
+            "valid_station_id": "Adjon meg egy érvényes állomásazonosítót.",
+            "valid_station_password": "Adjon meg egy érvényes állomásjelszót.",
+            "valid_credentials_match": "Az állomásazonosítónak és a jelszónak különböznie kell.",
+            "duplicate_station": "Ezzel az állomásazonosítóval már egy másik időjárás-állomás van konfigurálva.",
+            "confirm_https": "A folytatás előtt erősítse meg."
+        },
+        "abort": {
+            "already_configured": "Ezzel az állomásazonosítóval már van konfigurált időjárás-állomás.",
+            "reconfigure_successful": "Az időjárás-állomás újrakonfigurálása sikeres volt."
+        },
+        "step": {
+            "user": {
+                "description": "Adja meg egy időjárás-állomás azonosítóját és jelszavát. Újabb állomás konfigurálásához adja hozzá ismét az integrációt.",
+                "title": "Időjárás-állomás hozzáférésének konfigurálása",
+                "data": {
+                    "station_id": "Állomásazonosító",
+                    "station_password": "Állomásjelszó",
+                    "api_mode": "API mód"
+                },
+                "data_description": {
+                    "station_id": "Az időjárás-állomáson beállított állomásazonosító.",
+                    "station_password": "Az időjárás-állomáson beállított jelszó.",
+                    "api_mode": "Válassza ki, milyen protokollal küld adatokat az állomás."
+                }
+            },
+            "reconfigure": {
+                "title": "Időjárás-állomás újrakonfigurálása",
+                "description": "Frissítse az állomásazonosítót, a jelszót vagy a protokollt, miután módosította őket az időjárás-állomáson.",
+                "data": {
+                    "station_id": "Állomásazonosító",
+                    "station_password": "Állomásjelszó",
+                    "api_mode": "API mód"
+                },
+                "data_description": {
+                    "station_id": "Az időjárás-állomáson beállított állomásazonosító.",
+                    "station_password": "Az időjárás-állomáson beállított jelszó.",
+                    "api_mode": "Válassza ki, milyen protokollal küld adatokat az állomás."
+                }
+            },
+            "https_warning": {
+                "title": "HTTPS nélküli Home Assistant",
+                "description": "Az újabb PWS/WSLink időjárás-állomások gyakran HTTPS-t igényelnek. A Home Assistant URL-címeiben nem észlelhető HTTPS. Ha az állomás HTTPS-en keresztül küld adatokat, telepítse a WSLink proxy alkalmazást ({url_wslink_addon}), vagy használjon saját HTTPS fordított proxyt.",
+                "data": {
+                    "confirm_https": "Megértettem, és folytatni szeretném"
+                },
+                "data_description": {
+                    "confirm_https": "Az újabb állomások megtagadhatják az adatküldést, amíg a Home Assistant nem érhető el HTTPS-en keresztül."
+                }
+            }
+        }
+    },
+    "selector": {
+        "api_mode": {
+            "options": {
+                "pws": "PWS / WeatherUnderground",
+                "wslink": "WS-Link"
+            }
+        }
+    },
+    "device": {
+        "hub": {
+            "name": "Alapállomás"
+        },
+        "type1": {
+            "name": "Kültéri érzékelő"
+        },
+        "type234": {
+            "name": "{channel}. csatorna"
+        },
+        "type5": {
+            "name": "Villámérzékelő"
+        },
+        "type6": {
+            "name": "{channel}. vízszivárgás-érzékelő"
+        },
+        "type8": {
+            "name": "PM2.5/PM10-érzékelő"
+        },
+        "type9": {
+            "name": "HCHO/VOC-érzékelő"
+        },
+        "type10": {
+            "name": "CO₂-érzékelő"
+        },
+        "type11": {
+            "name": "CO-érzékelő"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery": {
+                "name": "Elem"
+            },
+            "water_leak": {
+                "name": "Vízszivárgás"
+            }
+        },
+        "sensor": {
+            "temperature": {
+                "name": "Hőmérséklet"
+            },
+            "humidity": {
+                "name": "Páratartalom"
+            },
+            "battery": {
+                "name": "Elem"
+            },
+            "channel_number": {
+                "name": "Csatornaszám"
+            },
+            "uv": {
+                "name": "UV-index"
+            },
+            "baro_pressure": {
+                "name": "Légnyomás"
+            },
+            "dew_point": {
+                "name": "Harmatpont"
+            },
+            "wind_speed": {
+                "name": "Szélsebesség"
+            },
+            "wind_gust": {
+                "name": "Széllökés"
+            },
+            "wind_dir": {
+                "name": "Szélirány"
+            },
+            "wind_azimuth": {
+                "name": "Szélirány (égtáj)",
+                "state": {
+                    "n": "É",
+                    "nne": "ÉÉK",
+                    "ne": "ÉK",
+                    "ene": "KÉK",
+                    "e": "K",
+                    "ese": "KDK",
+                    "se": "DK",
+                    "sse": "DDK",
+                    "s": "D",
+                    "ssw": "DDNy",
+                    "sw": "DNy",
+                    "wsw": "NyDNy",
+                    "w": "Ny",
+                    "wnw": "NyÉNy",
+                    "nw": "ÉNy",
+                    "nnw": "ÉÉNy"
+                }
+            },
+            "rain_rate": {
+                "name": "Csapadékintenzitás"
+            },
+            "rainfall_hourly": {
+                "name": "Csapadék (óránkénti összeg)"
+            },
+            "rainfall_daily": {
+                "name": "Csapadék (napi összeg)"
+            },
+            "rainfall_weekly": {
+                "name": "Csapadék (heti összeg)"
+            },
+            "rainfall_monthly": {
+                "name": "Csapadék (havi összeg)"
+            },
+            "rainfall_yearly": {
+                "name": "Csapadék (éves összeg)"
+            },
+            "solar_radiation": {
+                "name": "Napbesugárzás"
+            },
+            "heat_index": {
+                "name": "Hőindex"
+            },
+            "feels_like": {
+                "name": "Hőérzet"
+            },
+            "chill_index": {
+                "name": "Szélhűtés"
+            },
+            "wbgt_temp": {
+                "name": "Nedves gömbhőmérséklet"
+            },
+            "lightning_last_strike_time": {
+                "name": "Villámlás (utolsó becsapódás ideje)"
+            },
+            "lightning_distance": {
+                "name": "Villámlás (távolság)"
+            },
+            "lightning_strike_count_last_hour": {
+                "name": "Villámlás (becsapódások száma az elmúlt órában)"
+            },
+            "lightning_strike_count_during_5_minutes": {
+                "name": "Villámlás (becsapódások száma 5 perc alatt)"
+            },
+            "lightning_strike_count_during_30_minutes": {
+                "name": "Villámlás (becsapódások száma 30 perc alatt)"
+            },
+            "lightning_strike_count_during_1_hour": {
+                "name": "Villámlás (becsapódások száma 1 óra alatt)"
+            },
+            "lightning_strike_count_during_1_day": {
+                "name": "Villámlás (becsapódások száma 1 nap alatt)"
+            },
+            "pm25": {
+                "name": "PM2.5"
+            },
+            "pm10": {
+                "name": "PM10"
+            },
+            "pm25_aqi": {
+                "name": "PM2.5 levegőminőségi index (AQI)"
+            },
+            "pm10_aqi": {
+                "name": "PM10 levegőminőségi index (AQI)"
+            },
+            "hcho": {
+                "name": "Formaldehid (HCHO)"
+            },
+            "voc": {
+                "name": "VOC-szint",
+                "state": {
+                    "unhealthy": "Egészségtelen",
+                    "poor": "Rossz",
+                    "moderate": "Mérsékelt",
+                    "good": "Jó",
+                    "excellent": "Kiváló"
+                }
+            },
+            "co2": {
+                "name": "Szén-dioxid (CO₂)"
+            },
+            "co": {
+                "name": "Szén-monoxid (CO)"
+            }
+        }
+    },
+    "exceptions": {
+        "station_silent": {
+            "message": "{minutes} perce nem érkezett adat a(z) {station} időjárás-állomásról."
+        },
+        "views_unavailable": {
+            "message": "Az időjárás-állomás végpontjait nem sikerült regisztrálni: {error}"
+        },
+        "new_modules_title": {
+            "message": "Új modulok észlelve az időjárás-állomáson"
+        },
+        "new_modules": {
+            "message": "A rendszer észlelte és hozzáadta a következő modulokat:\n\n{modules}"
+        }
+    }
+}

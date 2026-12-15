@@ -1,0 +1,254 @@
+{
+    "config": {
+        "error": {
+            "valid_station_id": "请提供有效的站点 ID。",
+            "valid_station_password": "请提供有效的站点密码。",
+            "valid_credentials_match": "站点 ID 和密码不能相同。",
+            "duplicate_station": "已有另一个气象站使用此站点 ID 完成配置。",
+            "confirm_https": "请先确认再继续。"
+        },
+        "abort": {
+            "already_configured": "使用此站点 ID 的气象站已配置。",
+            "reconfigure_successful": "气象站已成功重新配置。"
+        },
+        "step": {
+            "user": {
+                "description": "请提供一个气象站的站点 ID 和密码。如需配置其他气象站，请再次添加此集成。",
+                "title": "配置气象站访问",
+                "data": {
+                    "station_id": "站点 ID",
+                    "station_password": "站点密码",
+                    "api_mode": "API 模式"
+                },
+                "data_description": {
+                    "station_id": "您在气象站中设置的站点 ID。",
+                    "station_password": "您在气象站中设置的密码。",
+                    "api_mode": "选择气象站发送数据所使用的协议。"
+                }
+            },
+            "reconfigure": {
+                "title": "重新配置气象站",
+                "description": "在气象站上更改站点 ID、密码或协议后，请在此处进行更新。",
+                "data": {
+                    "station_id": "站点 ID",
+                    "station_password": "站点密码",
+                    "api_mode": "API 模式"
+                },
+                "data_description": {
+                    "station_id": "您在气象站中设置的站点 ID。",
+                    "station_password": "您在气象站中设置的密码。",
+                    "api_mode": "选择气象站发送数据所使用的协议。"
+                }
+            },
+            "https_warning": {
+                "title": "未使用 HTTPS 的 Home Assistant",
+                "description": "较新的 PWS/WSLink 气象站通常要求使用 HTTPS。未在您的 Home Assistant URL 中检测到 HTTPS。如果您的气象站通过 HTTPS 发送数据，请安装 WSLink 代理应用（{url_wslink_addon}），或使用您自己的 HTTPS 反向代理。",
+                "data": {
+                    "confirm_https": "我已了解，并希望继续"
+                },
+                "data_description": {
+                    "confirm_https": "在 Home Assistant 可通过 HTTPS 访问之前，较新的气象站可能会拒绝发送数据。"
+                }
+            }
+        }
+    },
+    "selector": {
+        "api_mode": {
+            "options": {
+                "pws": "PWS / WeatherUnderground",
+                "wslink": "WS-Link"
+            }
+        }
+    },
+    "device": {
+        "hub": {
+            "name": "基站"
+        },
+        "type1": {
+            "name": "室外传感器"
+        },
+        "type234": {
+            "name": "通道 {channel}"
+        },
+        "type5": {
+            "name": "雷电传感器"
+        },
+        "type6": {
+            "name": "漏水传感器 {channel}"
+        },
+        "type8": {
+            "name": "PM 传感器"
+        },
+        "type9": {
+            "name": "HCHO/VOC 传感器"
+        },
+        "type10": {
+            "name": "CO₂ 传感器"
+        },
+        "type11": {
+            "name": "CO 传感器"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery": {
+                "name": "电池"
+            },
+            "water_leak": {
+                "name": "漏水"
+            }
+        },
+        "sensor": {
+            "temperature": {
+                "name": "温度"
+            },
+            "humidity": {
+                "name": "湿度"
+            },
+            "battery": {
+                "name": "电池"
+            },
+            "channel_number": {
+                "name": "通道编号"
+            },
+            "uv": {
+                "name": "紫外线指数"
+            },
+            "baro_pressure": {
+                "name": "气压"
+            },
+            "dew_point": {
+                "name": "露点"
+            },
+            "wind_speed": {
+                "name": "风速"
+            },
+            "wind_gust": {
+                "name": "阵风"
+            },
+            "wind_dir": {
+                "name": "风向"
+            },
+            "wind_azimuth": {
+                "name": "方位",
+                "state": {
+                    "n": "北",
+                    "nne": "北东北",
+                    "ne": "东北",
+                    "ene": "东东北",
+                    "e": "东",
+                    "ese": "东东南",
+                    "se": "东南",
+                    "sse": "南东南",
+                    "s": "南",
+                    "ssw": "南西南",
+                    "sw": "西南",
+                    "wsw": "西西南",
+                    "w": "西",
+                    "wnw": "西西北",
+                    "nw": "西北",
+                    "nnw": "北西北"
+                }
+            },
+            "rain_rate": {
+                "name": "降雨强度"
+            },
+            "rainfall_hourly": {
+                "name": "降雨量（小时累计）"
+            },
+            "rainfall_daily": {
+                "name": "降雨量（日累计）"
+            },
+            "rainfall_weekly": {
+                "name": "降雨量（周累计）"
+            },
+            "rainfall_monthly": {
+                "name": "降雨量（月累计）"
+            },
+            "rainfall_yearly": {
+                "name": "降雨量（年累计）"
+            },
+            "solar_radiation": {
+                "name": "太阳辐照度"
+            },
+            "heat_index": {
+                "name": "热指数"
+            },
+            "feels_like": {
+                "name": "体感温度"
+            },
+            "chill_index": {
+                "name": "风寒温度"
+            },
+            "wbgt_temp": {
+                "name": "湿球黑球温度"
+            },
+            "lightning_last_strike_time": {
+                "name": "雷电（最近一次雷击时间）"
+            },
+            "lightning_distance": {
+                "name": "雷电（距离）"
+            },
+            "lightning_strike_count_last_hour": {
+                "name": "雷电（过去一小时雷击次数）"
+            },
+            "lightning_strike_count_during_5_minutes": {
+                "name": "雷电（5 分钟内雷击次数）"
+            },
+            "lightning_strike_count_during_30_minutes": {
+                "name": "雷电（30 分钟内雷击次数）"
+            },
+            "lightning_strike_count_during_1_hour": {
+                "name": "雷电（1 小时内雷击次数）"
+            },
+            "lightning_strike_count_during_1_day": {
+                "name": "雷电（1 天内雷击次数）"
+            },
+            "pm25": {
+                "name": "PM2.5"
+            },
+            "pm10": {
+                "name": "PM10"
+            },
+            "pm25_aqi": {
+                "name": "PM2.5 空气质量指数（AQI）"
+            },
+            "pm10_aqi": {
+                "name": "PM10 空气质量指数（AQI）"
+            },
+            "hcho": {
+                "name": "甲醛（HCHO）"
+            },
+            "voc": {
+                "name": "VOC 等级",
+                "state": {
+                    "unhealthy": "不健康",
+                    "poor": "较差",
+                    "moderate": "中等",
+                    "good": "良好",
+                    "excellent": "优秀"
+                }
+            },
+            "co2": {
+                "name": "二氧化碳（CO₂）"
+            },
+            "co": {
+                "name": "一氧化碳（CO）"
+            }
+        }
+    },
+    "exceptions": {
+        "station_silent": {
+            "message": "已有 {minutes} 分钟未收到气象站 {station} 的数据。"
+        },
+        "views_unavailable": {
+            "message": "无法注册气象站端点：{error}"
+        },
+        "new_modules_title": {
+            "message": "检测到新的气象站模块"
+        },
+        "new_modules": {
+            "message": "已检测到并添加以下模块：\n\n{modules}"
+        }
+    }
+}

@@ -1,0 +1,254 @@
+{
+    "config": {
+        "error": {
+            "valid_station_id": "有効なステーション ID を入力してください。",
+            "valid_station_password": "有効なステーションのパスワードを入力してください。",
+            "valid_credentials_match": "ステーション ID とパスワードには異なる値を指定してください。",
+            "duplicate_station": "このステーション ID で、別の気象ステーションがすでに設定されています。",
+            "confirm_https": "続行する前に確認してください。"
+        },
+        "abort": {
+            "already_configured": "このステーション ID の気象ステーションはすでに設定されています。",
+            "reconfigure_successful": "気象ステーションの再設定が完了しました。"
+        },
+        "step": {
+            "user": {
+                "description": "気象ステーション 1 台分のステーション ID とパスワードを入力してください。別のステーションを設定するには、統合をもう一度追加してください。",
+                "title": "気象ステーションへのアクセスを設定",
+                "data": {
+                    "station_id": "ステーション ID",
+                    "station_password": "ステーションのパスワード",
+                    "api_mode": "API モード"
+                },
+                "data_description": {
+                    "station_id": "気象ステーションに設定したステーション ID です。",
+                    "station_password": "気象ステーションに設定したパスワードです。",
+                    "api_mode": "ステーションがデータの送信に使用するプロトコルを選択してください。"
+                }
+            },
+            "reconfigure": {
+                "title": "気象ステーションを再設定",
+                "description": "気象ステーション側でステーション ID、パスワード、またはプロトコルを変更した後に、ここで更新してください。",
+                "data": {
+                    "station_id": "ステーション ID",
+                    "station_password": "ステーションのパスワード",
+                    "api_mode": "API モード"
+                },
+                "data_description": {
+                    "station_id": "気象ステーションに設定したステーション ID です。",
+                    "station_password": "気象ステーションに設定したパスワードです。",
+                    "api_mode": "ステーションがデータの送信に使用するプロトコルを選択してください。"
+                }
+            },
+            "https_warning": {
+                "title": "HTTPS を使用していない Home Assistant",
+                "description": "最近の PWS/WSLink 気象ステーションでは、多くの場合 HTTPS が必要です。お使いの Home Assistant の URL で HTTPS が検出されませんでした。ステーションが HTTPS でデータを送信する場合は、WSLink プロキシアプリ（{url_wslink_addon}）をインストールするか、独自の HTTPS リバースプロキシを使用してください。",
+                "data": {
+                    "confirm_https": "内容を理解したうえで続行する"
+                },
+                "data_description": {
+                    "confirm_https": "最近のステーションは、HTTPS で Home Assistant にアクセスできるようになるまで、データの送信を拒否する場合があります。"
+                }
+            }
+        }
+    },
+    "selector": {
+        "api_mode": {
+            "options": {
+                "pws": "PWS / WeatherUnderground",
+                "wslink": "WS-Link"
+            }
+        }
+    },
+    "device": {
+        "hub": {
+            "name": "ベースステーション"
+        },
+        "type1": {
+            "name": "屋外センサー"
+        },
+        "type234": {
+            "name": "チャンネル {channel}"
+        },
+        "type5": {
+            "name": "雷センサー"
+        },
+        "type6": {
+            "name": "漏水センサー {channel}"
+        },
+        "type8": {
+            "name": "PM センサー"
+        },
+        "type9": {
+            "name": "HCHO/VOC センサー"
+        },
+        "type10": {
+            "name": "CO₂ センサー"
+        },
+        "type11": {
+            "name": "CO センサー"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery": {
+                "name": "バッテリー"
+            },
+            "water_leak": {
+                "name": "漏水"
+            }
+        },
+        "sensor": {
+            "temperature": {
+                "name": "温度"
+            },
+            "humidity": {
+                "name": "湿度"
+            },
+            "battery": {
+                "name": "バッテリー"
+            },
+            "channel_number": {
+                "name": "チャンネル番号"
+            },
+            "uv": {
+                "name": "UV 指数"
+            },
+            "baro_pressure": {
+                "name": "気圧"
+            },
+            "dew_point": {
+                "name": "露点"
+            },
+            "wind_speed": {
+                "name": "風速"
+            },
+            "wind_gust": {
+                "name": "突風"
+            },
+            "wind_dir": {
+                "name": "風向"
+            },
+            "wind_azimuth": {
+                "name": "方位",
+                "state": {
+                    "n": "北",
+                    "nne": "北北東",
+                    "ne": "北東",
+                    "ene": "東北東",
+                    "e": "東",
+                    "ese": "東南東",
+                    "se": "南東",
+                    "sse": "南南東",
+                    "s": "南",
+                    "ssw": "南南西",
+                    "sw": "南西",
+                    "wsw": "西南西",
+                    "w": "西",
+                    "wnw": "西北西",
+                    "nw": "北西",
+                    "nnw": "北北西"
+                }
+            },
+            "rain_rate": {
+                "name": "降雨強度"
+            },
+            "rainfall_hourly": {
+                "name": "雨量（1 時間累計）"
+            },
+            "rainfall_daily": {
+                "name": "雨量（日累計）"
+            },
+            "rainfall_weekly": {
+                "name": "雨量（週累計）"
+            },
+            "rainfall_monthly": {
+                "name": "雨量（月累計）"
+            },
+            "rainfall_yearly": {
+                "name": "雨量（年累計）"
+            },
+            "solar_radiation": {
+                "name": "日射強度"
+            },
+            "heat_index": {
+                "name": "熱指数"
+            },
+            "feels_like": {
+                "name": "体感温度"
+            },
+            "chill_index": {
+                "name": "ウィンドチル"
+            },
+            "wbgt_temp": {
+                "name": "湿球黒球温度"
+            },
+            "lightning_last_strike_time": {
+                "name": "雷（最終落雷時刻）"
+            },
+            "lightning_distance": {
+                "name": "雷（距離）"
+            },
+            "lightning_strike_count_last_hour": {
+                "name": "雷（直近 1 時間の落雷回数）"
+            },
+            "lightning_strike_count_during_5_minutes": {
+                "name": "雷（5 分間の落雷回数）"
+            },
+            "lightning_strike_count_during_30_minutes": {
+                "name": "雷（30 分間の落雷回数）"
+            },
+            "lightning_strike_count_during_1_hour": {
+                "name": "雷（1 時間の落雷回数）"
+            },
+            "lightning_strike_count_during_1_day": {
+                "name": "雷（1 日の落雷回数）"
+            },
+            "pm25": {
+                "name": "PM2.5"
+            },
+            "pm10": {
+                "name": "PM10"
+            },
+            "pm25_aqi": {
+                "name": "PM2.5 大気質指数（AQI）"
+            },
+            "pm10_aqi": {
+                "name": "PM10 大気質指数（AQI）"
+            },
+            "hcho": {
+                "name": "ホルムアルデヒド（HCHO）"
+            },
+            "voc": {
+                "name": "VOC レベル",
+                "state": {
+                    "unhealthy": "不健康",
+                    "poor": "悪い",
+                    "moderate": "普通",
+                    "good": "良い",
+                    "excellent": "非常に良い"
+                }
+            },
+            "co2": {
+                "name": "二酸化炭素（CO₂）"
+            },
+            "co": {
+                "name": "一酸化炭素（CO）"
+            }
+        }
+    },
+    "exceptions": {
+        "station_silent": {
+            "message": "気象ステーション {station} から {minutes} 分間データを受信していません。"
+        },
+        "views_unavailable": {
+            "message": "気象ステーションのエンドポイントを登録できませんでした：{error}"
+        },
+        "new_modules_title": {
+            "message": "新しい気象ステーションモジュールを検出しました"
+        },
+        "new_modules": {
+            "message": "次のモジュールが検出され、追加されました：\n\n{modules}"
+        }
+    }
+}

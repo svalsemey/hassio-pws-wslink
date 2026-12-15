@@ -1,0 +1,254 @@
+{
+    "config": {
+        "error": {
+            "valid_station_id": "Geçerli bir istasyon kimliği girin.",
+            "valid_station_password": "Geçerli bir istasyon parolası girin.",
+            "valid_credentials_match": "İstasyon kimliği ve parola birbirinden farklı olmalıdır.",
+            "duplicate_station": "Bu istasyon kimliğiyle başka bir hava istasyonu zaten yapılandırılmış.",
+            "confirm_https": "Devam etmeden önce lütfen onaylayın."
+        },
+        "abort": {
+            "already_configured": "Bu istasyon kimliğiyle bir hava istasyonu zaten yapılandırılmış.",
+            "reconfigure_successful": "Hava istasyonu başarıyla yeniden yapılandırıldı."
+        },
+        "step": {
+            "user": {
+                "description": "Bir hava istasyonunun istasyon kimliğini ve parolasını girin. Başka bir istasyonu yapılandırmak için entegrasyonu yeniden ekleyin.",
+                "title": "Hava istasyonu erişimini yapılandırın",
+                "data": {
+                    "station_id": "İstasyon kimliği",
+                    "station_password": "İstasyon parolası",
+                    "api_mode": "API modu"
+                },
+                "data_description": {
+                    "station_id": "Hava istasyonunuzda ayarladığınız istasyon kimliği.",
+                    "station_password": "Hava istasyonunuzda ayarladığınız parola.",
+                    "api_mode": "İstasyonunuzun veri göndermek için kullandığı protokolü seçin."
+                }
+            },
+            "reconfigure": {
+                "title": "Hava istasyonunu yeniden yapılandırın",
+                "description": "Hava istasyonunda değiştirdikten sonra istasyon kimliğini, parolayı veya protokolü güncelleyin.",
+                "data": {
+                    "station_id": "İstasyon kimliği",
+                    "station_password": "İstasyon parolası",
+                    "api_mode": "API modu"
+                },
+                "data_description": {
+                    "station_id": "Hava istasyonunuzda ayarladığınız istasyon kimliği.",
+                    "station_password": "Hava istasyonunuzda ayarladığınız parola.",
+                    "api_mode": "İstasyonunuzun veri göndermek için kullandığı protokolü seçin."
+                }
+            },
+            "https_warning": {
+                "title": "HTTPS kullanmayan Home Assistant",
+                "description": "Yeni PWS/WSLink hava istasyonları genellikle HTTPS gerektirir. Home Assistant URL’lerinizde HTTPS algılanmadı. İstasyonunuz verileri HTTPS üzerinden gönderiyorsa WSLink proxy uygulamasını ({url_wslink_addon}) yükleyin veya kendi HTTPS ters proxy’nizi kullanın.",
+                "data": {
+                    "confirm_https": "Anlıyorum ve devam etmek istiyorum"
+                },
+                "data_description": {
+                    "confirm_https": "Yeni istasyonlar, Home Assistant’a HTTPS üzerinden erişilebilene kadar verilerini göndermeyi reddedebilir."
+                }
+            }
+        }
+    },
+    "selector": {
+        "api_mode": {
+            "options": {
+                "pws": "PWS / WeatherUnderground",
+                "wslink": "WS-Link"
+            }
+        }
+    },
+    "device": {
+        "hub": {
+            "name": "Ana istasyon"
+        },
+        "type1": {
+            "name": "Dış sensör"
+        },
+        "type234": {
+            "name": "Kanal {channel}"
+        },
+        "type5": {
+            "name": "Yıldırım sensörü"
+        },
+        "type6": {
+            "name": "Su sızıntısı sensörü {channel}"
+        },
+        "type8": {
+            "name": "PM2.5/PM10 sensörü"
+        },
+        "type9": {
+            "name": "HCHO/UOB sensörü"
+        },
+        "type10": {
+            "name": "CO₂ sensörü"
+        },
+        "type11": {
+            "name": "Karbonmonoksit sensörü"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery": {
+                "name": "Pil"
+            },
+            "water_leak": {
+                "name": "Su sızıntısı"
+            }
+        },
+        "sensor": {
+            "temperature": {
+                "name": "Sıcaklık"
+            },
+            "humidity": {
+                "name": "Nem"
+            },
+            "battery": {
+                "name": "Pil"
+            },
+            "channel_number": {
+                "name": "Kanal numarası"
+            },
+            "uv": {
+                "name": "UV indeksi"
+            },
+            "baro_pressure": {
+                "name": "Barometrik basınç"
+            },
+            "dew_point": {
+                "name": "Çiy noktası"
+            },
+            "wind_speed": {
+                "name": "Rüzgar hızı"
+            },
+            "wind_gust": {
+                "name": "Rüzgar hamlesi"
+            },
+            "wind_dir": {
+                "name": "Rüzgar yönü"
+            },
+            "wind_azimuth": {
+                "name": "Rüzgar yönü (pusula)",
+                "state": {
+                    "n": "K",
+                    "nne": "KKD",
+                    "ne": "KD",
+                    "ene": "DKD",
+                    "e": "D",
+                    "ese": "DGD",
+                    "se": "GD",
+                    "sse": "GGD",
+                    "s": "G",
+                    "ssw": "GGB",
+                    "sw": "GB",
+                    "wsw": "BGB",
+                    "w": "B",
+                    "wnw": "BKB",
+                    "nw": "KB",
+                    "nnw": "KKB"
+                }
+            },
+            "rain_rate": {
+                "name": "Yağış şiddeti"
+            },
+            "rainfall_hourly": {
+                "name": "Yağış (saatlik toplam)"
+            },
+            "rainfall_daily": {
+                "name": "Yağış (günlük toplam)"
+            },
+            "rainfall_weekly": {
+                "name": "Yağış (haftalık toplam)"
+            },
+            "rainfall_monthly": {
+                "name": "Yağış (aylık toplam)"
+            },
+            "rainfall_yearly": {
+                "name": "Yağış (yıllık toplam)"
+            },
+            "solar_radiation": {
+                "name": "Güneş ışınımı"
+            },
+            "heat_index": {
+                "name": "Isı indeksi"
+            },
+            "feels_like": {
+                "name": "Hissedilen sıcaklık"
+            },
+            "chill_index": {
+                "name": "Rüzgar soğutma indeksi"
+            },
+            "wbgt_temp": {
+                "name": "Yaş termometre küre sıcaklığı"
+            },
+            "lightning_last_strike_time": {
+                "name": "Yıldırım (son düşme zamanı)"
+            },
+            "lightning_distance": {
+                "name": "Yıldırım (mesafe)"
+            },
+            "lightning_strike_count_last_hour": {
+                "name": "Yıldırım (son bir saatteki düşme sayısı)"
+            },
+            "lightning_strike_count_during_5_minutes": {
+                "name": "Yıldırım (5 dakikadaki düşme sayısı)"
+            },
+            "lightning_strike_count_during_30_minutes": {
+                "name": "Yıldırım (30 dakikadaki düşme sayısı)"
+            },
+            "lightning_strike_count_during_1_hour": {
+                "name": "Yıldırım (1 saatteki düşme sayısı)"
+            },
+            "lightning_strike_count_during_1_day": {
+                "name": "Yıldırım (1 gündeki düşme sayısı)"
+            },
+            "pm25": {
+                "name": "PM2.5"
+            },
+            "pm10": {
+                "name": "PM10"
+            },
+            "pm25_aqi": {
+                "name": "PM2.5 hava kalitesi indeksi (AQI)"
+            },
+            "pm10_aqi": {
+                "name": "PM10 hava kalitesi indeksi (AQI)"
+            },
+            "hcho": {
+                "name": "Formaldehit (HCHO)"
+            },
+            "voc": {
+                "name": "UOB seviyesi",
+                "state": {
+                    "unhealthy": "Sağlıksız",
+                    "poor": "Kötü",
+                    "moderate": "Orta",
+                    "good": "İyi",
+                    "excellent": "Mükemmel"
+                }
+            },
+            "co2": {
+                "name": "Karbondioksit (CO₂)"
+            },
+            "co": {
+                "name": "Karbonmonoksit (CO)"
+            }
+        }
+    },
+    "exceptions": {
+        "station_silent": {
+            "message": "{station} hava istasyonundan {minutes} dakikadır veri alınmadı."
+        },
+        "views_unavailable": {
+            "message": "Hava istasyonu uç noktaları kaydedilemedi: {error}"
+        },
+        "new_modules_title": {
+            "message": "Yeni hava istasyonu modülleri algılandı"
+        },
+        "new_modules": {
+            "message": "Aşağıdaki modüller algılandı ve eklendi:\n\n{modules}"
+        }
+    }
+}

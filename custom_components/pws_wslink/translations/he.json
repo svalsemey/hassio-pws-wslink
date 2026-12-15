@@ -1,0 +1,254 @@
+{
+    "config": {
+        "error": {
+            "valid_station_id": "יש לספק מזהה תחנה תקין.",
+            "valid_station_password": "יש לספק סיסמת תחנה תקינה.",
+            "valid_credentials_match": "מזהה התחנה והסיסמה חייבים להיות שונים.",
+            "duplicate_station": "תחנת מזג אוויר אחרת כבר מוגדרת עם מזהה תחנה זה.",
+            "confirm_https": "יש לאשר לפני שממשיכים."
+        },
+        "abort": {
+            "already_configured": "תחנת מזג אוויר כבר מוגדרת עם מזהה תחנה זה.",
+            "reconfigure_successful": "קביעת התצורה מחדש של תחנת מזג האוויר הצליחה."
+        },
+        "step": {
+            "user": {
+                "description": "יש לספק את מזהה התחנה ואת הסיסמה של תחנת מזג אוויר אחת. כדי להגדיר תחנה נוספת, יש להוסיף את השילוב פעם נוספת.",
+                "title": "הגדרת גישה לתחנת מזג האוויר",
+                "data": {
+                    "station_id": "מזהה תחנה",
+                    "station_password": "סיסמת תחנה",
+                    "api_mode": "מצב API"
+                },
+                "data_description": {
+                    "station_id": "מזהה התחנה שהוגדר בתחנת מזג האוויר שלך.",
+                    "station_password": "הסיסמה שהוגדרה בתחנת מזג האוויר שלך.",
+                    "api_mode": "יש לבחור את הפרוטוקול שבו התחנה שלך משתמשת לשליחת נתונים."
+                }
+            },
+            "reconfigure": {
+                "title": "קביעת תצורה מחדש של תחנת מזג האוויר",
+                "description": "יש לעדכן את מזהה התחנה, את הסיסמה או את הפרוטוקול לאחר שינוים בתחנת מזג האוויר.",
+                "data": {
+                    "station_id": "מזהה תחנה",
+                    "station_password": "סיסמת תחנה",
+                    "api_mode": "מצב API"
+                },
+                "data_description": {
+                    "station_id": "מזהה התחנה שהוגדר בתחנת מזג האוויר שלך.",
+                    "station_password": "הסיסמה שהוגדרה בתחנת מזג האוויר שלך.",
+                    "api_mode": "יש לבחור את הפרוטוקול שבו התחנה שלך משתמשת לשליחת נתונים."
+                }
+            },
+            "https_warning": {
+                "title": "Home Assistant ללא HTTPS",
+                "description": "תחנות מזג אוויר חדשות מסוג PWS/WSLink דורשות לעיתים קרובות HTTPS. לא זוהה HTTPS בכתובות ה-URL של Home Assistant שלך. אם התחנה שלך שולחת נתונים דרך HTTPS, יש להתקין את יישום הפרוקסי WSLink ({url_wslink_addon}) או להשתמש בפרוקסי הפוך משלך עם HTTPS.",
+                "data": {
+                    "confirm_https": "הבנתי וברצוני להמשיך"
+                },
+                "data_description": {
+                    "confirm_https": "תחנות חדשות עלולות לסרב לשלוח את הנתונים שלהן עד ש-Home Assistant יהיה נגיש דרך HTTPS."
+                }
+            }
+        }
+    },
+    "selector": {
+        "api_mode": {
+            "options": {
+                "pws": "PWS / WeatherUnderground",
+                "wslink": "WS-Link"
+            }
+        }
+    },
+    "device": {
+        "hub": {
+            "name": "תחנת בסיס"
+        },
+        "type1": {
+            "name": "חיישן חיצוני"
+        },
+        "type234": {
+            "name": "ערוץ {channel}"
+        },
+        "type5": {
+            "name": "חיישן ברקים"
+        },
+        "type6": {
+            "name": "חיישן נזילת מים {channel}"
+        },
+        "type8": {
+            "name": "חיישן PM"
+        },
+        "type9": {
+            "name": "חיישן HCHO/VOC"
+        },
+        "type10": {
+            "name": "חיישן CO₂"
+        },
+        "type11": {
+            "name": "חיישן CO"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery": {
+                "name": "סוללה"
+            },
+            "water_leak": {
+                "name": "נזילת מים"
+            }
+        },
+        "sensor": {
+            "temperature": {
+                "name": "טמפרטורה"
+            },
+            "humidity": {
+                "name": "לחות"
+            },
+            "battery": {
+                "name": "סוללה"
+            },
+            "channel_number": {
+                "name": "מספר ערוץ"
+            },
+            "uv": {
+                "name": "מדד UV"
+            },
+            "baro_pressure": {
+                "name": "לחץ ברומטרי"
+            },
+            "dew_point": {
+                "name": "נקודת הטל"
+            },
+            "wind_speed": {
+                "name": "מהירות הרוח"
+            },
+            "wind_gust": {
+                "name": "משב רוח"
+            },
+            "wind_dir": {
+                "name": "כיוון הרוח"
+            },
+            "wind_azimuth": {
+                "name": "כיוון במצפן",
+                "state": {
+                    "n": "צפון",
+                    "nne": "צפון-צפון-מזרח",
+                    "ne": "צפון-מזרח",
+                    "ene": "מזרח-צפון-מזרח",
+                    "e": "מזרח",
+                    "ese": "מזרח-דרום-מזרח",
+                    "se": "דרום-מזרח",
+                    "sse": "דרום-דרום-מזרח",
+                    "s": "דרום",
+                    "ssw": "דרום-דרום-מערב",
+                    "sw": "דרום-מערב",
+                    "wsw": "מערב-דרום-מערב",
+                    "w": "מערב",
+                    "wnw": "מערב-צפון-מערב",
+                    "nw": "צפון-מערב",
+                    "nnw": "צפון-צפון-מערב"
+                }
+            },
+            "rain_rate": {
+                "name": "עוצמת גשם"
+            },
+            "rainfall_hourly": {
+                "name": "כמות גשם (מצטבר שעתי)"
+            },
+            "rainfall_daily": {
+                "name": "כמות גשם (מצטבר יומי)"
+            },
+            "rainfall_weekly": {
+                "name": "כמות גשם (מצטבר שבועי)"
+            },
+            "rainfall_monthly": {
+                "name": "כמות גשם (מצטבר חודשי)"
+            },
+            "rainfall_yearly": {
+                "name": "כמות גשם (מצטבר שנתי)"
+            },
+            "solar_radiation": {
+                "name": "עוצמת קרינת השמש"
+            },
+            "heat_index": {
+                "name": "מדד חום"
+            },
+            "feels_like": {
+                "name": "טמפרטורה מורגשת"
+            },
+            "chill_index": {
+                "name": "צינת רוח"
+            },
+            "wbgt_temp": {
+                "name": "טמפרטורת גלובוס רטוב"
+            },
+            "lightning_last_strike_time": {
+                "name": "ברקים (זמן הפגיעה האחרונה)"
+            },
+            "lightning_distance": {
+                "name": "ברקים (מרחק)"
+            },
+            "lightning_strike_count_last_hour": {
+                "name": "ברקים (מספר פגיעות בשעה האחרונה)"
+            },
+            "lightning_strike_count_during_5_minutes": {
+                "name": "ברקים (מספר פגיעות ב-5 דקות)"
+            },
+            "lightning_strike_count_during_30_minutes": {
+                "name": "ברקים (מספר פגיעות ב-30 דקות)"
+            },
+            "lightning_strike_count_during_1_hour": {
+                "name": "ברקים (מספר פגיעות בשעה אחת)"
+            },
+            "lightning_strike_count_during_1_day": {
+                "name": "ברקים (מספר פגיעות ביום אחד)"
+            },
+            "pm25": {
+                "name": "PM2.5"
+            },
+            "pm10": {
+                "name": "PM10"
+            },
+            "pm25_aqi": {
+                "name": "מדד איכות האוויר PM2.5 (AQI)"
+            },
+            "pm10_aqi": {
+                "name": "מדד איכות האוויר PM10 (AQI)"
+            },
+            "hcho": {
+                "name": "פורמלדהיד (HCHO)"
+            },
+            "voc": {
+                "name": "רמת VOC",
+                "state": {
+                    "unhealthy": "לא בריא",
+                    "poor": "גרוע",
+                    "moderate": "בינוני",
+                    "good": "טוב",
+                    "excellent": "מצוין"
+                }
+            },
+            "co2": {
+                "name": "פחמן דו חמצני (CO₂)"
+            },
+            "co": {
+                "name": "פחמן חד חמצני (CO)"
+            }
+        }
+    },
+    "exceptions": {
+        "station_silent": {
+            "message": "לא התקבלו נתונים מתחנת מזג האוויר {station} במשך {minutes} דקות."
+        },
+        "views_unavailable": {
+            "message": "לא ניתן היה לרשום את נקודות הקצה של תחנת מזג האוויר: {error}"
+        },
+        "new_modules_title": {
+            "message": "זוהו מודולים חדשים בתחנת מזג האוויר"
+        },
+        "new_modules": {
+            "message": "המודולים הבאים זוהו ונוספו:\n\n{modules}"
+        }
+    }
+}
