@@ -3,8 +3,9 @@
 Stations push their readings to the HTTP views of routes.py, which hand every
 authenticated payload to the coordinator of the config entry it belongs to.
 The coordinator remaps the payload to sensor keys, stabilizes the lightning
-values, records newly reported keys in the entry options so the platforms
-create their entities, and publishes the result to the entities.
+values, records newly reported keys in the entry data so the platforms create
+their entities, and publishes the result to the entities. Every received
+payload is logged at debug level, without the station credentials.
 
 The coordinator never polls: it has no update interval and its data stays
 None until the first payload after a start or a reload, which the entities use
@@ -24,9 +25,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
 from .const import (
     API_MODE,
-    DEV_DBG,
     DOMAIN,
-    RELOAD_OPTIONS,
     SENSORS_TO_LOAD,
     STATION_ID,
     STATION_PASSWORD,
@@ -58,9 +57,9 @@ class PwsWslinkRuntimeData:
 type PwsWslinkConfigEntry = ConfigEntry[PwsWslinkRuntimeData]
 
 
-def _secret_matches(received: Any, expected: Any) -> bool:
+def _secret_matches(received: str, expected: str) -> bool:
     """Compare one received credential with the stored one in constant time."""
-    return compare_digest(str(received).encode(), str(expected or "").encode())
+    return compare_digest(received.encode(), expected.encode())
 
 
 class PwsWslinkCoordinator(DataUpdateCoordinator[dict[str, Any]]):
@@ -71,24 +70,10 @@ class PwsWslinkCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def __init__(self, hass: HomeAssistant, config_entry: PwsWslinkConfigEntry) -> None:
         """Initialize the coordinator of one station."""
         super().__init__(hass, _LOGGER, config_entry=config_entry, name=DOMAIN)
-        # Options read while setting up, compared later to decide on a reload.
-        self._setup_options = {
-            key: config_entry.options.get(key) for key in RELOAD_OPTIONS
-        }
+        # Changing the protocol reconfigures the entry, which reloads it.
+        self.api_mode = ApiMode(config_entry.data[API_MODE])
         # Shared by the strike time and distance entities of this station.
         self.lightning = LightningTracker()
-
-    @property
-    def api_mode(self) -> ApiMode:
-        """Return the protocol this station is configured to use."""
-        return ApiMode(self.config_entry.options.get(API_MODE, ApiMode.PWS))
-
-    def reload_required(self) -> bool:
-        """Return True when an option only read at setup time has changed."""
-        return any(
-            value != self.config_entry.options.get(key)
-            for key, value in self._setup_options.items()
-        )
 
     def credentials_match(self, station_id: str, station_password: str) -> bool:
         """Compare the payload credentials with the station ones.
@@ -96,9 +81,9 @@ class PwsWslinkCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         Both comparisons are always evaluated (bitwise `&` instead of `and`)
         so that no timing information about the station id leaks.
         """
-        options = self.config_entry.options
-        return _secret_matches(station_id, options.get(STATION_ID)) & _secret_matches(
-            station_password, options.get(STATION_PASSWORD)
+        data = self.config_entry.data
+        return _secret_matches(station_id, data[STATION_ID]) & _secret_matches(
+            station_password, data[STATION_PASSWORD]
         )
 
     async def _async_notify_new_modules(
@@ -136,6 +121,9 @@ class PwsWslinkCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def async_handle_payload(self, data: Mapping[str, Any]) -> None:
         """Process one authenticated payload coming from this station."""
+        _LOGGER.debug(
+            "Payload received by %s: %s", self.config_entry.title, anonymize(data)
+        )
         items = (
             remap_items_wslink(data)
             if self.api_mode is ApiMode.WSLINK
@@ -148,7 +136,7 @@ class PwsWslinkCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if (merged := list(dict.fromkeys([*loaded, *items]))) != loaded:
             self.hass.config_entries.async_update_entry(
                 self.config_entry,
-                options={**self.config_entry.options, SENSORS_TO_LOAD: merged},
+                data={**self.config_entry.data, SENSORS_TO_LOAD: merged},
             )
 
         self.async_set_updated_data(items)
@@ -158,6 +146,3 @@ class PwsWslinkCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # entities created by the platforms expose their value right away.
             async_dispatcher_send(self.hass, signal_keys_changed(self.config_entry))
             await self._async_notify_new_modules(new_keys, loaded)
-
-        if self.config_entry.options.get(DEV_DBG):
-            _LOGGER.info("Dev log for %s: %s", self.config_entry.title, anonymize(data))

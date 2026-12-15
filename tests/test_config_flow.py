@@ -5,7 +5,6 @@ from typing import Any
 from custom_components.pws_wslink.config_flow import CONFIRM_HTTPS
 from custom_components.pws_wslink.const import (
     API_MODE,
-    DEV_DBG,
     DOMAIN,
     SENSORS_TO_LOAD,
     STATION_ID,
@@ -19,10 +18,11 @@ from homeassistant.config_entries import SOURCE_USER
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 
-from .conftest import TEST_PASSWORD, TEST_STATION_ID, entry_options
+from .conftest import TEST_PASSWORD, TEST_STATION_ID, entry_data
 
-USER_INPUT = entry_options(ApiMode.WSLINK)
+USER_INPUT = entry_data(ApiMode.WSLINK)
 OTHER_STATION_ID = "WS-TEST-0002"
+OTHER_PASSWORD = "0ther-Pa55word"
 
 pytestmark = pytest.mark.usefixtures("mock_setup_entry")
 
@@ -54,7 +54,7 @@ async def test_user(hass: HomeAssistant) -> None:
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == TEST_STATION_ID
     assert result["data"] == USER_INPUT
-    assert result["options"] == USER_INPUT
+    assert result["options"] == {}
     assert result["result"].unique_id == TEST_STATION_ID
 
 
@@ -80,7 +80,7 @@ async def test_user_https_warning(hass: HomeAssistant) -> None:
         result["flow_id"], {CONFIRM_HTTPS: True}
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["options"] == USER_INPUT
+    assert result["data"] == USER_INPUT
 
 
 @pytest.mark.parametrize(
@@ -129,52 +129,45 @@ async def test_user_already_configured(
     assert result["reason"] == "already_configured"
 
 
-@pytest.mark.parametrize(
-    "extra_options", [{SENSORS_TO_LOAD: ["outside_temp"]}, {SENSORS_TO_LOAD: None}]
-)
-@pytest.mark.usefixtures("https")
-async def test_options(
-    hass: HomeAssistant,
-    mock_config_entry: MockConfigEntry,
-    extra_options: dict[str, Any],
-) -> None:
-    """Test changing the protocol, keeping the discovered sensor keys."""
-    mock_config_entry.add_to_hass(hass)
-    result = await hass.config_entries.options.async_init(mock_config_entry.entry_id)
-    assert result["type"] is FlowResultType.FORM
-    assert result["step_id"] == "init"
-
-    result = await hass.config_entries.options.async_configure(
-        result["flow_id"], {**USER_INPUT, DEV_DBG: True}
-    )
-
-    assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert mock_config_entry.options == {
-        **USER_INPUT,
-        DEV_DBG: True,
-        SENSORS_TO_LOAD: extra_options[SENSORS_TO_LOAD] or [],
-    }
-    assert mock_config_entry.unique_id == TEST_STATION_ID
-
-
-async def test_options_rename(
+@pytest.mark.parametrize("extra_data", [{SENSORS_TO_LOAD: ["outside_temp"]}])
+async def test_reconfigure(
     hass: HomeAssistant, mock_config_entry: MockConfigEntry
 ) -> None:
-    """Test that a new station id renames the entry, after the HTTPS warning."""
+    """Test changing the protocol, keeping the title and the discovered sensors."""
     mock_config_entry.add_to_hass(hass)
-    result = await hass.config_entries.options.async_init(mock_config_entry.entry_id)
-    result = await hass.config_entries.options.async_configure(
+    hass.config_entries.async_update_entry(mock_config_entry, title="Garden station")
+    result = await mock_config_entry.start_reconfigure_flow(hass)
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "reconfigure"
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {**USER_INPUT, STATION_PASSWORD: f" {OTHER_PASSWORD} "}
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reconfigure_successful"
+    assert mock_config_entry.data == {
+        **USER_INPUT,
+        STATION_PASSWORD: OTHER_PASSWORD,
+        SENSORS_TO_LOAD: ["outside_temp"],
+    }
+    assert mock_config_entry.unique_id == TEST_STATION_ID
+    assert mock_config_entry.title == "Garden station"
+
+
+async def test_reconfigure_rename(
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry
+) -> None:
+    """Test that a new station id renames the entry."""
+    mock_config_entry.add_to_hass(hass)
+    result = await mock_config_entry.start_reconfigure_flow(hass)
+
+    result = await hass.config_entries.flow.async_configure(
         result["flow_id"], {**USER_INPUT, STATION_ID: OTHER_STATION_ID}
     )
-    assert result["type"] is FlowResultType.FORM
-    assert result["step_id"] == "https_warning"
 
-    result = await hass.config_entries.options.async_configure(
-        result["flow_id"], {CONFIRM_HTTPS: True}
-    )
-
-    assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert mock_config_entry.options[STATION_ID] == OTHER_STATION_ID
+    assert result["reason"] == "reconfigure_successful"
+    assert mock_config_entry.data[STATION_ID] == OTHER_STATION_ID
     assert mock_config_entry.unique_id == OTHER_STATION_ID
     assert mock_config_entry.title == OTHER_STATION_ID
 
@@ -187,29 +180,29 @@ async def test_options_rename(
     ],
     ids=["duplicate", "placeholder_password"],
 )
-@pytest.mark.usefixtures("https")
-async def test_options_invalid(
+async def test_reconfigure_invalid(
     hass: HomeAssistant,
     mock_config_entry: MockConfigEntry,
     user_input: dict[str, Any],
     errors: dict[str, str],
 ) -> None:
-    """Test that invalid options are refused, then corrected."""
+    """Test that invalid settings are refused, then corrected."""
     mock_config_entry.add_to_hass(hass)
     MockConfigEntry(
         domain=DOMAIN,
+        version=3,
         unique_id=OTHER_STATION_ID,
-        options=entry_options(ApiMode.PWS, **{STATION_ID: OTHER_STATION_ID}),
+        data=entry_data(ApiMode.PWS, **{STATION_ID: OTHER_STATION_ID}),
     ).add_to_hass(hass)
-    result = await hass.config_entries.options.async_init(mock_config_entry.entry_id)
-    result = await hass.config_entries.options.async_configure(
+    result = await mock_config_entry.start_reconfigure_flow(hass)
+    result = await hass.config_entries.flow.async_configure(
         result["flow_id"], {**USER_INPUT, **user_input}
     )
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == errors
 
-    result = await hass.config_entries.options.async_configure(
+    result = await hass.config_entries.flow.async_configure(
         result["flow_id"], {**USER_INPUT, API_MODE: ApiMode.PWS}
     )
-    assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert mock_config_entry.options[API_MODE] == ApiMode.PWS
+    assert result["reason"] == "reconfigure_successful"
+    assert mock_config_entry.data[API_MODE] == ApiMode.PWS

@@ -38,9 +38,8 @@ CREDENTIAL_FIELDS_BY_MODE: Final[dict[ApiMode, tuple[str, str]]] = {
     ApiMode.WSLINK: CREDENTIAL_FIELDS_WSLINK,
 }
 
+# Entry data key listing the sensor keys the station has reported so far.
 SENSORS_TO_LOAD: Final = "sensors_to_load"
-
-DEV_DBG: Final = "dev_debug_checkbox"
 
 # Placeholder labels a user may leave in the form instead of real credentials,
 # normalized as uppercase words joined by single underscores.
@@ -59,10 +58,6 @@ INVALID_CREDENTIALS: Final = frozenset(
         "STATION_PASSWORD",
     }
 )
-
-# Options only read while setting up the entry; changing one requires a reload.
-# Every other option is read live from the entry on each payload.
-RELOAD_OPTIONS: Final = frozenset({API_MODE})
 
 BARO_PRESSURE: Final = "baro_pressure"
 BATTERY: Final = "battery"

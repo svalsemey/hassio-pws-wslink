@@ -186,7 +186,7 @@ def remap_items_wslink(entities: Mapping[str, Any]) -> dict[str, Any]:
 
 def loaded_sensors(config_entry: ConfigEntry) -> list[str]:
     """Return the sensor keys already loaded for this config entry."""
-    return config_entry.options.get(SENSORS_TO_LOAD) or []
+    return config_entry.data.get(SENSORS_TO_LOAD) or []
 
 
 def wind_dir_to_text(degrees: Any) -> UnitOfDir | None:

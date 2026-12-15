@@ -88,22 +88,20 @@ When adding the integration:
 - `API mode`:
   - `pws` = PWS/WU endpoint mode
   - `wslink` = WSLink endpoint mode
-- `Developer log` (optional): verbose diagnostics in logs
 
 No YAML is needed.
 
 ---
 
-## Options (UI)
+## Reconfiguration (UI)
 
-In integration options, you can change:
+After changing the station ID, the password or the protocol on the weather
+station, open the integration page and select **Reconfigure** on the station
+entry to enter the same values. The integration reloads with the new settings;
+the sensors already discovered are kept.
 
-- `Station ID` and `Station password`
-- `API mode`
-- `Developer log`
-
-Credentials and the developer log are applied immediately. Changing the API mode
-reloads the integration, since it selects the sensor set.
+A new station ID also renames the entry. Two stations cannot share the same
+station ID.
 
 ---
 
@@ -270,7 +268,7 @@ the diagnostic section of the device page.
 
 - No data arriving:
   - Verify station target URL, host/IP, and port
-  - Confirm protocol mode (PWS/WU vs WSLink) matches integration option
+  - Confirm the protocol (PWS/WU vs WSLink) matches the integration settings
   - Check credentials (station ID / password)
   - If your station sends HTTPS, verify your HTTPS endpoint/proxy setup
 - The wrong station received the data:
@@ -289,7 +287,9 @@ the diagnostic section of the device page.
   - It only moves when a new strike is detected; check the strike counters
   - Two strikes within the same minute share one timestamp, but both are counted
 
-Enable debug logs:
+Enable debug logs from the integration page (**Enable debug logging**): every
+payload received is then logged, without the station credentials. The same
+logs can be enabled from YAML:
 
 ```yaml
 logger:

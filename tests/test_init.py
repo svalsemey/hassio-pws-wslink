@@ -6,8 +6,6 @@ from unittest.mock import patch
 
 from aiohttp import FormData
 from custom_components.pws_wslink.const import (
-    API_MODE,
-    DEV_DBG,
     DOMAIN,
     INDOOR_TEMP,
     MANUFACTURER,
@@ -33,13 +31,15 @@ from .conftest import (
     TEST_PASSWORD,
     TEST_STATION_ID,
     PayloadSender,
-    entry_options,
+    entry_data,
 )
 
 OTHER_STATION_ID = "WS-TEST-0002"
 OTHER_PASSWORD = "0ther-Pa55word"
 CHANNEL_KEYS = ["ch1_temp", "ch1_humidity", "ch2_temp", "ch2_humidity"]
 NOTIFICATION_ID = f"{DOMAIN}_new_modules_{ENTRY_ID}"
+# Developer log option of earlier versions, dropped by the migration.
+LEGACY_DEV_DEBUG = "dev_debug_checkbox"
 
 
 @pytest.fixture
@@ -92,13 +92,46 @@ async def test_views_unavailable(
     )
 
 
-async def test_migrate_from_v1(
-    hass: HomeAssistant, entity_registry: er.EntityRegistry
+@pytest.mark.parametrize(
+    ("version", "data", "options", "expected"),
+    [
+        (
+            1,
+            {"API_ID": TEST_STATION_ID, "API_KEY": TEST_PASSWORD},
+            {"API_ID": TEST_STATION_ID, "API_KEY": TEST_PASSWORD},
+            entry_data(ApiMode.PWS),
+        ),
+        (
+            2,
+            entry_data(ApiMode.PWS, **{STATION_PASSWORD: "creation-password"}),
+            entry_data(
+                ApiMode.WSLINK,
+                **{SENSORS_TO_LOAD: [INDOOR_TEMP], LEGACY_DEV_DEBUG: True},
+            ),
+            entry_data(ApiMode.WSLINK, **{SENSORS_TO_LOAD: [INDOOR_TEMP]}),
+        ),
+    ],
+    ids=["v1", "v2"],
+)
+async def test_migrate(
+    hass: HomeAssistant,
+    entity_registry: er.EntityRegistry,
+    version: int,
+    data: dict[str, Any],
+    options: dict[str, Any],
+    expected: dict[str, Any],
 ) -> None:
-    """Test the migration of an entry created before multi-station support."""
-    legacy = {"API_ID": TEST_STATION_ID, "API_KEY": TEST_PASSWORD, API_MODE: "pws"}
+    """Test the migration of entries written by earlier versions.
+
+    The latest settings, kept in the options up to version 2, become the
+    data, and the developer log option is dropped.
+    """
     entry = MockConfigEntry(
-        domain=DOMAIN, version=1, unique_id=DOMAIN, data=legacy, options=legacy
+        domain=DOMAIN,
+        version=version,
+        unique_id=DOMAIN if version == 1 else TEST_STATION_ID,
+        data=data,
+        options=options,
     )
     entry.add_to_hass(hass)
     legacy_entity = entity_registry.async_get_or_create(
@@ -112,17 +145,10 @@ async def test_migrate_from_v1(
     await hass.async_block_till_done()
 
     assert entry.state is ConfigEntryState.LOADED
-    assert entry.version == 2
+    assert entry.version == 3
     assert entry.unique_id == TEST_STATION_ID
-    assert (
-        entry.data
-        == entry.options
-        == {
-            STATION_ID: TEST_STATION_ID,
-            STATION_PASSWORD: TEST_PASSWORD,
-            API_MODE: "pws",
-        }
-    )
+    assert entry.data == expected
+    assert entry.options == {}
     assert (
         entity_registry.async_get(legacy_entity.entity_id).unique_id
         == f"{entry.entry_id}_{INDOOR_TEMP}"
@@ -138,7 +164,7 @@ async def test_migrate_from_future_version(
 ) -> None:
     """Test that an entry of a newer integration version is not loaded."""
     mock_config_entry.add_to_hass(hass)
-    hass.config_entries.async_update_entry(mock_config_entry, version=3)
+    hass.config_entries.async_update_entry(mock_config_entry, version=4)
 
     await hass.config_entries.async_setup(mock_config_entry.entry_id)
     await hass.async_block_till_done()
@@ -146,31 +172,33 @@ async def test_migrate_from_future_version(
     assert mock_config_entry.state is ConfigEntryState.MIGRATION_ERROR
 
 
-@pytest.mark.parametrize(
-    ("options", "reloaded"),
-    [({API_MODE: ApiMode.WSLINK}, True), ({DEV_DBG: True}, False)],
-    ids=["api_mode", "dev_debug"],
-)
 @pytest.mark.usefixtures("init_integration")
-async def test_options_update(
+async def test_reconfigure_reloads(
     hass: HomeAssistant,
     mock_config_entry: MockConfigEntry,
-    options: dict[str, Any],
-    reloaded: bool,
+    send_payload: PayloadSender,
 ) -> None:
-    """Test that only the options read at setup time reload the entry."""
-    runtime_data = mock_config_entry.runtime_data
-
-    hass.config_entries.async_update_entry(
-        mock_config_entry, options={**mock_config_entry.options, **options}
+    """Test that the station is served with its new settings once reconfigured."""
+    result = await mock_config_entry.start_reconfigure_flow(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        entry_data(ApiMode.WSLINK, **{STATION_PASSWORD: OTHER_PASSWORD}),
     )
     await hass.async_block_till_done()
+    assert result["reason"] == "reconfigure_successful"
 
-    assert mock_config_entry.state is ConfigEntryState.LOADED
-    assert (mock_config_entry.runtime_data is not runtime_data) is reloaded
+    assert (await send_payload({"indoortempf": "68"})).status == 401
+    response = await send_payload(
+        {"intem": "21.0"},
+        api_mode=ApiMode.WSLINK,
+        credentials=(TEST_STATION_ID, OTHER_PASSWORD),
+    )
+
+    assert response.status == 200
+    assert mock_config_entry.runtime_data.coordinator.data == {INDOOR_TEMP: "21.0"}
 
 
-@pytest.mark.parametrize("extra_options", [{SENSORS_TO_LOAD: CHANNEL_KEYS}])
+@pytest.mark.parametrize("extra_data", [{SENSORS_TO_LOAD: CHANNEL_KEYS}])
 @pytest.mark.usefixtures("init_integration")
 async def test_remove_module_device(
     hass: HomeAssistant,
@@ -198,7 +226,7 @@ async def test_remove_module_device(
     assert (await client.receive_json())["success"]
     await hass.async_block_till_done()
 
-    assert mock_config_entry.options[SENSORS_TO_LOAD] == CHANNEL_KEYS[2:]
+    assert mock_config_entry.data[SENSORS_TO_LOAD] == CHANNEL_KEYS[2:]
     assert hass.states.get("sensor.channel_1_temperature") is None
     assert hass.states.get("sensor.channel_2_temperature") is not None
 
@@ -227,7 +255,7 @@ async def test_remove_hub_device_without_keys(
     )
 
     assert (await client.receive_json())["success"]
-    assert SENSORS_TO_LOAD not in mock_config_entry.options
+    assert SENSORS_TO_LOAD not in mock_config_entry.data
 
 
 async def test_multiple_stations(
@@ -238,9 +266,9 @@ async def test_multiple_stations(
     """Test that each payload reaches the station its credentials belong to."""
     other = MockConfigEntry(
         domain=DOMAIN,
-        version=2,
+        version=3,
         unique_id=OTHER_STATION_ID,
-        options=entry_options(
+        data=entry_data(
             ApiMode.WSLINK,
             **{STATION_ID: OTHER_STATION_ID, STATION_PASSWORD: OTHER_PASSWORD},
         ),
@@ -310,13 +338,12 @@ async def test_file_credentials(
     assert mock_config_entry.runtime_data.coordinator.data is None
 
 
-@pytest.mark.parametrize("extra_options", [{DEV_DBG: True}])
 @pytest.mark.usefixtures("init_integration")
-async def test_dev_log(
+async def test_debug_log(
     caplog: pytest.LogCaptureFixture, send_payload: PayloadSender
 ) -> None:
-    """Test that the developer log never contains the station credentials."""
-    with caplog.at_level(logging.INFO):
+    """Test that the payloads logged for debugging never contain credentials."""
+    with caplog.at_level(logging.DEBUG, logger="custom_components.pws_wslink"):
         await send_payload({"indoortempf": "68"})
 
     messages = [
@@ -324,7 +351,7 @@ async def test_dev_log(
         for record in caplog.records
         if record.name.startswith("custom_components.pws_wslink")
     ]
-    assert "Dev log for WS-TEST-0001: {'indoortempf': '68'}" in messages
+    assert "Payload received by WS-TEST-0001: {'indoortempf': '68'}" in messages
     assert not any(TEST_PASSWORD in message for message in messages)
 
 

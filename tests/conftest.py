@@ -15,7 +15,6 @@ from custom_components.pws_wslink import _PLATFORMS as _INTEGRATION_PLATFORMS
 from custom_components.pws_wslink.const import (
     API_MODE,
     CREDENTIAL_FIELDS_BY_MODE,
-    DEV_DBG,
     DOMAIN,
     STATION_ID,
     STATION_PASSWORD,
@@ -45,13 +44,12 @@ PAYLOAD_FIXTURES: Final = {
 }
 
 
-def entry_options(api_mode: ApiMode, **overrides: Any) -> dict[str, Any]:
-    """Return the options of the test station, as stored by the config flow."""
+def entry_data(api_mode: ApiMode, **overrides: Any) -> dict[str, Any]:
+    """Return the data of the test station, as stored by the config flow."""
     return {
         STATION_ID: TEST_STATION_ID,
         STATION_PASSWORD: TEST_PASSWORD,
         API_MODE: api_mode,
-        DEV_DBG: False,
         **overrides,
     }
 
@@ -81,25 +79,24 @@ def api_mode_fixture() -> ApiMode:
     return ApiMode.PWS
 
 
-@pytest.fixture(name="extra_options")
-def extra_options_fixture() -> dict[str, Any]:
-    """Return the options added to those of the test station."""
+@pytest.fixture(name="extra_data")
+def extra_data_fixture() -> dict[str, Any]:
+    """Return the data added to that of the test station."""
     return {}
 
 
 @pytest.fixture(name="mock_config_entry")
 def mock_config_entry_fixture(
-    api_mode: ApiMode, extra_options: dict[str, Any]
+    api_mode: ApiMode, extra_data: dict[str, Any]
 ) -> MockConfigEntry:
     """Return the config entry of the test station."""
     return MockConfigEntry(
         domain=DOMAIN,
-        version=2,
+        version=3,
         entry_id=ENTRY_ID,
         unique_id=TEST_STATION_ID,
         title=TEST_STATION_ID,
-        data=entry_options(api_mode),
-        options=entry_options(api_mode, **extra_options),
+        data=entry_data(api_mode, **extra_data),
     )
 
 

@@ -4,10 +4,12 @@
             "valid_station_id": "Provide a valid station ID.",
             "valid_station_password": "Provide a valid station password.",
             "valid_credentials_match": "The station ID and password must be different.",
+            "duplicate_station": "Another weather station is already configured with this station ID.",
             "confirm_https": "Please confirm before continuing."
         },
         "abort": {
-            "already_configured": "A weather station is already configured with this station ID."
+            "already_configured": "A weather station is already configured with this station ID.",
+            "reconfigure_successful": "The weather station was reconfigured successfully."
         },
         "step": {
             "user": {
@@ -16,48 +18,26 @@
                 "data": {
                     "station_id": "Station ID",
                     "station_password": "Station password",
-                    "api_mode": "API mode",
-                    "dev_debug_checkbox": "Developer log"
+                    "api_mode": "API mode"
                 },
                 "data_description": {
                     "station_id": "The station ID you set in your weather station.",
                     "station_password": "The password you set in your weather station.",
-                    "api_mode": "Select which protocol your station uses to send data.",
-                    "dev_debug_checkbox": "Enable only if you want to send debugging data to the developer."
+                    "api_mode": "Select which protocol your station uses to send data."
                 }
             },
-            "https_warning": {
-                "title": "Non-HTTPS Home Assistant",
-                "description": "Recent PWS/WSLink weather stations often require HTTPS. HTTPS was not detected on your Home Assistant URLs. If your station sends data over HTTPS, install the WSLink proxy add-on ({url_wslink_addon}) or use your own HTTPS reverse proxy.",
-                "data": {
-                    "confirm_https": "I understand and want to continue"
-                }
-            }
-        }
-    },
-    "options": {
-        "error": {
-            "valid_station_id": "Provide a valid station ID.",
-            "valid_station_password": "Provide a valid station password.",
-            "valid_credentials_match": "The station ID and password must be different.",
-            "duplicate_station": "Another weather station is already configured with this station ID.",
-            "confirm_https": "Please confirm before continuing."
-        },
-        "step": {
-            "init": {
-                "description": "Provide the station ID and password so the weather station can send data to Home Assistant",
-                "title": "Configure credentials",
+            "reconfigure": {
+                "title": "Reconfigure the weather station",
+                "description": "Update the station ID, the password or the protocol after changing them on the weather station.",
                 "data": {
                     "station_id": "Station ID",
                     "station_password": "Station password",
-                    "api_mode": "API mode",
-                    "dev_debug_checkbox": "Developer log"
+                    "api_mode": "API mode"
                 },
                 "data_description": {
                     "station_id": "The station ID you set in your weather station.",
                     "station_password": "The password you set in your weather station.",
-                    "api_mode": "Select which protocol your station uses to send data.",
-                    "dev_debug_checkbox": "Enable only if you want to send debugging data to the developer."
+                    "api_mode": "Select which protocol your station uses to send data."
                 }
             },
             "https_warning": {

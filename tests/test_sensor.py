@@ -60,7 +60,7 @@ async def test_entities(
 ) -> None:
     """Test the sensors created from a full payload and their states."""
     assert (await send_payload(payload)).status == 200
-    assert mock_config_entry.options[SENSORS_TO_LOAD]
+    assert mock_config_entry.data[SENSORS_TO_LOAD]
 
     await snapshot_platform(hass, entity_registry, snapshot, mock_config_entry.entry_id)
 
@@ -81,7 +81,7 @@ async def test_disconnected_module(
 
 
 @pytest.mark.parametrize(
-    "extra_options", [{SENSORS_TO_LOAD: [OUTSIDE_TEMP, OUTSIDE_HUMIDITY]}]
+    "extra_data", [{SENSORS_TO_LOAD: [OUTSIDE_TEMP, OUTSIDE_HUMIDITY]}]
 )
 @pytest.mark.usefixtures("init_integration")
 async def test_availability(hass: HomeAssistant, send_payload: PayloadSender) -> None:
@@ -113,7 +113,7 @@ async def test_discovery(
 
     assert hass.states.get(CHANNEL_NUMBER).state == "1"
     assert float(hass.states.get(WIND_CHILL).state) == pytest.approx(1.6, abs=0.1)
-    assert mock_config_entry.options[SENSORS_TO_LOAD] == [
+    assert mock_config_entry.data[SENSORS_TO_LOAD] == [
         OUTSIDE_TEMP,
         WIND_SPEED,
         "ch1_temp",
@@ -123,7 +123,7 @@ async def test_discovery(
 
 @pytest.mark.parametrize("api_mode", [ApiMode.WSLINK])
 @pytest.mark.parametrize(
-    "extra_options", [{SENSORS_TO_LOAD: [LIGHTNING_STRIKE_TIME, LIGHTNING_DISTANCE]}]
+    "extra_data", [{SENSORS_TO_LOAD: [LIGHTNING_STRIKE_TIME, LIGHTNING_DISTANCE]}]
 )
 @pytest.mark.parametrize(
     ("restored", "distance"),

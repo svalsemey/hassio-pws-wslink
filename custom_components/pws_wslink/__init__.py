@@ -6,9 +6,9 @@ lives as long as Home Assistant; a loaded entry registers its coordinator to
 the router, which hands it the payloads authenticated with its credentials.
 
 Entities are created on demand: the coordinator records the sensor keys a
-station reports in the entry options and signals the platforms, so options
-change continuously while the entry runs. The entry is therefore only reloaded
-when an option read at setup time changes.
+station reports in the entry data and signals the platforms, which add the
+matching entities without a reload. The settings of a station only change
+through the reconfigure step of the config flow, which reloads the entry.
 """
 
 from typing import Final
@@ -20,7 +20,14 @@ from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.util.hass_dict import HassKey
 
-from .const import DOMAIN, SENSORS_TO_LOAD, STATION_ID, STATION_PASSWORD
+from .const import (
+    API_MODE,
+    DOMAIN,
+    SENSORS_TO_LOAD,
+    STATION_ID,
+    STATION_PASSWORD,
+    ApiMode,
+)
 from .coordinator import (
     PwsWslinkConfigEntry,
     PwsWslinkCoordinator,
@@ -37,7 +44,11 @@ _PLATFORMS: Final = (Platform.BINARY_SENSOR, Platform.SENSOR)
 _DATA_ROUTER: Final = HassKey[PwsWslinkRouter](f"{DOMAIN}_router")
 
 # Config entry version written by the current config flow.
-_ENTRY_VERSION: Final = 2
+_ENTRY_VERSION: Final = 3
+
+# Developer log option of earlier versions, replaced by the debug logging of
+# Home Assistant.
+_LEGACY_DEV_DEBUG: Final = "dev_debug_checkbox"
 
 # Credential option keys used before they were renamed after the station wording.
 _RENAMED_OPTIONS: Final = {"API_ID": STATION_ID, "API_KEY": STATION_PASSWORD}
@@ -59,29 +70,19 @@ def _async_router(hass: HomeAssistant) -> PwsWslinkRouter:
     return router
 
 
-async def _async_update_listener(
-    hass: HomeAssistant, entry: PwsWslinkConfigEntry
-) -> None:
-    """Reload the entry only when an option read at setup time has changed.
-
-    Sensor discovery rewrites the options from inside the HTTP handler, so
-    reloading unconditionally would tear down the coordinator while it is still
-    serving the request.
-    """
-    if entry.runtime_data.coordinator.reload_required():
-        hass.config_entries.async_schedule_reload(entry.entry_id)
-
-
 async def async_migrate_entry(hass: HomeAssistant, entry: PwsWslinkConfigEntry) -> None:
-    """Migrate an entry created before multi-station support.
+    """Migrate an entry written by an earlier version of the integration.
 
-    Entity unique ids used to be bare sensor keys, which would collide as soon
-    as a second station is configured, the entry unique id was the domain itself
-    instead of the station id, and credentials were stored under API oriented
-    keys.
+    Version 1 entries predate multi-station support: entity unique ids were
+    bare sensor keys, which would collide as soon as a second station is
+    configured, the entry unique id was the domain itself instead of the
+    station id, and credentials were stored under API oriented keys. Up to
+    version 2, the settings edited by the options flow and the discovered
+    sensors were kept in the entry options, along with the developer log.
 
-    Home Assistant only calls this function for entries of an older version,
-    and refuses on its own those written by a newer version of the integration.
+    Every step is idempotent, so entries of any earlier version go through all
+    of them. Home Assistant only calls this function for entries of an older
+    version, and refuses on its own those written by a newer version.
     """
     ent_reg = er.async_get(hass)
     prefix = f"{entry.entry_id}_"
@@ -91,16 +92,21 @@ async def async_migrate_entry(hass: HomeAssistant, entry: PwsWslinkConfigEntry) 
                 reg_entry.entity_id, new_unique_id=f"{prefix}{reg_entry.unique_id}"
             )
 
-    data = {_RENAMED_OPTIONS.get(key, key): value for key, value in entry.data.items()}
-    options = {
-        _RENAMED_OPTIONS.get(key, key): value for key, value in entry.options.items()
+    # The options hold the latest settings, the data those of the creation.
+    data = {
+        API_MODE: ApiMode.PWS,
+        **{
+            _RENAMED_OPTIONS.get(key, key): value
+            for key, value in (entry.data | entry.options).items()
+            if key != _LEGACY_DEV_DEBUG
+        },
     }
     hass.config_entries.async_update_entry(
         entry,
         version=_ENTRY_VERSION,
-        unique_id=options.get(STATION_ID) or data.get(STATION_ID),
+        unique_id=data[STATION_ID],
         data=data,
-        options=options,
+        options={},
     )
 
 
@@ -121,7 +127,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: PwsWslinkConfigEntry) ->
     )
 
     await hass.config_entries.async_forward_entry_setups(entry, _PLATFORMS)
-    entry.async_on_unload(entry.add_update_listener(_async_update_listener))
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: PwsWslinkConfigEntry) -> None:
@@ -154,7 +159,7 @@ async def async_remove_config_entry_device(
         remaining := [key for key in loaded if module_for_key(key) not in modules]
     ) != loaded:
         hass.config_entries.async_update_entry(
-            config_entry, options={**config_entry.options, SENSORS_TO_LOAD: remaining}
+            config_entry, data={**config_entry.data, SENSORS_TO_LOAD: remaining}
         )
         async_dispatcher_send(hass, signal_keys_changed(config_entry))
 
