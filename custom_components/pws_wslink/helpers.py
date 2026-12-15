@@ -65,7 +65,7 @@ async def translated_notification(
     *,
     key: str = "message",
     category: str = "exceptions",
-):
+) -> None:
     """Create a translated persistent notification (Hassfest-safe).
 
     This helper does not use the non-supported "notify" section in strings.json.
@@ -147,7 +147,7 @@ def to_int(value: Any) -> int | None:
         return None
     try:
         return int(float(value))
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return None
 
 
@@ -243,7 +243,7 @@ def check_disabled(items: Iterable[str], config_entry: ConfigEntry) -> list[str]
     return missing_sensors if entity_found else None
 
 
-def wind_dir_to_text(deg: float) -> UnitOfDir | None:
+def wind_dir_to_text(deg: Any) -> UnitOfDir | None:
     """Return wind direction in text representation.
 
     Returns UnitOfDir or None

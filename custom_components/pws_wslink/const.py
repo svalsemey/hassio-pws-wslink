@@ -5,7 +5,6 @@ from typing import Final
 
 DOMAIN = "pws_wslink"
 MANUFACTURER = "PWS / WSLink"
-ROUTER_KEY: Final = "router"
 URI_API_PWS = "/weatherstation/updateweatherstation.php"
 URI_API_WSLINK = "/data/upload.php"
 URL_WSLINK_ADDON: Final = "https://github.com/schizza/wslink-addon"
@@ -13,23 +12,30 @@ STATION_ID: Final = "station_id"
 STATION_PASSWORD: Final = "station_password"
 
 API_MODE: Final = "api_mode"
-API_MODE_PWS: Final = "pws"
-API_MODE_WSLINK: Final = "wslink"
+
+
+class ApiMode(StrEnum):
+    """Protocol a station uses to push its payloads."""
+
+    PWS = "pws"
+    WSLINK = "wslink"
+
+
 # Payload fields carrying the station credentials, per protocol.
 CREDENTIAL_FIELDS_PWS: Final = ("ID", "PASSWORD")
 CREDENTIAL_FIELDS_WSLINK: Final = ("wsid", "wspw")
 CREDENTIAL_FIELDS: Final = frozenset(CREDENTIAL_FIELDS_PWS + CREDENTIAL_FIELDS_WSLINK)
 
 # Station endpoint path -> API mode served by that path.
-API_MODE_BY_URI: Final[dict[str, str]] = {
-    URI_API_PWS: API_MODE_PWS,
-    URI_API_WSLINK: API_MODE_WSLINK,
+API_MODE_BY_URI: Final[dict[str, ApiMode]] = {
+    URI_API_PWS: ApiMode.PWS,
+    URI_API_WSLINK: ApiMode.WSLINK,
 }
 
 # API mode -> payload fields carrying the station id and password.
-CREDENTIAL_FIELDS_BY_MODE: Final[dict[str, tuple[str, str]]] = {
-    API_MODE_PWS: CREDENTIAL_FIELDS_PWS,
-    API_MODE_WSLINK: CREDENTIAL_FIELDS_WSLINK,
+CREDENTIAL_FIELDS_BY_MODE: Final[dict[ApiMode, tuple[str, str]]] = {
+    ApiMode.PWS: CREDENTIAL_FIELDS_PWS,
+    ApiMode.WSLINK: CREDENTIAL_FIELDS_WSLINK,
 }
 
 SENSORS_TO_LOAD: Final = "sensors_to_load"

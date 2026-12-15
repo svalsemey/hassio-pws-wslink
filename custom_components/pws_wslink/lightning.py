@@ -12,11 +12,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Any, Final
 
-from .const import (
-    LIGHTNING_COUNT_KEYS,
-    LIGHTNING_DISTANCE,
-    LIGHTNING_STRIKE_TIME,
-)
+from .const import LIGHTNING_COUNT_KEYS, LIGHTNING_DISTANCE, LIGHTNING_STRIKE_TIME
 from .helpers import minutes_since_to_timestamp, to_int
 
 # Rounding to whole minutes moves the derived timestamp by up to a minute from

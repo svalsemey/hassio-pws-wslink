@@ -7,8 +7,7 @@
             "confirm_https": "Veuillez confirmer pour continuer."
         },
         "abort": {
-            "already_configured": "Une station météo est déjà configurée avec cet identifiant de station.",
-            "unknown": "Erreur inattendue, veuillez redémarrer la configuration."
+            "already_configured": "Une station météo est déjà configurée avec cet identifiant de station."
         },
         "step": {
             "user": {
@@ -44,11 +43,8 @@
             "duplicate_station": "Une autre station météo est déjà configurée avec cet identifiant de station.",
             "confirm_https": "Veuillez confirmer pour continuer."
         },
-        "abort": {
-            "unknown": "Erreur inattendue, veuillez redémarrer la configuration."
-        },
         "step": {
-            "basic": {
+            "init": {
                 "description": "Saisissez l’identifiant de station et le mot de passe afin que la station météo puisse envoyer des données à Home Assistant",
                 "title": "Configurer l’accès à la station météo",
                 "data": {
@@ -70,6 +66,14 @@
                 "data": {
                     "confirm_https": "Je comprends et je souhaite continuer"
                 }
+            }
+        }
+    },
+    "selector": {
+        "api_mode": {
+            "options": {
+                "pws": "PWS / WeatherUnderground",
+                "wslink": "WS-Link"
             }
         }
     },
@@ -223,6 +227,12 @@
         }
     },
     "exceptions": {
+        "unsupported_version": {
+            "message": "Cette configuration a été créée par une version plus récente de l’intégration (version {version}). Mettez à jour l’intégration pour la charger."
+        },
+        "views_unavailable": {
+            "message": "Les points d’accès de la station météo n’ont pas pu être enregistrés : {error}"
+        },
         "new_modules_title": {
             "message": "Nouveaux modules de la station météo détectés"
         },

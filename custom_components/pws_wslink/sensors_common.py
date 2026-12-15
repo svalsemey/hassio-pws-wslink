@@ -16,7 +16,7 @@ from .const import HUMIDITY, T234_HUMIDITY_KEYS, T234_TEMP_KEYS, TEMPERATURE
 
 
 @dataclass(frozen=True, kw_only=True)
-class WeatherSensorEntityDescription(SensorEntityDescription):
+class PwsWslinkSensorEntityDescription(SensorEntityDescription):
     """Describe Weather Sensor entities."""
 
     value_fn: Callable[[Any], int | float | str | datetime | None]
@@ -27,9 +27,9 @@ def temperature_description(
     unit: UnitOfTemperature,
     *,
     icon: str = "mdi:thermometer",
-) -> WeatherSensorEntityDescription:
+) -> PwsWslinkSensorEntityDescription:
     """Build a temperature description for a value sent in the station unit."""
-    return WeatherSensorEntityDescription(
+    return PwsWslinkSensorEntityDescription(
         key=key,
         native_unit_of_measurement=unit,
         state_class=SensorStateClass.MEASUREMENT,
@@ -44,9 +44,9 @@ def humidity_description(
     key: str,
     *,
     icon: str = "mdi:water-percent",
-) -> WeatherSensorEntityDescription:
+) -> PwsWslinkSensorEntityDescription:
     """Build a relative humidity description."""
-    return WeatherSensorEntityDescription(
+    return PwsWslinkSensorEntityDescription(
         key=key,
         native_unit_of_measurement=PERCENTAGE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -59,7 +59,7 @@ def humidity_description(
 
 def channel_descriptions(
     unit: UnitOfTemperature,
-) -> tuple[WeatherSensorEntityDescription, ...]:
+) -> tuple[PwsWslinkSensorEntityDescription, ...]:
     """Build the temperature and humidity descriptions of Type2/3/4 channels."""
     return tuple(
         description

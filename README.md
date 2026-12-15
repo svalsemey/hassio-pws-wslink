@@ -53,7 +53,7 @@ It is designed for stations such as **Sencor**, **Bresser**, **Garni**, and comp
 
 ## Requirements
 
-- Home Assistant **2026.7** or newer
+- Home Assistant **2026.11** or newer
 - The `http` integration enabled (default)
 - A weather station capable of sending data to a custom server
 - Network connectivity from station to Home Assistant

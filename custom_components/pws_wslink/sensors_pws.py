@@ -35,18 +35,18 @@ from .const import (
 )
 from .helpers import wind_dir_to_text
 from .sensors_common import (
-    WeatherSensorEntityDescription,
+    PwsWslinkSensorEntityDescription,
     channel_descriptions,
     humidity_description,
     temperature_description,
 )
 
-SENSOR_TYPES_PWS: tuple[WeatherSensorEntityDescription, ...] = (
+SENSOR_TYPES_PWS: tuple[PwsWslinkSensorEntityDescription, ...] = (
     temperature_description(INDOOR_TEMP, UnitOfTemperature.FAHRENHEIT),
     humidity_description(INDOOR_HUMIDITY),
     temperature_description(OUTSIDE_TEMP, UnitOfTemperature.FAHRENHEIT),
     humidity_description(OUTSIDE_HUMIDITY, icon="mdi:cloud-percent"),
-    WeatherSensorEntityDescription(
+    PwsWslinkSensorEntityDescription(
         key=DEW_POINT,
         native_unit_of_measurement=UnitOfTemperature.FAHRENHEIT,
         state_class=SensorStateClass.MEASUREMENT,
@@ -55,7 +55,7 @@ SENSOR_TYPES_PWS: tuple[WeatherSensorEntityDescription, ...] = (
         translation_key=DEW_POINT,
         value_fn=lambda data: cast("float", data),
     ),
-    WeatherSensorEntityDescription(
+    PwsWslinkSensorEntityDescription(
         key=BARO_PRESSURE,
         native_unit_of_measurement=UnitOfPressure.INHG,
         state_class=SensorStateClass.MEASUREMENT,
@@ -64,7 +64,7 @@ SENSOR_TYPES_PWS: tuple[WeatherSensorEntityDescription, ...] = (
         translation_key=BARO_PRESSURE,
         value_fn=lambda data: cast("float", data),
     ),
-    WeatherSensorEntityDescription(
+    PwsWslinkSensorEntityDescription(
         key=WIND_SPEED,
         native_unit_of_measurement=UnitOfSpeed.MILES_PER_HOUR,
         state_class=SensorStateClass.MEASUREMENT,
@@ -73,7 +73,7 @@ SENSOR_TYPES_PWS: tuple[WeatherSensorEntityDescription, ...] = (
         translation_key=WIND_SPEED,
         value_fn=lambda data: cast("float", data),
     ),
-    WeatherSensorEntityDescription(
+    PwsWslinkSensorEntityDescription(
         key=WIND_GUST,
         native_unit_of_measurement=UnitOfSpeed.MILES_PER_HOUR,
         state_class=SensorStateClass.MEASUREMENT,
@@ -82,7 +82,7 @@ SENSOR_TYPES_PWS: tuple[WeatherSensorEntityDescription, ...] = (
         translation_key=WIND_GUST,
         value_fn=lambda data: cast("float", data),
     ),
-    WeatherSensorEntityDescription(
+    PwsWslinkSensorEntityDescription(
         key=WIND_DIR,
         native_unit_of_measurement=DEGREE,
         state_class=SensorStateClass.MEASUREMENT_ANGLE,
@@ -91,7 +91,7 @@ SENSOR_TYPES_PWS: tuple[WeatherSensorEntityDescription, ...] = (
         translation_key=WIND_DIR,
         value_fn=lambda data: cast("int", data),
     ),
-    WeatherSensorEntityDescription(
+    PwsWslinkSensorEntityDescription(
         key=WIND_AZIMUTH,
         icon="mdi:sign-direction",
         value_fn=lambda data: cast("str", wind_dir_to_text(data)),
@@ -99,7 +99,7 @@ SENSOR_TYPES_PWS: tuple[WeatherSensorEntityDescription, ...] = (
         options=list(UnitOfDir),
         translation_key=WIND_AZIMUTH,
     ),
-    WeatherSensorEntityDescription(
+    PwsWslinkSensorEntityDescription(
         key=RAIN_RATE,
         native_unit_of_measurement=UnitOfVolumetricFlux.INCHES_PER_HOUR,
         device_class=SensorDeviceClass.PRECIPITATION_INTENSITY,
@@ -109,7 +109,7 @@ SENSOR_TYPES_PWS: tuple[WeatherSensorEntityDescription, ...] = (
         translation_key=RAIN_RATE,
         value_fn=lambda data: cast("float", data),
     ),
-    WeatherSensorEntityDescription(
+    PwsWslinkSensorEntityDescription(
         key=RAINFALL_DAILY,
         native_unit_of_measurement=UnitOfPrecipitationDepth.INCHES,
         state_class=SensorStateClass.MEASUREMENT,
@@ -119,7 +119,7 @@ SENSOR_TYPES_PWS: tuple[WeatherSensorEntityDescription, ...] = (
         translation_key=RAINFALL_DAILY,
         value_fn=lambda data: cast("float", data),
     ),
-    WeatherSensorEntityDescription(
+    PwsWslinkSensorEntityDescription(
         key=SOLAR_RADIATION,
         native_unit_of_measurement=UnitOfIrradiance.WATTS_PER_SQUARE_METER,
         state_class=SensorStateClass.MEASUREMENT,
@@ -128,7 +128,7 @@ SENSOR_TYPES_PWS: tuple[WeatherSensorEntityDescription, ...] = (
         translation_key=SOLAR_RADIATION,
         value_fn=lambda data: cast("float", data),
     ),
-    WeatherSensorEntityDescription(
+    PwsWslinkSensorEntityDescription(
         key=UV,
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=UV_INDEX,
@@ -137,7 +137,7 @@ SENSOR_TYPES_PWS: tuple[WeatherSensorEntityDescription, ...] = (
         value_fn=lambda data: cast("float", data),
     ),
     *channel_descriptions(UnitOfTemperature.FAHRENHEIT),
-    WeatherSensorEntityDescription(
+    PwsWslinkSensorEntityDescription(
         key=HEAT_INDEX,
         native_unit_of_measurement=UnitOfTemperature.FAHRENHEIT,
         state_class=SensorStateClass.MEASUREMENT,
@@ -147,7 +147,7 @@ SENSOR_TYPES_PWS: tuple[WeatherSensorEntityDescription, ...] = (
         translation_key=HEAT_INDEX,
         value_fn=lambda data: cast("float", data),
     ),
-    WeatherSensorEntityDescription(
+    PwsWslinkSensorEntityDescription(
         key=CHILL_INDEX,
         native_unit_of_measurement=UnitOfTemperature.FAHRENHEIT,
         state_class=SensorStateClass.MEASUREMENT,

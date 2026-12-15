@@ -35,6 +35,9 @@ from .const import (
     VOC,
 )
 
+# Module of the base station, which every other module is linked to.
+HUB_MODULE: Final = "hub"
+
 _TYPE234_CHANNEL_RE = re.compile(r"^ch([1-7])_")
 _TYPE5_KEYS = {
     LIGHTNING_STRIKE_TIME,
@@ -57,7 +60,7 @@ _HUB_KEYS = {INDOOR_TEMP, INDOOR_HUMIDITY, INDOOR_BATTERY, BARO_PRESSURE}
 def module_for_key(key: str) -> str:
     """Return logical module id for a sensor/binary_sensor key."""
     if key in _HUB_KEYS:
-        return "hub"
+        return HUB_MODULE
     t234_match = _TYPE234_CHANNEL_RE.match(key)
     if t234_match:
         return f"t234c{t234_match.group(1)}"
@@ -79,7 +82,7 @@ def module_for_key(key: str) -> str:
 
 # Fixed modules: module id -> (device model, strings.json translation key).
 _MODULE_METADATA: Final[dict[str, tuple[str, str]]] = {
-    "hub": ("Base station", "hub"),
+    HUB_MODULE: ("Base station", "hub"),
     "type1": ("Type 1", "type1"),
     "type5": ("Type 5", "type5"),
     "type8": ("Type 8", "type8"),
@@ -112,25 +115,29 @@ def channel_of_module(module: str) -> int | None:
     return None
 
 
-def device_info_for_module(config_entry: ConfigEntry, module: str) -> DeviceInfo:
-    """Build the DeviceInfo representing one station module."""
+def hub_device_info(config_entry: ConfigEntry) -> DeviceInfo:
+    """Build the DeviceInfo of the base station, registered at setup."""
+    model, translation_key, _ = module_metadata(HUB_MODULE)
+    return DeviceInfo(
+        identifiers={(DOMAIN, f"{config_entry.entry_id}_{HUB_MODULE}")},
+        manufacturer=MANUFACTURER,
+        model=model,
+        serial_number=config_entry.unique_id,
+        entry_type=DeviceEntryType.SERVICE,
+        translation_key=translation_key,
+    )
+
+
+def device_info_for_module(
+    config_entry: ConfigEntry, module: str, hub_device_id: str
+) -> DeviceInfo:
+    """Build the DeviceInfo representing one station module, linked to the hub."""
+    if module == HUB_MODULE:
+        return hub_device_info(config_entry)
     model, translation_key, placeholders = module_metadata(module)
-    hub_identifier = (DOMAIN, f"{config_entry.entry_id}_hub")
-
-    if module == "hub":
-        return DeviceInfo(
-            identifiers={hub_identifier},
-            manufacturer=MANUFACTURER,
-            model=model,
-            serial_number=config_entry.unique_id,
-            entry_type=DeviceEntryType.SERVICE,
-            translation_key=translation_key,
-            translation_placeholders=placeholders,
-        )
-
     return DeviceInfo(
         identifiers={(DOMAIN, f"{config_entry.entry_id}_{module}")},
-        via_device=hub_identifier,
+        via_device_id=hub_device_id,
         manufacturer=MANUFACTURER,
         model=model,
         translation_key=translation_key,
@@ -138,6 +145,8 @@ def device_info_for_module(config_entry: ConfigEntry, module: str) -> DeviceInfo
     )
 
 
-def device_info_for_key(config_entry: ConfigEntry, key: str) -> DeviceInfo:
+def device_info_for_key(
+    config_entry: ConfigEntry, key: str, hub_device_id: str
+) -> DeviceInfo:
     """Build the DeviceInfo of the module owning one sensor key."""
-    return device_info_for_module(config_entry, module_for_key(key))
+    return device_info_for_module(config_entry, module_for_key(key), hub_device_id)

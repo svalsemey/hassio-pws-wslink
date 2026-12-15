@@ -1,210 +1,126 @@
-"""Binary sensors for Weather Station."""
+"""Binary sensor platform of the Weather Station integration.
 
-from collections.abc import Callable
+WSLink modules report their battery as a normal/low flag and the water leak
+modules their leak state, both exposed as binary sensors. PWS payloads carry
+neither, so the platform creates no entity for PWS stations.
+"""
+
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
-from typing import Any
+from functools import partial
+from typing import Any, Final, override
 
 from homeassistant.components.binary_sensor import (
     BinarySensorDeviceClass,
     BinarySensorEntity,
     BinarySensorEntityDescription,
 )
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory
-from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers.dispatcher import async_dispatcher_connect
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from . import WeatherDataUpdateCoordinator
-from .const import (
-    API_MODE,
-    API_MODE_WSLINK,
-    BATTERY,
-    BATTERY_LIST,
-    DOMAIN,
-    WATER_LEAK,
-    WATER_LEAK_LIST,
-)
-from .device_map import device_info_for_key
-from .helpers import loaded_sensors, signal_keys_changed, to_int
+from .const import BATTERY, BATTERY_LIST, WATER_LEAK, WATER_LEAK_LIST, ApiMode
+from .coordinator import PwsWslinkConfigEntry, PwsWslinkCoordinator
+from .entity import PwsWslinkEntity, async_track_entities
+from .helpers import loaded_sensors, to_int
+
+# Entities only publish payloads pushed by the station and never poll.
+PARALLEL_UPDATES = 0
 
 
 @dataclass(frozen=True, kw_only=True)
-class WeatherBinarySensorEntityDescription(BinarySensorEntityDescription):
+class PwsWslinkBinarySensorEntityDescription(BinarySensorEntityDescription):
     """Describe the battery and water leak binary sensor entities."""
 
     value_fn: Callable[[Any], bool | None]
 
 
+# Station battery flag -> low battery state: 1 is normal, 0 is low or drained.
+_BATTERY_LOW_BY_FLAG: Final[dict[int | None, bool]] = {0: True, 1: False}
+
+# Station leak flag -> moisture state: 1 is a leak, 0 is dry.
+_LEAK_BY_FLAG: Final[dict[int | None, bool]] = {0: False, 1: True}
+
+
 def _battery_is_low(value: Any) -> bool | None:
-    """Map station battery state to HA binary battery semantics.
-
-    Station values:
-    - 1 = battery normal
-    - 0 = battery low / drained
-
-    HA binary_sensor battery semantics:
-    - is_on = battery low
-    - is_off = battery normal
-    """
-    parsed = to_int(value)
-    if parsed == 0:
-        return True
-    if parsed == 1:
-        return False
-    return None
+    """Return True when the battery flag reports a low battery."""
+    return _BATTERY_LOW_BY_FLAG.get(to_int(value))
 
 
 def _water_leak_detected(value: Any) -> bool | None:
-    """Map station leak state to HA moisture binary sensor semantics.
-
-    Station:
-    - 1 = leak
-    - 0 = no leak
-
-    HA moisture binary_sensor:
-    - is_on = moisture/leak detected
-    """
-    parsed = to_int(value)
-    if parsed == 1:
-        return True
-    if parsed == 0:
-        return False
-    return None
+    """Return True when the leak flag reports moisture."""
+    return _LEAK_BY_FLAG.get(to_int(value))
 
 
-BATTERY_BINARY_SENSORS: tuple[WeatherBinarySensorEntityDescription, ...] = tuple(
-    WeatherBinarySensorEntityDescription(
-        key=battery_key,
-        translation_key=BATTERY,
-        device_class=BinarySensorDeviceClass.BATTERY,
-        entity_category=EntityCategory.DIAGNOSTIC,
-        value_fn=_battery_is_low,
+# Battery flags of the WSLink modules, reported in the diagnostic category.
+BATTERY_BINARY_SENSORS: Final[tuple[PwsWslinkBinarySensorEntityDescription, ...]] = (
+    tuple(
+        PwsWslinkBinarySensorEntityDescription(
+            key=battery_key,
+            translation_key=BATTERY,
+            device_class=BinarySensorDeviceClass.BATTERY,
+            entity_category=EntityCategory.DIAGNOSTIC,
+            value_fn=_battery_is_low,
+        )
+        for battery_key in BATTERY_LIST
     )
-    for battery_key in BATTERY_LIST
 )
 
-WATER_LEAK_BINARY_SENSORS: tuple[WeatherBinarySensorEntityDescription, ...] = tuple(
-    WeatherBinarySensorEntityDescription(
-        key=leak_key,
-        translation_key=WATER_LEAK,
-        device_class=BinarySensorDeviceClass.MOISTURE,
-        value_fn=_water_leak_detected,
+# Leak states of the Type6 water leak channels.
+WATER_LEAK_BINARY_SENSORS: Final[tuple[PwsWslinkBinarySensorEntityDescription, ...]] = (
+    tuple(
+        PwsWslinkBinarySensorEntityDescription(
+            key=leak_key,
+            translation_key=WATER_LEAK,
+            device_class=BinarySensorDeviceClass.MOISTURE,
+            value_fn=_water_leak_detected,
+        )
+        for leak_key in WATER_LEAK_LIST
     )
-    for leak_key in WATER_LEAK_LIST
 )
 
 
-class WeatherBinarySensor(
-    CoordinatorEntity[WeatherDataUpdateCoordinator], BinarySensorEntity
-):
-    """Representation of one Weather Station binary sensor."""
+class PwsWslinkBinarySensor(PwsWslinkEntity, BinarySensorEntity):
+    """Battery or water leak state reported by one WSLink module."""
 
-    _attr_has_entity_name = True
-    _attr_should_poll = False
+    entity_description: PwsWslinkBinarySensorEntityDescription
 
     def __init__(
         self,
-        coordinator: WeatherDataUpdateCoordinator,
-        description: WeatherBinarySensorEntityDescription,
+        coordinator: PwsWslinkCoordinator,
+        description: PwsWslinkBinarySensorEntityDescription,
     ) -> None:
-        """Initialize binary sensor."""
-        super().__init__(coordinator)
-        self.entity_description = description
-        self._attr_unique_id = (
-            f"{coordinator.config_entry.entry_id}_{description.key}_binary"
-        )
+        """Initialize the binary sensor, distinct from the sensor of the same key."""
+        super().__init__(coordinator, description, unique_id_suffix="_binary")
 
-        # Bootstrap guard:
-        # Keep entities available until at least one payload has been received
-        # after integration startup/reload.
-        self._has_seen_payload = coordinator.data is not None
-
-    @callback
-    def _handle_coordinator_update(self) -> None:
-        """Handle updated data from the coordinator."""
-        if self.coordinator.data is not None:
-            self._has_seen_payload = True
-        super()._handle_coordinator_update()
-
-    @property
-    def is_on(self) -> bool | None:
-        """Return the state the payload maps to for this device class."""
-        if not self.coordinator.data:
-            return None
-        raw_value = self.coordinator.data.get(self.entity_description.key)
-        return self.entity_description.value_fn(raw_value)
-
-    @property
-    def available(self) -> bool:
-        """Bootstrap-safe availability.
-
-        Before first payload after startup/reload, keep entity available.
-        After first payload, availability follows source presence.
-        """
-        if not self._has_seen_payload:
-            return True
-        return self._source_present_in_payload()
-
-    @property
-    def device_info(self):
-        """Attach the entity to the device of its module."""
-        return device_info_for_key(
-            self.coordinator.config_entry, self.entity_description.key
-        )
-
-    def _source_present_in_payload(self) -> bool:
-        """Return True if payload has a source value for this key."""
-        data = self.coordinator.data
-        return data is not None and data.get(self.entity_description.key) not in (
-            None,
-            "",
+    @override
+    def _apply_data(self, data: Mapping[str, Any]) -> None:
+        """Convert the payload value to the binary sensor state."""
+        self._attr_is_on = self.entity_description.value_fn(
+            data.get(self.entity_description.key)
         )
 
 
 def _binary_sensor_entities(
-    config_entry: ConfigEntry,
-    coordinator: WeatherDataUpdateCoordinator,
-) -> list[WeatherBinarySensor]:
+    entry: PwsWslinkConfigEntry,
+) -> Iterable[PwsWslinkBinarySensor]:
     """Build every binary sensor matching the currently active keys."""
-    sensors_to_load = set(loaded_sensors(config_entry))
-    return [
-        WeatherBinarySensor(coordinator, description)
+    coordinator = entry.runtime_data.coordinator
+    loaded = set(loaded_sensors(entry))
+    return (
+        PwsWslinkBinarySensor(coordinator, description)
         for description in (*BATTERY_BINARY_SENSORS, *WATER_LEAK_BINARY_SENSORS)
-        if description.key in sensors_to_load
-    ]
+        if description.key in loaded
+    )
 
 
 async def async_setup_entry(
     hass: HomeAssistant,
-    config_entry: ConfigEntry,
-    async_add_entities: AddEntitiesCallback,
+    entry: PwsWslinkConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Set up Weather Station battery and water leak binary sensors."""
-    # Binary battery and leak fields are WSLink-specific in this integration.
-    if config_entry.options.get(API_MODE) != API_MODE_WSLINK:
-        return
-
-    coordinator: WeatherDataUpdateCoordinator = hass.data[DOMAIN][config_entry.entry_id]
-    tracked_unique_ids: set[str | None] = set()
-
-    @callback
-    def _async_sync_entities() -> None:
-        """Add the entities of newly active keys and forget the removed ones."""
-        entities = _binary_sensor_entities(config_entry, coordinator)
-        current_ids = {entity.unique_id for entity in entities}
-        tracked_unique_ids.intersection_update(current_ids)
-
-        new_entities = [
-            entity for entity in entities if entity.unique_id not in tracked_unique_ids
-        ]
-        tracked_unique_ids.update(current_ids)
-        async_add_entities(new_entities)
-
-    config_entry.async_on_unload(
-        async_dispatcher_connect(
-            hass, signal_keys_changed(config_entry), _async_sync_entities
+    """Set up the binary sensors of one WSLink station and follow key changes."""
+    if entry.runtime_data.coordinator.api_mode is ApiMode.WSLINK:
+        async_track_entities(
+            hass, entry, async_add_entities, partial(_binary_sensor_entities, entry)
         )
-    )
-    _async_sync_entities()

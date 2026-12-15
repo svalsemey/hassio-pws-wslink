@@ -7,8 +7,7 @@
             "confirm_https": "Please confirm before continuing."
         },
         "abort": {
-            "already_configured": "A weather station is already configured with this station ID.",
-            "unknown": "Unexpected error, please restart the configuration."
+            "already_configured": "A weather station is already configured with this station ID."
         },
         "step": {
             "user": {
@@ -44,11 +43,8 @@
             "duplicate_station": "Another weather station is already configured with this station ID.",
             "confirm_https": "Please confirm before continuing."
         },
-        "abort": {
-            "unknown": "Unexpected error, please restart the configuration."
-        },
         "step": {
-            "basic": {
+            "init": {
                 "description": "Provide the station ID and password so the weather station can send data to Home Assistant",
                 "title": "Configure credentials",
                 "data": {
@@ -70,6 +66,14 @@
                 "data": {
                     "confirm_https": "I understand and want to continue"
                 }
+            }
+        }
+    },
+    "selector": {
+        "api_mode": {
+            "options": {
+                "pws": "PWS / WeatherUnderground",
+                "wslink": "WS-Link"
             }
         }
     },
@@ -157,13 +161,13 @@
                 "name": "Solar irradiance"
             },
             "heat_index": {
-                "name": "Apparent temperature"
+                "name": "Heat index"
             },
             "feels_like": {
                 "name": "Feels like temperature"
             },
             "chill_index": {
-                "name": "Wind chill temperature"
+                "name": "Wind chill"
             },
             "wbgt_temp": {
                 "name": "Wet-bulb globe temperature"
@@ -223,6 +227,12 @@
         }
     },
     "exceptions": {
+        "unsupported_version": {
+            "message": "This configuration was created by a newer version of the integration (version {version}). Update the integration to load it."
+        },
+        "views_unavailable": {
+            "message": "The weather station endpoints could not be registered: {error}"
+        },
         "new_modules_title": {
             "message": "New Weather Station modules detected"
         },

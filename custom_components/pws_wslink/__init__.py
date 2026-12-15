@@ -1,194 +1,78 @@
-"""Weather Station integration."""
+"""Weather Station integration for PWS and WSLink stations pushing locally.
 
-from collections.abc import Mapping
-from hmac import compare_digest
-import logging
-from typing import Any, Final
+Each config entry describes one station, identified by its station id. Every
+station pushes to the same HTTP endpoints, registered once with a router that
+lives as long as Home Assistant; a loaded entry registers its coordinator to
+the router, which hands it the payloads authenticated with its credentials.
 
-from homeassistant.config_entries import ConfigEntry
+Entities are created on demand: the coordinator records the sensor keys a
+station reports in the entry options and signals the platforms, so options
+change continuously while the entry runs. The entry is therefore only reloaded
+when an option read at setup time changes.
+"""
+
+from typing import Final
+
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import PlatformNotReady
+from homeassistant.exceptions import ConfigEntryError, ConfigEntryNotReady
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_send
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
+from homeassistant.util.hass_dict import HassKey
 
-from .const import (
-    API_MODE,
-    API_MODE_PWS,
-    API_MODE_WSLINK,
-    DEV_DBG,
-    DOMAIN,
-    RELOAD_OPTIONS,
-    ROUTER_KEY,
-    SENSORS_TO_LOAD,
-    STATION_ID,
-    STATION_PASSWORD,
+from .const import DOMAIN, SENSORS_TO_LOAD, STATION_ID, STATION_PASSWORD
+from .coordinator import (
+    PwsWslinkConfigEntry,
+    PwsWslinkCoordinator,
+    PwsWslinkRuntimeData,
 )
-from .device_map import module_for_key, module_metadata
-from .helpers import (
-    anonymize,
-    check_disabled,
-    loaded_sensors,
-    remap_items_pws,
-    remap_items_wslink,
-    signal_keys_changed,
-    translated_notification,
-    translations,
-)
-from .lightning import LightningTracker
-from .routes import StationRouter
+from .device_map import hub_device_info, module_for_key
+from .helpers import loaded_sensors, signal_keys_changed
+from .routes import PwsWslinkRouter
 
-_LOGGER = logging.getLogger(__name__)
-PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.SENSOR]
+# Platforms forwarded for every station.
+_PLATFORMS: Final = (Platform.BINARY_SENSOR, Platform.SENSOR)
+
+# Router shared by every station, created with the HTTP views it serves.
+_DATA_ROUTER: Final = HassKey[PwsWslinkRouter](f"{DOMAIN}_router")
+
+# Config entry version written by the current config flow.
+_ENTRY_VERSION: Final = 2
+
 # Credential option keys used before they were renamed after the station wording.
-_RENAMED_OPTIONS: Final[dict[str, str]] = {
-    "API_ID": STATION_ID,
-    "API_KEY": STATION_PASSWORD,
-}
+_RENAMED_OPTIONS: Final = {"API_ID": STATION_ID, "API_KEY": STATION_PASSWORD}
 
 
-class WeatherDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
-    """Manage fetched data."""
-
-    def __init__(self, hass: HomeAssistant, config_entry: ConfigEntry) -> None:
-        """Init global updater."""
-        super().__init__(hass, _LOGGER, config_entry=config_entry, name=DOMAIN)
-
-        # Snapshot of the options read while setting up, used to decide reloads.
-        self._setup_options = {
-            key: config_entry.options.get(key) for key in RELOAD_OPTIONS
-        }
-        # Shared by the strike time and distance entities of this station.
-        self.lightning = LightningTracker()
-
-    def reload_required(self) -> bool:
-        """Return True when an option only read at setup time has changed."""
-        return any(
-            value != self.config_entry.options.get(key)
-            for key, value in self._setup_options.items()
-        )
-
-    @property
-    def api_mode(self) -> str:
-        """Return the protocol this station is configured to use."""
-        return self.config_entry.options.get(API_MODE, API_MODE_PWS)
-
-    def credentials_match(self, station_id: str, station_password: str) -> bool:
-        """Compare station credentials using constant-time comparison.
-
-        Both comparisons are always evaluated (bitwise `&` instead of `and`)
-        so that no timing information about the station id leaks.
-        """
-        options = self.config_entry.options
-        return bool(
-            compare_digest(
-                str(station_id).encode(), str(options.get(STATION_ID) or "").encode()
-            )
-            & compare_digest(
-                str(station_password).encode(),
-                str(options.get(STATION_PASSWORD) or "").encode(),
-            )
-        )
-
-    async def _async_notify_new_modules(
-        self, new_keys: set[str], known_keys: list[str]
-    ) -> None:
-        """Notify the user about the station modules revealed by new sensor keys.
-
-        Modules are named with the device labels of strings.json, so the
-        notification matches what the device page shows.
-        """
-        new_modules = {module_for_key(key) for key in new_keys} - {
-            module_for_key(key) for key in known_keys
-        }
-        if not new_modules:
-            return
-
-        labels: list[str] = []
-        for module in new_modules:
-            _, translation_key, placeholders = module_metadata(module)
-            label = await translations(
-                self.hass, DOMAIN, translation_key, "device", key="name"
-            )
-            if label and placeholders:
-                label = label.format(**placeholders)
-            labels.append(label or module)
-
-        await translated_notification(
-            self.hass,
-            DOMAIN,
-            "new_modules",
-            {"modules": "\n".join(sorted(labels))},
-            f"{DOMAIN}_new_modules_{self.config_entry.entry_id}",
-        )
-
-    async def async_handle_payload(self, data: Mapping[str, Any]) -> None:
-        """Process one authenticated payload coming from this station."""
-        remaped_items = (
-            remap_items_wslink(data)
-            if self.api_mode == API_MODE_WSLINK
-            else remap_items_pws(data)
-        )
-        self.lightning.apply(remaped_items)
-
-        loaded = loaded_sensors(self.config_entry)
-        merged = list(
-            dict.fromkeys(
-                [*loaded, *(check_disabled(remaped_items, self.config_entry) or [])]
-            )
-        )
-
-        if merged != loaded:
-            self.hass.config_entries.async_update_entry(
-                self.config_entry,
-                options={**self.config_entry.options, SENSORS_TO_LOAD: merged},
-            )
-
-        self.async_set_updated_data(remaped_items)
-
-        if new_keys := set(merged) - set(loaded):
-            # Publish discoveries once the data is available, so entities created
-            # by the platforms expose their value right away.
-            async_dispatcher_send(self.hass, signal_keys_changed(self.config_entry))
-            await self._async_notify_new_modules(new_keys, loaded)
-
-        if self.config_entry.options.get(DEV_DBG):
-            _LOGGER.info("Dev log for %s: %s", self.config_entry.title, anonymize(data))
-
-
-def _async_router(hass: HomeAssistant) -> StationRouter:
-    """Return the shared router, registering the HTTP views once."""
-    hass_data = hass.data.setdefault(DOMAIN, {})
-
-    if (router := hass_data.get(ROUTER_KEY)) is None:
-        router = StationRouter()
+def _async_router(hass: HomeAssistant) -> PwsWslinkRouter:
+    """Return the shared router, registering the HTTP views on first use."""
+    if (router := hass.data.get(_DATA_ROUTER)) is None:
+        router = PwsWslinkRouter()
         try:
             router.async_register_views(hass)
         except RuntimeError as err:
-            raise PlatformNotReady(
-                f"Unable to register the Weather Station HTTP views: {err}"
+            raise ConfigEntryNotReady(
+                translation_domain=DOMAIN,
+                translation_key="views_unavailable",
+                translation_placeholders={"error": str(err)},
             ) from err
-        hass_data[ROUTER_KEY] = router
-
+        hass.data[_DATA_ROUTER] = router
     return router
 
 
-async def update_listener(hass: HomeAssistant, entry: ConfigEntry) -> None:
+async def _async_update_listener(
+    hass: HomeAssistant, entry: PwsWslinkConfigEntry
+) -> None:
     """Reload the entry only when an option read at setup time has changed.
 
     Sensor discovery rewrites the options from inside the HTTP handler, so
     reloading unconditionally would tear down the coordinator while it is still
     serving the request.
     """
-    coordinator: WeatherDataUpdateCoordinator | None = hass.data[DOMAIN].get(
-        entry.entry_id
-    )
-    if coordinator is None or coordinator.reload_required():
-        await hass.config_entries.async_reload(entry.entry_id)
+    if entry.runtime_data.coordinator.reload_required():
+        hass.config_entries.async_schedule_reload(entry.entry_id)
 
 
-async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+async def async_migrate_entry(hass: HomeAssistant, entry: PwsWslinkConfigEntry) -> None:
     """Migrate an entry created before multi-station support.
 
     Entity unique ids used to be bare sensor keys, which would collide as soon
@@ -196,8 +80,14 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     instead of the station id, and credentials were stored under API oriented
     keys.
     """
-    if entry.version > 2:
-        return False
+    if entry.version > _ENTRY_VERSION:
+        raise ConfigEntryError(
+            translation_domain=DOMAIN,
+            translation_key="unsupported_version",
+            translation_placeholders={"version": str(entry.version)},
+        )
+    if entry.version == _ENTRY_VERSION:
+        return
 
     ent_reg = er.async_get(hass)
     prefix = f"{entry.entry_id}_"
@@ -211,32 +101,46 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     options = {
         _RENAMED_OPTIONS.get(key, key): value for key, value in entry.options.items()
     }
-
     hass.config_entries.async_update_entry(
         entry,
-        version=2,
+        version=_ENTRY_VERSION,
         unique_id=options.get(STATION_ID) or data.get(STATION_ID),
         data=data,
         options=options,
     )
-    return True
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+async def async_setup_entry(hass: HomeAssistant, entry: PwsWslinkConfigEntry) -> None:
     """Set up the config entry of one weather station."""
-    coordinator = WeatherDataUpdateCoordinator(hass, entry)
-    hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
-    _async_router(hass).register(entry.entry_id, coordinator)
+    coordinator = PwsWslinkCoordinator(hass, entry)
+    # The hub is registered first, so module devices can be linked to it.
+    entry.runtime_data = PwsWslinkRuntimeData(
+        coordinator=coordinator,
+        hub_device_id=dr.async_get(hass)
+        .async_get_or_create_from_info(
+            config_entry_id=entry.entry_id, device_info=hub_device_info(entry)
+        )
+        .id,
+    )
+    entry.async_on_unload(
+        _async_router(hass).async_register(entry.entry_id, coordinator)
+    )
 
-    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
-    entry.async_on_unload(entry.add_update_listener(update_listener))
+    await hass.config_entries.async_forward_entry_setups(entry, _PLATFORMS)
+    entry.async_on_unload(entry.add_update_listener(_async_update_listener))
 
-    return True
+
+async def async_unload_entry(hass: HomeAssistant, entry: PwsWslinkConfigEntry) -> None:
+    """Unload a config entry, leaving the other stations untouched.
+
+    The coordinator leaves the router through its unload callback.
+    """
+    await hass.config_entries.async_unload_platforms_or_raise(entry, _PLATFORMS)
 
 
 async def async_remove_config_entry_device(
     hass: HomeAssistant,
-    config_entry: ConfigEntry,
+    config_entry: PwsWslinkConfigEntry,
     device_entry: dr.DeviceEntry,
 ) -> bool:
     """Let the user delete a module from its Home Assistant device page.
@@ -252,24 +156,12 @@ async def async_remove_config_entry_device(
     }
 
     loaded = loaded_sensors(config_entry)
-    remaining = [key for key in loaded if module_for_key(key) not in modules]
-    if remaining != loaded:
+    if (
+        remaining := [key for key in loaded if module_for_key(key) not in modules]
+    ) != loaded:
         hass.config_entries.async_update_entry(
-            config_entry,
-            options={**config_entry.options, SENSORS_TO_LOAD: remaining},
+            config_entry, options={**config_entry.options, SENSORS_TO_LOAD: remaining}
         )
         async_dispatcher_send(hass, signal_keys_changed(config_entry))
-
-    return True
-
-
-async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Unload a config entry, leaving the other stations untouched."""
-    if not await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
-        return False
-
-    hass.data[DOMAIN].pop(entry.entry_id, None)
-    if (router := hass.data[DOMAIN].get(ROUTER_KEY)) is not None:
-        router.unregister(entry.entry_id)
 
     return True
