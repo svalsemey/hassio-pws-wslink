@@ -210,6 +210,9 @@
         }
     },
     "exceptions": {
+        "station_silent": {
+            "message": "No data received from the weather station {station} for {minutes} minutes."
+        },
         "views_unavailable": {
             "message": "The weather station endpoints could not be registered: {error}"
         },

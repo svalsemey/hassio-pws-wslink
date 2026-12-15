@@ -5,7 +5,9 @@ rules:
     comment: The integration registers no custom actions.
   appropriate-polling:
     status: exempt
-    comment: The stations push their payloads, the integration never polls.
+    comment: >-
+      The stations push their payloads, the integration never polls them; its
+      only timer checks that the station keeps pushing.
   brands: done
   common-modules: done
   config-flow-test-coverage: done
@@ -53,16 +55,9 @@ rules:
     status: exempt
     comment: The integration has no options.
   docs-installation-parameters: done
-  entity-unavailable:
-    status: todo
-    comment: >-
-      Entities become unavailable when the payload omits their values or
-      reports their module as disconnected, but not yet when the station
-      stops pushing altogether.
+  entity-unavailable: done
   integration-owner: done
-  log-when-unavailable:
-    status: todo
-    comment: Nothing is logged yet when the station stops pushing, nor when it resumes.
+  log-when-unavailable: done
   parallel-updates: done
   reauthentication-flow:
     status: exempt

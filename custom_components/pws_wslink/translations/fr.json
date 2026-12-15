@@ -210,6 +210,9 @@
         }
     },
     "exceptions": {
+        "station_silent": {
+            "message": "Aucune donnée reçue de la station météo {station} depuis {minutes} minutes."
+        },
         "views_unavailable": {
             "message": "Les points d’accès de la station météo n’ont pas pu être enregistrés : {error}"
         },

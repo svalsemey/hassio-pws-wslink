@@ -7,7 +7,9 @@ coordinator update.
 
 Availability is bootstrap safe: until the first payload after a start or a
 reload the coordinator holds no data and entities stay available, then they
-follow the presence of their source values in the latest payload.
+follow the presence of their source values in the latest payload. Whatever the
+payload, entities are unavailable while the coordinator deems the station
+silent.
 
 Entities are created on demand, as soon as the station reports their key, so
 the platforms add them through async_track_entities, which follows the
@@ -79,8 +81,13 @@ class PwsWslinkEntity(CoordinatorEntity[PwsWslinkCoordinator]):
     @callback
     @override
     def _handle_coordinator_update(self) -> None:
-        """Apply the latest payload and publish the state."""
-        self._apply_data(self.coordinator.data)
+        """Apply the latest payload and publish the state.
+
+        A station silent since the setup makes the coordinator fail before any
+        payload, leaving no data to apply.
+        """
+        if (data := self.coordinator.data) is not None:
+            self._apply_data(data)
         super()._handle_coordinator_update()
 
 

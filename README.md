@@ -186,6 +186,11 @@ Use the same station ID and password on both the station and the integration.
 - Before first payload after startup/reload, entities remain available (bootstrap-safe behavior).
 - After payloads are received, if a sensor is missing in incoming data, it becomes `unavailable`.
 - In WSLink mode, a module reported as disconnected stops publishing values, so its entities become `unavailable` until it comes back.
+- When the station stops sending data, all its entities become `unavailable`
+  until it sends again; both events are logged once. The station is deemed
+  silent once it missed 3 payloads in a row, based on the interval between its
+  last two payloads, and never before 5 minutes nor after 1 hour of silence
+  (15 minutes until that interval is known).
 - Entities are **not auto-disabled** in registry and are kept manageable by the user.
 - The lightning strike time and distance keep their last coherent value between
   strikes, instead of following the raw payload.

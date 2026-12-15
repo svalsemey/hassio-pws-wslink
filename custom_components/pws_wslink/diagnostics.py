@@ -2,11 +2,12 @@
 
 Config entry diagnostics hold the redacted entry, whose data lists the sensor
 keys discovered so far, the protocol and the endpoint the station pushes to,
-and the state of the coordinator with the time of the last payload. They also
-hold that payload as received, without the station credentials, along with
-the keys the integration does not map to any sensor, which reveal the fields
-of modules not supported yet, and the state of the lightning tracker the
-strike time and distance depend on.
+and the state of the coordinator with the time of the last payload and the
+silence tolerated before the entities become unavailable. They also hold that
+payload as received, without the station credentials, along with the keys the
+integration does not map to any sensor, which reveal the fields of modules not
+supported yet, and the state of the lightning tracker the strike time and
+distance depend on.
 """
 
 from typing import Any, Final
@@ -52,6 +53,7 @@ async def async_get_config_entry_diagnostics(
             "last_exception": coordinator.last_exception
             and repr(coordinator.last_exception),
             "last_payload_time": coordinator.last_payload_time,
+            "silence_delay": coordinator.silence_delay.total_seconds(),
             "data": coordinator.data,
         },
         "last_payload": coordinator.last_payload,
