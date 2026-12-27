@@ -20,7 +20,7 @@ jobs:
     name: Requirements
     permissions:
       contents: read
-    uses: svalsemey/hassio-harness/.github/workflows/requirements.yml@be7edfbe4b407618bd826d9f64cba0285614e3d6 # main
+    uses: svalsemey/hassio-harness/.github/workflows/requirements.yml@be7edfbe4b407618bd826d9f64cba0285614e3d6 # v1.0.0
     with:
       domain: pws_wslink
       module: coordinator

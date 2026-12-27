@@ -23,6 +23,6 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    uses: svalsemey/hassio-harness/.github/workflows/security.yml@be7edfbe4b407618bd826d9f64cba0285614e3d6 # main
+    uses: svalsemey/hassio-harness/.github/workflows/security.yml@be7edfbe4b407618bd826d9f64cba0285614e3d6 # v1.0.0
     with:
       domain: pws_wslink
