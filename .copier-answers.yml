@@ -1,0 +1,10 @@
+# Written by Copier, never edited by hand.
+_commit: be7edfb
+_src_path: https://github.com/svalsemey/hassio-harness.git
+coverage: 95
+domain: pws_wslink
+import_module: coordinator
+name: PWS / WSLink Weather Station
+repository: svalsemey/hassio-pws-wslink
+run_tests: true
+skeleton: false
