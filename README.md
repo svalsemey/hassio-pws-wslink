@@ -112,6 +112,10 @@ the station, and enter the same values in the integration. Many stations set
 up in the WSLink app actually send the PWS protocol: when in doubt, start with
 the PWS / WUnderground mode.
 
+In the WSLink app, this setting is under **Settings → Weather server → Other
+server**. ProWeatherLive has no such setting: its **Weather Server** page only
+forwards the data to a fixed list of online services.
+
 ### Adding the integration
 
 Go to **Settings → Devices & services → Add integration**, select
