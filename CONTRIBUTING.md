@@ -28,22 +28,24 @@ Assistant.
 ## Tests
 
 - Tests use [`pytest-homeassistant`](https://pypi.org/project/pytest-homeassistant/),
-  released with Home Assistant; its version in `requirements_test.txt` matches
-  the minimum supported Home Assistant version (`homeassistant` in `hacs.json`).
-  Renovate only proposes its patch releases; raise it by hand together with that
-  minimum version, and regenerate the snapshots.
+  released with Home Assistant, and run on its latest stable version. The
+  validation workflow also runs them on the minimum supported version
+  (`homeassistant` in `hacs.json`), without comparing the snapshots.
 - The station is simulated at the HTTP level: the `send_payload` fixture of
   `tests/conftest.py` pushes payloads to the real endpoints, so routing and
   authentication run as in production. Payloads live in `tests/fixtures`, with
   made-up credentials and values: never commit data from a real station.
 - Entities and diagnostics are checked with snapshots (`tests/snapshots`); after
-  an intended change, regenerate them with `pytest --snapshot-update` and review
-  the diff.
-- Run them in a dedicated virtual environment:
+  an intended change or a new Home Assistant release, regenerate them with
+  `pytest --snapshot-update` and review the diff.
+- Run them in a dedicated virtual environment. The second installation brings
+  every package to the version Home Assistant pins; repeat both for a new release:
 
   ```shell
   uv venv .venv --python 3.14
-  VIRTUAL_ENV=.venv uv pip install -r requirements_test.txt
+  VIRTUAL_ENV=.venv uv pip install -U -r requirements_test.txt
+  VIRTUAL_ENV=.venv uv pip install -r requirements_test.txt \
+    -c .venv/lib/python3.14/site-packages/homeassistant/package_constraints.txt
   .venv/bin/mypy
   .venv/bin/pytest --cov
   ```
