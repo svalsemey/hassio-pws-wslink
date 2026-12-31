@@ -128,7 +128,7 @@ class PwsWslinkCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     ) -> None:
         """Notify the user about the station modules revealed by new sensor keys.
 
-        Modules are named with the device labels of strings.json, so the
+        Modules are named with the device labels of the translations, so the
         notification matches what the device page shows.
         """
         if not (
