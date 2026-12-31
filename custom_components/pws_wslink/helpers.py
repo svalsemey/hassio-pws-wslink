@@ -44,8 +44,8 @@ async def translations(
 ) -> str:
     """Return one translated string, or an empty string when it is missing.
 
-    `category` is the top-level section of strings.json holding the key, for
-    instance "entity" or "exceptions".
+    `category` is the top-level section of the translation files holding the key,
+    for instance "entity" or "exceptions".
     """
     return (
         await async_get_translations(
