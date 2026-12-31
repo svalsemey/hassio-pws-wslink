@@ -1,65 +1,80 @@
 # Contributing
 
-Thank you for your interest in improving PWS / WSLink Weather Station for Home
-Assistant.
+Thank you for your interest in improving PWS / WSLink Weather Station for Home Assistant.
+
+This guide comes from
+[svalsemey/hassio-harness](https://github.com/svalsemey/hassio-harness)
+and is the same for all its integrations. What only concerns this one is in the
+[last section](#specific-to-this-integration).
+
+## Reporting issues
+
+- Use the issue forms: they ask for what most issues need, such as the versions
+  and the debug logs. Attach the diagnostics file when the integration has one.
+- Enable debug logging from the menu of the entry, reproduce the problem, then
+  disable it to download the log.
+- Remove credentials and personal data from everything you attach.
+- Never report a vulnerability in a public issue: see [SECURITY.md](SECURITY.md).
+
+## Local development
+
+Link or copy `custom_components/pws_wslink` into the `custom_components` folder
+of a Home Assistant
+[development environment](https://contributors.home-assistant.io/core/development/environment/),
+restart it, then add the integration from the user interface.
 
 ## Code style and quality
 
-- Python 3.14 only, strongly typed everywhere; every overriding method carries
-  `@override`.
+- Python 3.14 only, with its syntax (`type` aliases, PEP 695 generics,
+  `except A, B:`), and never `from __future__ import annotations`.
+- Strong typing everywhere; every overriding method carries `@override`.
 - No bare `except` and no `except Exception`; catch explicit exceptions and
   raise translated Home Assistant exceptions with `from err`.
 - Docstrings for every module, class and function; comments explain why, in
   English.
-- Prefer Home Assistant helpers to home-grown abstractions (`DataUpdateCoordinator`,
-  entity descriptions, `icons.json`, translated exceptions).
-- Never log the station credentials, and keep them out of the diagnostics.
-- Keep `quality_scale.yaml` in sync: update the status of a rule in the same
-  pull request that implements it.
+- Prefer Home Assistant helpers to home-grown abstractions
+  (`DataUpdateCoordinator`, entity descriptions, `icons.json`, translated
+  exceptions). Validation schemas use `probatio`.
+- Never log credentials nor personal data, and keep them out of the diagnostics.
+- Follow the
+  [quality scale](https://contributors.home-assistant.io/core/quality-scale/) of
+  Home Assistant. When the integration has a `quality_scale.yaml`, update the
+  status of a rule in the pull request that implements it.
 
-## Static checks and linters
+## Static checks
 
-- Ruff, with the rules of Home Assistant core: `ruff check .` and `ruff format .`
-- mypy, with the strict options of Home Assistant configured in
-  `pyproject.toml`: `mypy`
-- hassfest: `python3 -m script.hassfest --integration-path custom_components/pws_wslink`,
-  from a Home Assistant core checkout
+- Ruff, with the rules of Home Assistant core, which apply when the repository is
+  checked out as the `config` folder of a core checkout: `ruff check .` and
+  `ruff format .`
+- mypy, with the strict options of Home Assistant set in `pyproject.toml`: `mypy`
+- hassfest, from the root of that core checkout:
+  `python3 -m script.hassfest --integration-path config/custom_components/pws_wslink`
 
 ## Tests
 
-- Tests use [`pytest-homeassistant`](https://pypi.org/project/pytest-homeassistant/),
-  released with Home Assistant, and run on its latest stable version. The
-  validation workflow also runs them on the minimum supported version
-  (`homeassistant` in `hacs.json`), without comparing the snapshots.
-- The station is simulated at the HTTP level: the `send_payload` fixture of
-  `tests/conftest.py` pushes payloads to the real endpoints, so routing and
-  authentication run as in production. Payloads live in `tests/fixtures`, with
-  made-up credentials and values: never commit data from a real station.
-- Entities and diagnostics are checked with snapshots (`tests/snapshots`); after
-  an intended change or a new Home Assistant release, regenerate them with
-  `pytest --snapshot-update` and review the diff.
-- Run them in a dedicated virtual environment. The second installation brings
-  every package to the version Home Assistant pins; repeat both for a new release:
+The tests run on the latest stable Home Assistant. The validation workflow also
+runs them, without comparing the snapshots, on the minimum supported version
+(`homeassistant` in `hacs.json`), or on 2026.11.0 when that version is older:
+`pytest-homeassistant` does not exist for earlier ones.
 
-  ```shell
-  uv venv .venv --python 3.14
-  VIRTUAL_ENV=.venv uv pip install -U -r requirements_test.txt
-  VIRTUAL_ENV=.venv uv pip install -r requirements_test.txt \
-    -c .venv/lib/python3.14/site-packages/homeassistant/package_constraints.txt
-  .venv/bin/mypy
-  .venv/bin/pytest --cov
-  ```
+```shell
+uv venv .venv --python 3.14
+VIRTUAL_ENV=.venv uv pip install -U -r requirements_test.txt
+VIRTUAL_ENV=.venv uv pip install -r requirements_test.txt \
+  -c .venv/lib/python3.14/site-packages/homeassistant/package_constraints.txt
+.venv/bin/mypy
+.venv/bin/pytest --cov
+```
 
-- Branch coverage stays at 100% for the config flow, and above 95% for every
-  other module.
+The second installation brings every package to the version Home Assistant pins.
+Repeat both for a new Home Assistant release.
 
-## Supporting a new module
-
-Fields the integration does not map yet are listed under `unmapped_fields` in
-the diagnostics. To support them, map them in `const.py`, describe their
-entities in `sensor.py` or `binary_sensor.py`, attach them to their module in
-`device_map.py`, add their names to the files of `translations/`, extend the
-payload fixtures and update the entity tables of the README.
+- Snapshots change after an intended change or a new Home Assistant release:
+  regenerate them with `.venv/bin/pytest --snapshot-update` and review the diff.
+- The validation fails when the coverage, branches included, falls below
+  95% in total. Cover the config flow in full, and each other module above 95%.
+- Never commit data from a real installation: no credentials, identifiers, names
+  nor locations.
 
 ## Translations
 
@@ -69,16 +84,50 @@ resolves a reference (`[%key:...%]`) in a custom integration, which has no
 `translations/` in the same pull request, with natural wording following the
 official Home Assistant translation of each language.
 
+## Shared files
+
+This guide, the workflows that call those of the harness, `renovate.json`,
+`pyproject.toml` and `.github/FUNDING.yml` come from the harness: change there
+what every integration shares. Local additions to these files survive the
+updates; those of this guide belong in its last section.
+
 ## Commit and pull request guidelines
 
-- One feature or fix per pull request, with its tests and documentation (README,
-  translations).
+- One feature or fix per pull request, with its tests, documentation and
+  translations.
 - Commit subject in the imperative mood, capitalized, without prefix nor final
   period; the body explains what changed and why.
 - The `version` of `manifest.json` is raised in the commit changing the
   integration; its release then takes the matching `vX.Y.Z` tag.
+- The checks of a pull request must pass before its merge, by squash.
 
-## Reporting issues
+## Releases
 
-Use the issue forms: they ask for the versions, the station model and firmware,
-the protocol and the diagnostics file, which is what most issues need.
+1. Wait until the checks of the last commit of `main` have passed.
+2. Draft a release whose tag is `v` followed by the `version` of
+   `manifest.json`, write its notes, and save it as a draft.
+3. Run the Release workflow by hand on `main`: it checks the versions, adds the
+   archive to the draft and publishes it, which creates the tag.
+
+## Specific to this integration
+
+Everything above is shared: only this section is written here.
+
+### Tests
+
+- The station is simulated at the HTTP level: the `send_payload` fixture of
+  `tests/conftest.py` pushes payloads to the real endpoints, so routing and
+  authentication run as in production. Payloads live in `tests/fixtures`, with
+  made-up credentials and values.
+
+### Supporting a new module
+
+Fields the integration does not map yet are listed under `unmapped_fields` in
+the diagnostics. To support them, map them in `const.py`, describe their
+entities in `sensor.py` or `binary_sensor.py`, attach them to their module in
+`device_map.py`, add their names to the files of `translations/`, extend the
+payload fixtures and update the entity tables of the README.
+
+### Reporting issues
+
+The issue forms also ask for the station model and firmware, and the protocol.
