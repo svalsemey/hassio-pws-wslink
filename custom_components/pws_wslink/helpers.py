@@ -44,8 +44,8 @@ async def translations(
 ) -> str:
     """Return one translated string, or an empty string when it is missing.
 
-    `category` is the top-level section of strings.json holding the key, for
-    instance "entity" or "exceptions".
+    `category` is the top-level section of the translation files holding the key,
+    for instance "entity" or "exceptions".
     """
     return (
         await async_get_translations(
@@ -62,9 +62,9 @@ async def translated_notification(
 ) -> None:
     """Create a persistent notification translated in the language of the user.
 
-    strings.json has no section for notifications, so the message and its title
-    are stored in the exceptions section, under the translation key and the
-    same key suffixed with "_title".
+    A translation file has no section for notifications, so the message and its
+    title are stored in the exceptions section, under the translation key and
+    the same key suffixed with "_title".
     """
     message, title = [
         await translations(hass, DOMAIN, key, "exceptions")

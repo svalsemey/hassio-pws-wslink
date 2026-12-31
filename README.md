@@ -577,9 +577,9 @@ Dutch, English, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian,
 Italian, Japanese, Korean, Norwegian Bokmål, Polish, Portuguese, Romanian,
 Russian, Slovak, Slovenian, Spanish, Swedish, Turkish and Ukrainian.
 
-English texts live in `strings.json`, copied to `translations/en.json`. To fix
-or add a translation, edit the matching file in `translations/` and open a pull
-request; see [CONTRIBUTING.md](CONTRIBUTING.md).
+English texts live in `translations/en.json`. To fix or add a translation, edit
+the matching file in `translations/` and open a pull request; see
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 

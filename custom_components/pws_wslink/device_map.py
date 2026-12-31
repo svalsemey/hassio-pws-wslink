@@ -80,7 +80,7 @@ def module_for_key(key: str) -> str:
     return "type1"
 
 
-# Fixed modules: module id -> (device model, strings.json translation key).
+# Fixed modules: module id -> (device model, translation key).
 _MODULE_METADATA: Final[dict[str, tuple[str, str]]] = {
     HUB_MODULE: ("Base station", "hub"),
     "type1": ("Type 1", "type1"),
@@ -91,7 +91,7 @@ _MODULE_METADATA: Final[dict[str, tuple[str, str]]] = {
     "type11": ("Type 11", "type11"),
 }
 
-# Channel modules: id prefix -> (device model, strings.json translation key).
+# Channel modules: id prefix -> (device model, translation key).
 _CHANNEL_METADATA: Final[tuple[tuple[str, str, str], ...]] = (
     ("t234c", "Type 2/3/4", "type234"),
     ("t6c", "Type 6", "type6"),

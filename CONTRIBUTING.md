@@ -58,15 +58,16 @@ Assistant.
 Fields the integration does not map yet are listed under `unmapped_fields` in
 the diagnostics. To support them, map them in `const.py`, describe their
 entities in `sensor.py` or `binary_sensor.py`, attach them to their module in
-`device_map.py`, add their names to `strings.json` and the translations, extend
-the payload fixtures and update the entity tables of the README.
+`device_map.py`, add their names to the files of `translations/`, extend the
+payload fixtures and update the entity tables of the README.
 
 ## Translations
 
-`strings.json` holds the English texts and is copied to `translations/en.json`.
-Every change of `strings.json` updates all the files of `translations/` in the
-same pull request, with natural wording following the official Home Assistant
-translation of each language.
+`translations/en.json` holds the English texts, each written in full: nothing
+resolves a reference (`[%key:...%]`) in a custom integration, which has no
+`strings.json` either. Every change of it updates all the files of
+`translations/` in the same pull request, with natural wording following the
+official Home Assistant translation of each language.
 
 ## Commit and pull request guidelines
 
