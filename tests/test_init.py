@@ -221,8 +221,7 @@ async def test_remove_module_device(
 
     await client.send_json_auto_id(
         {
-            "type": "config/device_registry/remove_config_entry",
-            "config_entry_id": ENTRY_ID,
+            "type": "config/device_registry/remove",
             "device_id": channel.id,
         }
     )
@@ -251,8 +250,7 @@ async def test_remove_hub_device_without_keys(
 
     await client.send_json_auto_id(
         {
-            "type": "config/device_registry/remove_config_entry",
-            "config_entry_id": ENTRY_ID,
+            "type": "config/device_registry/remove",
             "device_id": mock_config_entry.runtime_data.hub_device_id,
         }
     )
